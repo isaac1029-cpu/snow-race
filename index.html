@@ -2,7 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#cfe0f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="눈길 질주">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>눈길 질주 3D</title>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -86,6 +94,27 @@ button{font:inherit;cursor:pointer}
 .res{display:grid;gap:6px;margin:10px 0}
 .res div{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:#f0f5fa}
 .res div.me{background:#11222f;color:#fff}.res b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+
+/* mobile: the game fills the whole screen like an app */
+@media (max-width:820px),(pointer:coarse){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .wrap{padding:0;max-width:none}
+  #game{position:fixed;inset:0;height:100vh;height:100dvh;min-height:0;border-radius:0}
+  .info,main.wrap>:not(#game){display:none!important}
+  .top{position:fixed;left:0;right:0;top:0;z-index:10;padding:calc(env(safe-area-inset-top) + 8px) 14px 0;pointer-events:none;align-items:center}
+  .top h1{font-size:22px;color:#11222f;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+  #net{color:#11222f;background:rgba(255,255,255,.85);border-radius:10px;padding:2px 9px;font-size:12px}#net b{color:#11222f}
+  body.racing .top{display:none}
+  .panel{top:calc(50% + 26px + env(safe-area-inset-top)/2);max-height:calc(100% - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(94%,560px)}
+  .panel.low{bottom:calc(12px + env(safe-area-inset-bottom));top:auto}
+  .hud{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right))}
+  #camBtn{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+  #ranks{top:calc(72px + env(safe-area-inset-top))}
+  #prog{top:calc(70px + env(safe-area-inset-top));bottom:calc(70px + env(safe-area-inset-bottom))}
+  .hint{bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+
 #load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#11222f;z-index:5;background:#cfe0f0}
 </style>
 <header class="top"><h1>눈길 질주 <span>3D</span></h1><div id="net">연결 중…</div></header>
@@ -675,6 +704,7 @@ function renderWho(){const w=$('who');w.textContent='';const rows=[{n:(me.n||CHA
   $('cnt').textContent=`(${rows.length}명)`;const live=liveRacers(),byRid={};for(const p of live)byRid[p.r]=(byRid[p.r]||0)+1;const top=Object.entries(byRid).sort((a,b)=>b[1]-a[1])[0];
   const bj=$('bJoin');bj.hidden=!top||state!=='lobby';if(top){bj.textContent=top[1]>=MAXP?`진행 중인 레이스 꽉 참 (${top[1]}/${MAXP})`:`진행 중인 레이스 참가 (${top[1]}/${MAXP})`;bj.disabled=top[1]>=MAXP;bj.dataset.r=top[0]}}
 $('bInv').onclick=async()=>{const u=location.origin+location.pathname+(code==='main'?'':'#'+code);const t='눈길 질주 3D 같이 타자! 방 #'+code;try{if(navigator.share){await navigator.share({title:'눈길 질주 3D',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 카톡에 붙여넣으세요')}catch(e){prompt('이 링크를 복사하세요',u)}};
+['bAll','bSolo','bJoin'].forEach(id=>$(id).addEventListener('pointerdown',goFull));
 $('bAll').onclick=()=>{const r='r'+Date.now().toString(36)+Math.floor(Math.random()*1e4);try{room&&room.send({type:'broadcast',event:'go',payload:{rid:r}})}catch(e){}startRace(r,false)};
 $('bSolo').onclick=()=>startRace('solo'+Date.now().toString(36),true);
 $('bJoin').onclick=()=>{const r=$('bJoin').dataset.r;if(r)startRace(r,false,true)};
@@ -693,7 +723,8 @@ function startRace(r,solo,late){
   if(solo){const pool=[...Array(CHARS.length).keys()].filter(i=>i!==me.ch).sort(()=>Math.random()-.5);for(let i=0;i<4;i++){const ci=pool[i];bots.push({id:'bot'+i,n:CHARS[ci].n+' 봇',ch:ci,x:slotX(i<2?i:i+5,0),vx:0,d:0,v:0,crash:0,inv:0,spin:1,f:0,skill:.97+Math.random()*.07,wob:Math.random()*100,av:makeAvatar(ci)})}P1.x=slotX(4,0);}
   state='count';cdT=3;$('lobby').hidden=true;$('result').hidden=true;showHud(true);presence()}
 function toLobby(){clearPodium();slowT=0;state='lobby';fin=0;rid='';bots.forEach(b=>dropAvatar(b.av));bots=[];$('result').hidden=true;$('lobby').hidden=false;showHud(false);Object.assign(P1,{x:cen(0),d:-6,v:0,crash:0});presence();renderWho()}
-function showHud(on){['hud','prog','ranks','hint','camBtn'].forEach(id=>$(id).hidden=!on)}
+function goFull(){try{const d=document.documentElement;if(document.fullscreenElement||!matchMedia('(pointer:coarse)').matches)return;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'})?.catch?.(()=>{})}catch(e){}}
+function showHud(on){document.body.classList.toggle('racing',!!on);if(on)goFull();['hud','prog','ranks','hint','camBtn'].forEach(id=>$(id).hidden=!on)}
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;toastT=1.4}
 
 // ================= INPUT =================
