@@ -235,6 +235,12 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
+<script>
+// auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
+const BUILD='b4';
+(async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
+if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);location.replace(location.pathname+'?v='+m[1]+location.hash)}}catch(e){}})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
