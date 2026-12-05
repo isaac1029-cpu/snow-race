@@ -138,6 +138,8 @@ button{font:inherit;cursor:pointer}
 .botn{display:flex;align-items:center;justify-content:space-between;background:#e3edf6;border-radius:14px;padding:0 6px;min-height:44px;font-weight:900;color:#11222f}
 .botn span{font-size:13px;margin-left:6px}.botn b{font-size:18px;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
 .botn button{width:38px;height:36px;border:0;border-radius:10px;background:#fff;color:#11222f;font-size:20px;font-weight:900}.botn button:disabled{opacity:.35}
+.lob #hostNote{font-size:11px;font-weight:700;color:#4b6172;text-align:center;margin:-2px 0}.lob #hostNote:empty{display:none}
+.lob.guest .b1:disabled{opacity:1;background:#c9d6e2;color:#11222f;font-size:14px}
 .lob .whobox{display:flex;gap:8px;align-items:flex-start;font-size:12px;border-top:1px solid #e3ecf4;padding-top:6px}
 .lob .wl{font-weight:700;color:#4b6172;white-space:nowrap}
 .lob #who{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:38px;overflow:auto;font-size:12px}
@@ -210,6 +212,7 @@ button{font:inherit;cursor:pointer}
         <button class="b b2" id="bJoin" hidden>진행 중인 레이스 참가</button>
         <div class="two"><div class="botn"><span>봇</span><button id="bMinus" aria-label="봇 줄이기">−</button><b id="nBot">3</b><button id="bPlus" aria-label="봇 늘리기">＋</button></div><button class="b b3" id="bInv">친구 초대</button></div><button id="bSolo" hidden></button>
       </div>
+      <div id="hostNote"></div>
       <div class="whobox"><span class="wl">방 <span id="cnt"></span></span><div id="who"></div></div>
     </div>
 
@@ -254,7 +257,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b9';
+const BUILD='b10';
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
@@ -784,26 +787,32 @@ $('nm').value=me.n;$('rc').value=code==='main'?'':code;
 const SB_URL='https://lozdfuynducelprdgvxu.supabase.co',SB_KEY='sb_publishable_MyjM26ylqvwmipNSBCbIiw_Si1igBjv';
 let sb=null,room=null;const peers=new Map();
 function num(v,lo,hi){v=Number(v);return isFinite(v)?clamp(v,lo,hi):0}
-function myState(){return{i:myId,n:me.n||CHARS[me.ch].n,ch:me.ch,s:state,r:rid,m:MAP_ID,nb:nBots,b:(state!=='lobby'&&bots.length&&!bots[0].remote)?bots.map(b=>[b.ch,+b.d.toFixed(1),+b.x.toFixed(2),+b.v.toFixed(1),+(b.vx/9).toFixed(2),+b.crash.toFixed(2),+(b.air>0?b.ay-H(b.x,b.d):b.ramp||0).toFixed(2),+(b.trick||0).toFixed(2),b.spin,b.f||0]):0,d:+P1.d.toFixed(1),x:+P1.x.toFixed(2),v:+P1.v.toFixed(1),l:+(P1.vx/9).toFixed(2),f:fin,c:+P1.crash.toFixed(2),a:+(P1.air>0?P1.ay-H(P1.x,P1.d):P1.ramp||0).toFixed(2),tk:+(P1.trick||0).toFixed(2),sp:P1.spin,h:P1.hits}}
+function myState(){return{i:myId,jt:joinT,n:me.n||CHARS[me.ch].n,ch:me.ch,s:state,r:rid,m:MAP_ID,nb:nBots,b:(state!=='lobby'&&bots.length&&!bots[0].remote)?bots.map(b=>[b.ch,+b.d.toFixed(1),+b.x.toFixed(2),+b.v.toFixed(1),+(b.vx/9).toFixed(2),+b.crash.toFixed(2),+(b.air>0?b.ay-H(b.x,b.d):b.ramp||0).toFixed(2),+(b.trick||0).toFixed(2),b.spin,b.f||0]):0,d:+P1.d.toFixed(1),x:+P1.x.toFixed(2),v:+P1.v.toFixed(1),l:+(P1.vx/9).toFixed(2),f:fin,c:+P1.crash.toFixed(2),a:+(P1.air>0?P1.ay-H(P1.x,P1.d):P1.ramp||0).toFixed(2),tk:+(P1.trick||0).toFixed(2),sp:P1.spin,h:P1.hits}}
 // free plan budget: every send costs 1 + (players-1) receives; keep project under ~80 events/s
 function sendGap(){const n=peers.size+1;return n<=1?2000:Math.max(250,Math.min(1400,n*n*1000/80))}
 let lastSend=0,sendQ=0,lastTrack=0,trackT=0;
 function bcast(){if(!room)return;lastSend=performance.now();try{room.send({type:'broadcast',event:'st',payload:myState()})}catch(e){}}
 function track(){if(!room)return;const now=performance.now(),gap=6500;clearTimeout(trackT);
   if(now-lastTrack<gap){trackT=setTimeout(track,gap-(now-lastTrack)+20);return}
-  lastTrack=now;const s=myState();try{room.track({i:s.i,n:s.n,ch:s.ch,s:s.s,r:s.r,f:s.f})}catch(e){}}
+  lastTrack=now;const s=myState();try{room.track({i:s.i,jt:s.jt,n:s.n,ch:s.ch,s:s.s,r:s.r,f:s.f})}catch(e){}}
 // called on any meaningful change: crash, finish, state change, name/char change
 function presence(){if(!room)return;const now=performance.now();if(now-lastSend>=250)bcast();else if(!sendQ)sendQ=setTimeout(()=>{sendQ=0;bcast()},250);track()}
 function upd(s,now){if(!s||typeof s!=='object'||!('s' in s))return;const id=String(s.i||'').slice(0,20);if(!id||id===myId)return;
-  if(!cfgSeen&&state==='lobby'&&s.m){cfgSeen=true;applyCfg({m:s.m,nb:s.nb})}
+  if(state==='lobby'&&s.m&&id===hostId()&&(s.m!==MAP_ID||s.nb!==nBots)){cfgSeen=true;applyCfg({m:s.m,nb:s.nb})}
   if(Array.isArray(s.b)&&String(s.r||'')===rid&&rid)remoteBots(s.b,now);
   let o=peers.get(id);const isNew=!o;if(!o){o={x:num(s.x,-500,500),d:num(s.d,-100,2000),crashT:0,c:0,av:null,v:0,l:0,tx:0,td:0,at:now};peers.set(id,o)}
-  o.id=id;o.n=String(s.n||'라이더').slice(0,10);o.ch=num(s.ch,0,CHARS.length-1)|0;o.s=String(s.s||'');o.r=String(s.r||'').slice(0,40);o.f=num(s.f,0,1e7);
+  o.id=id;if(s.jt)o.jt=num(s.jt,0,1e14);o.n=String(s.n||'라이더').slice(0,10);o.ch=num(s.ch,0,CHARS.length-1)|0;o.s=String(s.s||'');o.r=String(s.r||'').slice(0,40);o.f=num(s.f,0,1e7);
   if('d' in s){const c=num(s.c,0,CRASH);if(c>0&&o.c===0)o.crashT=c;Object.assign(o,{tx:num(s.x,-500,500),td:num(s.d,-100,2000),v:num(s.v,0,40),l:num(s.l,-1.5,1.5),c,sp:s.sp<0?-1:1,a:num(s.a,0,200),tk:num(s.tk,-60,60),h:num(s.h,0,999),at:now});if(isNew){o.x=o.tx;o.d=o.td}}
   return isNew}
-let cfgSeen=false;
+let cfgSeen=false;let joinT=Date.now();
+function hostId(){let b={id:myId,jt:joinT};for(const p of peers.values()){const jt=p.jt||Infinity;if(jt<b.jt||(jt===b.jt&&p.id<b.id))b={id:p.id,jt}}return b.id}
+const isHost=()=>!room||hostId()===myId;
+function renderHost(){const h=isHost();[...$('mapSeg').querySelectorAll('button')].forEach(b=>b.disabled=!h&&b.getAttribute('aria-pressed')!=='true');
+  const ba=$('bAll');ba.disabled=!h;ba.textContent=h?'모두 함께 출발':'👑 방장이 출발을 누르면 시작해요';$('lobby').classList.toggle('guest',!h);
+  const hb=$('hostNote');if(hb){const hp=peers.get(hostId());hb.textContent=h?(peers.size?'👑 내가 방장이에요 · 맵·봇·출발을 정해요':''):('👑 방장 '+(hp?hp.n:'')+'님이 맵·봇·출발을 정해요')}}
+
 function applyCfg(c){if(c.m&&MAPS[c.m]&&c.m!==MAP_ID)setMap(String(c.m));if(c.nb!=null){nBots=clamp(c.nb|0,0,MAXP-1);store.set('sb3_nb',nBots);renderBots()}}
-function sendCfg(){cfgSeen=true;try{room&&room.send({type:'broadcast',event:'cfg',payload:{m:MAP_ID,nb:nBots}})}catch(e){}bcast()}
+function sendCfg(){if(!isHost())return;cfgSeen=true;try{room&&room.send({type:'broadcast',event:'cfg',payload:{m:MAP_ID,nb:nBots,from:myId}})}catch(e){}bcast()}
 function remoteBots(arr,now){arr.slice(0,MAXP).forEach((a,i)=>{if(!Array.isArray(a))return;let b=bots[i];const ci=num(a[0],0,CHARS.length-1)|0;
   if(!b||!b.remote||b.ch!==ci){if(b)dropAvatar(b.av);b={id:'rb'+i,remote:1,n:CHARS[ci].n+' 봇',ch:ci,x:num(a[2],-500,500),d:num(a[1],-100,2000),vx:0,v:0,crash:0,inv:0,spin:1,f:0,av:makeAvatar(ci)};bots[i]=b}
   Object.assign(b,{td:num(a[1],-100,2000),tx:num(a[2],-500,500),v:num(a[3],0,40),l:num(a[4],-1.5,1.5),crash:num(a[5],0,CRASH),ra:num(a[6],0,200),trick:num(a[7],-60,60),spin:a[8]<0?-1:1,f:num(a[9],0,1e7),at:now})})}
@@ -816,9 +825,9 @@ function netText(){markChars();fixChar0();const n=$('net');n.textContent='';cons
 async function joinRoom(){if(!sb)return;try{room&&sb.removeChannel(room)}catch(e){}room=null;for(const o of peers.values())dropAvatar(o.av);peers.clear();netText();
   const ch=sb.channel('slope3d-'+code,{config:{broadcast:{self:false},presence:{key:myId}}});
   ch.on('broadcast',{event:'st'},m=>{if(upd(m&&m.payload,performance.now())){netText();renderWho()}})
-    .on('broadcast',{event:'go'},m=>{const d=m&&m.payload;const r=d&&String(d.rid||'').slice(0,40);if(r&&(state==='lobby'||state==='done')){if(d.m)setMap(String(d.m));startRace(r,false,false,d)}})
+    .on('broadcast',{event:'go'},m=>{const d=m&&m.payload;const r=d&&String(d.rid||'').slice(0,40);if(r&&(state==='lobby'||state==='done')&&(!d.host||d.host===hostId())){if(d.m)setMap(String(d.m));startRace(r,false,false,d)}})
     .on('broadcast',{event:'gift'},m=>{const g=m&&m.payload;if(g&&g.r===rid&&rid)addGift(num(g.x,-500,500),num(g.d,-100,3000))})
-    .on('broadcast',{event:'cfg'},m=>{const c=m&&m.payload;if(c&&state==='lobby'){cfgSeen=true;applyCfg(c)}})
+    .on('broadcast',{event:'cfg'},m=>{const c=m&&m.payload;if(c&&state==='lobby'&&(!c.from||c.from===hostId())){cfgSeen=true;applyCfg(c)}})
     .on('presence',{event:'sync'},onSync)
     .subscribe(s=>{if(s==='SUBSCRIBED'){room=ch;lastTrack=0;track();bcast();netText()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('net').textContent='연결 재시도 중…'}})}
 (()=>{try{sb=window.supabase&&supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:10}}})}catch(e){}if(!sb){$('net').textContent='오프라인 · 봇 연습만 가능';return}joinRoom()})();
@@ -861,18 +870,18 @@ addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1))||'main'
 const sLabel={lobby:'로비',count:'출발 준비',race:'질주 중',done:'완주',spec:'관전'};
 function liveRacers(){return[...peers.values()].filter(p=>(p.s==='race'||p.s==='count')&&p.r)}
 function renderWho(){if($('nBot'))renderBots();const w=$('who');w.textContent='';const rows=[{n:(me.n||CHARS[me.ch].n)+' (나)',ch:me.ch,s:state},...peers.values()];
-  for(const p of rows){const d=document.createElement('div'),i=document.createElement('i'),s=document.createElement('span'),em=document.createElement('em');i.style.background=CHARS[p.ch].col;s.textContent=`${p.n} · ${CHARS[p.ch].n}`;em.textContent=sLabel[p.s]||'';d.append(i,s,em);w.append(d)}
+  for(const p of rows){const d=document.createElement('div'),i=document.createElement('i'),s=document.createElement('span'),em=document.createElement('em');i.style.background=CHARS[p.ch].col;s.textContent=`${(p.id||myId)===hostId()&&room?'👑 ':''}${p.n} · ${CHARS[p.ch].n}`;em.textContent=sLabel[p.s]||'';d.append(i,s,em);w.append(d)}
   $('cnt').textContent=`${rows.length}명`;const live=liveRacers(),byRid={};for(const p of live)byRid[p.r]=(byRid[p.r]||0)+1;const top=Object.entries(byRid).sort((a,b)=>b[1]-a[1])[0];
   const bj=$('bJoin');bj.hidden=!top||state!=='lobby';if(top){bj.textContent=top[1]>=MAXP?`진행 중인 레이스 꽉 참 (${top[1]}/${MAXP})`:`진행 중인 레이스 참가 (${top[1]}/${MAXP})`;bj.disabled=top[1]>=MAXP;bj.dataset.r=top[0]}}
 function goMap_unused(id,follow){if(!follow&&room){try{room.send({type:'broadcast',event:'map',payload:{m:id}})}catch(e){}}store.set('sb3_map',id);const q=new URLSearchParams(location.search);if(id==='snow')q.delete('map');else q.set('map',id);q.delete('v');setTimeout(()=>location.replace(location.pathname+(q.toString()?'?'+q:'')+location.hash),follow?0:250)}
-$('mapSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m&&b.dataset.m!==MAP_ID&&ready){setMap(b.dataset.m);sendCfg()}});
+$('mapSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m&&b.dataset.m!==MAP_ID&&ready&&isHost()){setMap(b.dataset.m);sendCfg()}});
 function humans(){return 1+[...peers.values()].filter(p=>p.s==='lobby').length}
-function renderBots(){const mx=Math.max(0,MAXP-humans());const v=Math.min(nBots,mx);$('nBot').textContent=v;$('bMinus').disabled=v<=0;$('bPlus').disabled=v>=mx}
-$('bMinus').onclick=()=>{nBots=Math.max(0,Math.min(nBots,MAXP-humans())-1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
-$('bPlus').onclick=()=>{nBots=Math.min(MAXP-humans(),nBots+1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
+function renderBots(){const mx=Math.max(0,MAXP-humans());const v=Math.min(nBots,mx),h=isHost();$('nBot').textContent=v;$('bMinus').disabled=!h||v<=0;$('bPlus').disabled=!h||v>=mx;renderHost()}
+$('bMinus').onclick=()=>{if(!isHost())return;nBots=Math.max(0,Math.min(nBots,MAXP-humans())-1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
+$('bPlus').onclick=()=>{if(!isHost())return;nBots=Math.min(MAXP-humans(),nBots+1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
 $('bInv').onclick=async()=>{const u=location.origin+location.pathname+(code==='main'?'':'#'+code);const t='Snow Race 같이 타자! '+MAP.n+' · 방 #'+code;try{if(navigator.share){await navigator.share({title:'Snow Race',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 카톡에 붙여넣으세요')}catch(e){prompt('이 링크를 복사하세요',u)}};
 ['bAll','bSolo','bJoin'].forEach(id=>$(id).addEventListener('pointerdown',goFull));
-$('bAll').onclick=()=>{const r='r'+Date.now().toString(36)+Math.floor(Math.random()*1e4);const g={rid:r,m:MAP_ID,host:myId};try{room&&room.send({type:'broadcast',event:'go',payload:g})}catch(e){}startRace(r,false,false,g)};
+$('bAll').onclick=()=>{if(!isHost())return;const r='r'+Date.now().toString(36)+Math.floor(Math.random()*1e4);const g={rid:r,m:MAP_ID,host:myId};try{room&&room.send({type:'broadcast',event:'go',payload:g})}catch(e){}startRace(r,false,false,g)};
 $('bSolo').onclick=()=>startRace('solo'+Date.now().toString(36),true);
 $('bJoin').onclick=()=>{const r=$('bJoin').dataset.r;if(r)startRace(r,false,true)};
 $('bBack').onclick=()=>toLobby();
