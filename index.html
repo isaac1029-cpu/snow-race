@@ -96,6 +96,41 @@ button{font:inherit;cursor:pointer}
 .res div.me{background:#11222f;color:#fff}.res b{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 
+
+/* compact lobby: fits a phone screen without scrolling */
+.lob{padding:12px;display:flex;flex-direction:column;gap:8px}
+.lob .lrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.lob input{padding:7px 10px;font-size:16px;border-radius:10px;height:40px}
+.lob .pick{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px;margin:0}
+.lob .pv{height:auto;min-height:150px;aspect-ratio:1/1;max-height:200px}
+.lob .pvh{bottom:4px;font-size:10px}
+.lob .pinfo{gap:3px;font-size:12px}
+.lob .pt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lob .pinfo b{font-size:22px}
+.lob .pinfo em{font-size:11px;padding:0 7px}
+.lob #pRide{font-size:11px;color:#4b6172}
+.lob .pbars{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:2px}
+.lob .pbars div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 4px;font-size:11px;color:#4b6172}
+.lob .pbars div b{font-family:inherit;font-size:11px;font-weight:900;color:#11222f;text-align:right}
+.lob .pbars s{grid-column:1/-1;height:5px}
+.lob .pinfo p{font-size:11px;line-height:1.4;margin:0}
+.lob .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.lob .clamp.open{-webkit-line-clamp:unset}
+.lob #pWeak.clamp{-webkit-line-clamp:1}
+.lob .chars{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.lob .chars button{min-height:38px;flex-direction:row;justify-content:center;gap:4px;padding:3px 4px;font-size:12px;border-radius:10px;white-space:nowrap}
+.lob .chars button i{width:10px!important;height:10px!important;flex:none}
+.lob .seg{align-items:center;flex-wrap:nowrap}.lob .seg span{font-size:12px;font-weight:700;color:#4b6172;white-space:nowrap;margin-right:2px}
+.lob .seg button{min-height:36px;padding:2px 6px}
+.lob .btns{margin:0;gap:6px}
+.lob .b{min-height:44px;font-size:15px;padding:6px 10px}.lob .b1{min-height:50px;font-size:17px}
+.lob .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lob .whobox{display:flex;gap:8px;align-items:flex-start;font-size:12px;border-top:1px solid #e3ecf4;padding-top:6px}
+.lob .wl{font-weight:700;color:#4b6172;white-space:nowrap}
+.lob #who{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:38px;overflow:auto;font-size:12px}
+.lob #who div{gap:4px}.lob #who i{width:8px;height:8px}.lob #who em{margin-left:2px;font-size:11px}
+@media (max-height:700px){.lob .pv{min-height:120px;max-height:140px}.lob .clamp{-webkit-line-clamp:1}}
+
 /* mobile: the game fills the whole screen like an app */
 @media (max-width:820px),(pointer:coarse){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -136,27 +171,29 @@ button{font:inherit;cursor:pointer}
     <div class="hint" id="hint" hidden><span>◀ 왼쪽 누르기</span><span>오른쪽 누르기 ▶</span></div>
     <div id="load">설산을 만드는 중…</div>
 
-    <div class="panel" id="lobby">
-      <h2>출발 게이트</h2>
-      <p>최대 10명이 한꺼번에 내려가요. 숲 길목에서는 우르르 몰려요. 부딪히면 엎어졌다가 그 자리에서 다시 출발해요. 결승선에 먼저 닿는 사람이 이겨요.</p>
-      <div class="row2">
-        <div><label for="nm">닉네임</label><input id="nm" maxlength="10" autocomplete="off" placeholder="닉네임"></div>
-        <div><label for="rc">방 코드</label><input id="rc" maxlength="16" autocomplete="off" placeholder="main"></div>
+    <div class="panel lob" id="lobby">
+      <div class="lrow">
+        <input id="nm" maxlength="10" autocomplete="off" placeholder="닉네임" aria-label="닉네임">
+        <input id="rc" maxlength="16" autocomplete="off" placeholder="방 코드 (main)" aria-label="방 코드">
       </div>
-      <label>캐릭터</label>
-      <div class="pick"><div class="pv" id="pvBox"><canvas id="pv"></canvas><span class="pvh">끌어서 360° 돌려보기</span></div>
-        <div class="pinfo"><b id="pName"></b><span id="pRide"></span><em id="pRole"></em><div class="pbars" id="pBars"></div><span style="font-size:11px">능력치 1~10은 성향이에요. 실제 성능 차이는 ±10% 이내라 승부는 실력이 갈라요.</span><p id="pSkill"></p><p id="pWeak"></p></div></div>
+      <div class="pick">
+        <div class="pv" id="pvBox"><canvas id="pv"></canvas><span class="pvh">↻ 끌어서 회전</span></div>
+        <div class="pinfo">
+          <div class="pt"><b id="pName"></b><em id="pRole"></em></div>
+          <span id="pRide"></span>
+          <div class="pbars" id="pBars" title="능력치 1~10은 성향이에요. 실제 성능 차이는 ±10% 이내예요."></div>
+          <p id="pSkill" class="clamp" tabindex="0"></p>
+          <p id="pWeak" class="clamp"></p>
+        </div>
+      </div>
       <div class="chars" id="chars"></div>
-      <label>카메라</label>
-      <div class="seg" id="camSeg"><button data-c="high">높은 카메라</button><button data-c="chase">추격</button></div>
+      <div class="seg" id="camSeg"><span>카메라</span><button data-c="high">높은 카메라</button><button data-c="chase">추격</button></div>
       <div class="btns">
         <button class="b b1" id="bAll">모두 함께 출발</button>
         <button class="b b2" id="bJoin" hidden>진행 중인 레이스 참가</button>
-        <button class="b b3" id="bSolo">봇 4마리와 연습</button>
-        <button class="b b3" id="bInv">친구 초대 링크 보내기</button>
+        <div class="two"><button class="b b3" id="bSolo">봇과 연습</button><button class="b b3" id="bInv">친구 초대</button></div>
       </div>
-      <label>방에 있는 사람 <span id="cnt"></span></label>
-      <div id="who"></div>
+      <div class="whobox"><span class="wl">방 <span id="cnt"></span></span><div id="who"></div></div>
     </div>
 
     <div class="panel" id="result" hidden>
@@ -673,7 +710,7 @@ const chars=$('chars');
 CHARS.forEach((c,i)=>{const b=document.createElement('button'),sw=document.createElement('i'),t=document.createElement('span');sw.style.background=c.col;t.textContent=c.n;b.append(sw,t);b.setAttribute('aria-pressed',i===me.ch);b.onclick=()=>pickChar(i);chars.append(b)});
 function pickChar(i){me.ch=i;P1.ch=i;store.set('sb3_c',i);[...chars.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if(myAv){dropAvatar(myAv);myAv=makeAvatar(i)}showChar(i);presence();renderWho()}
 function showChar(i){const c=CHARS[i];$('pName').textContent=c.n;$('pRide').textContent=c.ride;$('pRole').textContent=c.role;
-  const pb=$('pBars');pb.textContent='';c.s.forEach((v,k)=>{const a=document.createElement('span'),b=document.createElement('s'),u=document.createElement('u'),n=document.createElement('span');a.textContent=STATS[k];u.style.width=v*10+'%';u.style.background=v>=9?'#e2412b':c.col;b.append(u);n.textContent=v;pb.append(a,b,n)});
+  const pb=$('pBars');pb.textContent='';c.s.forEach((v,k)=>{const d=document.createElement('div'),a=document.createElement('span'),n=document.createElement('b'),b=document.createElement('s'),u=document.createElement('u');a.textContent=STATS[k].replace('최고속도','속도');n.textContent=v;u.style.width=v*10+'%';u.style.background=v>=9?'#e2412b':'#4b6172';b.append(u);d.append(a,n,b);pb.append(d)});
   $('pSkill').innerHTML='';const s1=document.createElement('i');s1.textContent='스킬';$('pSkill').append(s1,c.skill);$('pWeak').innerHTML='';const s2=document.createElement('i');s2.textContent='약점';$('pWeak').append(s2,c.weak);
   pv.set(i)}
 // 360 preview in the lobby
@@ -691,6 +728,7 @@ const pv=(()=>{const box=$('pvBox'),c=$('pv'),r=new T.WebGLRenderer({canvas:c,an
 const camNames={high:'높게',chase:'추격',pov:'1인칭'};
 function setCam(c){me.cam=c;store.set('sb3_cam',c);[...$('camSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('camBtn').textContent='카메라: '+camNames[c]}
 $('camSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCam(b.dataset.c)});
+$('pSkill').addEventListener('click',e=>e.currentTarget.classList.toggle('open'));
 $('camBtn').onclick=e=>{e.stopPropagation();const o=['high','chase'];setCam(o[(o.indexOf(me.cam)+1)%2])};
 $('camBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 setCam(me.cam);
@@ -701,7 +739,7 @@ const sLabel={lobby:'로비',count:'출발 준비',race:'질주 중',done:'완�
 function liveRacers(){return[...peers.values()].filter(p=>(p.s==='race'||p.s==='count')&&p.r)}
 function renderWho(){const w=$('who');w.textContent='';const rows=[{n:(me.n||CHARS[me.ch].n)+' (나)',ch:me.ch,s:state},...peers.values()];
   for(const p of rows){const d=document.createElement('div'),i=document.createElement('i'),s=document.createElement('span'),em=document.createElement('em');i.style.background=CHARS[p.ch].col;s.textContent=`${p.n} · ${CHARS[p.ch].n}`;em.textContent=sLabel[p.s]||'';d.append(i,s,em);w.append(d)}
-  $('cnt').textContent=`(${rows.length}명)`;const live=liveRacers(),byRid={};for(const p of live)byRid[p.r]=(byRid[p.r]||0)+1;const top=Object.entries(byRid).sort((a,b)=>b[1]-a[1])[0];
+  $('cnt').textContent=`${rows.length}명`;const live=liveRacers(),byRid={};for(const p of live)byRid[p.r]=(byRid[p.r]||0)+1;const top=Object.entries(byRid).sort((a,b)=>b[1]-a[1])[0];
   const bj=$('bJoin');bj.hidden=!top||state!=='lobby';if(top){bj.textContent=top[1]>=MAXP?`진행 중인 레이스 꽉 참 (${top[1]}/${MAXP})`:`진행 중인 레이스 참가 (${top[1]}/${MAXP})`;bj.disabled=top[1]>=MAXP;bj.dataset.r=top[0]}}
 $('bInv').onclick=async()=>{const u=location.origin+location.pathname+(code==='main'?'':'#'+code);const t='눈길 질주 3D 같이 타자! 방 #'+code;try{if(navigator.share){await navigator.share({title:'눈길 질주 3D',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 카톡에 붙여넣으세요')}catch(e){prompt('이 링크를 복사하세요',u)}};
 ['bAll','bSolo','bJoin'].forEach(id=>$(id).addEventListener('pointerdown',goFull));
