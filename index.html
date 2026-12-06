@@ -148,6 +148,31 @@ button{font:inherit;cursor:pointer}
 @media (max-height:700px){.lob .pv{min-height:120px;max-height:140px}.lob .clamp{-webkit-line-clamp:1}.lob{gap:5px;padding:10px}.lob .b1{min-height:46px}.lob .chars button{min-height:34px}.skc .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 
 
+
+/* race HUD: big rank top-left, merged progress+ranking track on the left, big speedo bottom-centre, right side = skill only */
+.hud{left:12px;top:10px;right:auto}
+.rkb{display:flex;align-items:baseline;gap:2px;color:#fff;font-weight:900;font-style:italic;text-shadow:0 2px 0 rgba(17,34,47,.55),0 0 12px rgba(17,34,47,.35);line-height:1}
+.rkb b{font-size:54px;letter-spacing:-2px}.rkb span{font-size:22px;opacity:.9}
+.rkb.p1 b{color:#ffd23a}
+#spd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);pointer-events:none;text-align:center;z-index:2}
+#spd .num{display:flex;align-items:baseline;justify-content:center;gap:4px;color:#fff;font-style:italic;font-weight:900;line-height:.9;text-shadow:0 3px 0 rgba(17,34,47,.6),0 0 14px rgba(17,34,47,.4)}
+#spd .num b{font-size:64px;letter-spacing:-2px;font-variant-numeric:tabular-nums;min-width:2.1ch;text-align:right}
+#spd .num span{font-size:18px}
+#spd i{display:block;width:170px;height:7px;margin:6px auto 0;border-radius:4px;background:rgba(17,34,47,.35);overflow:hidden}
+#spd u{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#2fd0ff,#ffd23a 65%,#ff4b2b)}
+#spd.hot .num b{color:#ffd23a}#spd.boost .num b{color:#ff6a3d}
+#track{position:absolute;left:14px;top:84px;bottom:60px;width:150px;pointer-events:none}
+#track .ln{position:absolute;left:6px;top:0;bottom:0;width:6px;border-radius:3px;background:rgba(17,34,47,.28)}
+#track .ln em{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-style:normal;font-size:16px}
+#tdots{position:absolute;inset:0}
+#tdots .dt{position:absolute;left:3px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;transform:translateY(-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#tdots .dt.me{width:16px;height:16px;left:1px;border-color:#11222f;z-index:2}
+#tdots .lb{position:absolute;left:24px;transform:translateY(-50%);font-size:11px;font-weight:800;color:#11222f;background:rgba(255,255,255,.88);border-radius:7px;padding:1px 6px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;transition:top .15s linear}
+#tdots .lb.me{background:#11222f;color:#fff}
+#tdots .lb s{text-decoration:none;opacity:.6;margin-right:3px}
+#skPas{left:auto!important;right:14px;transform:none!important;bottom:28px;max-width:46%;white-space:normal;text-align:right}
+#skBtn{left:auto;right:16px;transform:none;bottom:26px}
+
 /* phones held sideways: two-column lobby, thumb-friendly skill button */
 @media (orientation:landscape) and (max-height:560px){
   .top h1{display:none}
@@ -166,8 +191,8 @@ button{font:inherit;cursor:pointer}
   .lob .skc .ds{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   #skBtn{left:auto;right:calc(18px + env(safe-area-inset-right));transform:none;bottom:calc(46px + env(safe-area-inset-bottom));width:76px;height:76px}
   #skPas{left:auto;right:calc(14px + env(safe-area-inset-right));transform:none;bottom:calc(46px + env(safe-area-inset-bottom))}
-  #ranks{top:calc(58px + env(safe-area-inset-top))}
-  .hud .hb{padding:4px 9px}.hud .hb b{font-size:16px}
+  #track{top:calc(70px + env(safe-area-inset-top));bottom:calc(24px + env(safe-area-inset-bottom))}
+  .rkb b{font-size:44px}#spd .num b{font-size:52px}
 }
 
 /* mobile: the game fills the whole screen like an app */
@@ -184,10 +209,11 @@ button{font:inherit;cursor:pointer}
   .panel.low{bottom:calc(12px + env(safe-area-inset-bottom));top:auto}
   .hud{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right))}
   #camBtn{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
-  #ranks{top:calc(72px + env(safe-area-inset-top))}
-  #prog{top:calc(70px + env(safe-area-inset-top));bottom:calc(70px + env(safe-area-inset-bottom))}
+  #track{top:calc(84px + env(safe-area-inset-top));bottom:calc(110px + env(safe-area-inset-bottom))}
+  #spd{bottom:calc(16px + env(safe-area-inset-bottom))}
+  #skPas{bottom:calc(28px + env(safe-area-inset-bottom))}
   .hint{bottom:calc(12px + env(safe-area-inset-bottom))}
-  #skBtn{bottom:calc(44px + env(safe-area-inset-bottom))}#skPas{bottom:calc(52px + env(safe-area-inset-bottom))}
+  #skBtn{bottom:calc(26px + env(safe-area-inset-bottom));right:calc(16px + env(safe-area-inset-right))}#skPas{bottom:calc(52px + env(safe-area-inset-bottom))}
 }
 
 #load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#11222f;z-index:5;background:#cfe0f0}
@@ -197,15 +223,10 @@ button{font:inherit;cursor:pointer}
   <div id="game">
     <canvas id="cv"></canvas>
     <div id="labels"></div>
-    <div class="hud" id="hud" hidden>
-      <div class="pill rk"><small>순위</small><span id="hR">-</span></div>
-      <div class="pill"><small>시간</small><span id="hT">0.0</span></div>
-      <div class="pill"><small>속도</small><span id="hV">0</span> km/h</div>
-      <div class="pill"><small>결승까지</small><span id="hD">0</span> m</div>
-    </div>
+    <div class="hud" id="hud" hidden><div class="rkb"><b id="hR">-</b><span id="hN"></span></div></div>
     <button id="camBtn" hidden>카메라: 높게</button>
-    <div id="prog" hidden></div>
-    <div id="ranks" hidden></div>
+    <div id="spd" hidden><div class="num"><b id="hV">0</b><span>km/h</span></div><i><u id="hVb"></u></i></div>
+    <div id="track" hidden><div class="ln"><em>🏁</em></div><div id="tdots"></div></div>
     <div id="cd" class="big"></div>
     <div id="toast" class="big"></div>
     <div class="hint" id="hint" hidden><span>◀ 왼쪽 누르기</span><span>오른쪽 누르기 ▶</span></div>
@@ -281,7 +302,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b16';
+const BUILD='b18';
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
@@ -826,9 +847,9 @@ function presence(){if(!room)return;const now=performance.now();if(now-lastSend>
 function upd(s,now){if(!s||typeof s!=='object'||!('s' in s))return;const id=String(s.i||'').slice(0,20);if(!id||id===myId)return;
   if(state==='lobby'&&s.m&&id===hostId()&&(s.m!==MAP_ID||s.nb!==nBots)){cfgSeen=true;applyCfg({m:s.m,nb:s.nb})}
   if(Array.isArray(s.b)&&String(s.r||'')===rid&&rid)remoteBots(s.b,now);
-  let o=peers.get(id);const isNew=!o;if(!o){o={x:num(s.x,-500,500),d:num(s.d,-100,2000),crashT:0,c:0,av:null,v:0,l:0,tx:0,td:0,at:now};peers.set(id,o)}
+  let o=peers.get(id);const isNew=!o;if(!o){o={x:num(s.x,-500,500),d:num(s.d,-100,FIN+400),crashT:0,c:0,av:null,v:0,l:0,tx:0,td:0,at:now};peers.set(id,o)}
   o.id=id;if(s.jt)o.jt=num(s.jt,0,1e14);o.grow=num(s.gw,0,1);o.n=String(s.n||'라이더').slice(0,10);o.ch=num(s.ch,0,CHARS.length-1)|0;o.s=String(s.s||'');o.r=String(s.r||'').slice(0,40);o.f=num(s.f,0,1e7);
-  if('d' in s){const c=num(s.c,0,CRASH);if(c>0&&o.c===0)o.crashT=c;Object.assign(o,{tx:num(s.x,-500,500),td:num(s.d,-100,2000),v:num(s.v,0,40),l:num(s.l,-1.5,1.5),c,sp:s.sp<0?-1:1,a:num(s.a,0,200),tk:num(s.tk,-60,60),h:num(s.h,0,999),at:now});if(isNew){o.x=o.tx;o.d=o.td}}
+  if('d' in s){const c=num(s.c,0,CRASH);if(c>0&&o.c===0)o.crashT=c;Object.assign(o,{tx:num(s.x,-500,500),td:num(s.d,-100,FIN+400),v:num(s.v,0,40),l:num(s.l,-1.5,1.5),c,sp:s.sp<0?-1:1,a:num(s.a,0,200),tk:num(s.tk,-60,60),h:num(s.h,0,999),at:now});if(isNew){o.x=o.tx;o.d=o.td}}
   return isNew}
 let cfgSeen=false;let joinT=Date.now();
 function hostId(){let b={id:myId,jt:joinT};for(const p of peers.values()){const jt=p.jt||Infinity;if(jt<b.jt||(jt===b.jt&&p.id<b.id))b={id:p.id,jt}}return b.id}
@@ -840,8 +861,8 @@ function renderHost(){const h=isHost();[...$('mapSeg').querySelectorAll('button'
 function applyCfg(c){if(c.m&&MAPS[c.m]&&c.m!==MAP_ID)setMap(String(c.m));if(c.nb!=null){nBots=clamp(c.nb|0,0,MAXP-1);store.set('sb3_nb',nBots);renderBots()}}
 function sendCfg(){if(!isHost())return;cfgSeen=true;try{room&&room.send({type:'broadcast',event:'cfg',payload:{m:MAP_ID,nb:nBots,from:myId}})}catch(e){}bcast()}
 function remoteBots(arr,now){arr.slice(0,MAXP).forEach((a,i)=>{if(!Array.isArray(a))return;let b=bots[i];const ci=num(a[0],0,CHARS.length-1)|0;
-  if(!b||!b.remote||b.ch!==ci){if(b)dropAvatar(b.av);b={id:'rb'+i,remote:1,n:CHARS[ci].n+' 봇',ch:ci,x:num(a[2],-500,500),d:num(a[1],-100,2000),vx:0,v:0,crash:0,inv:0,spin:1,f:0,av:makeAvatar(ci)};bots[i]=b}
-  Object.assign(b,{td:num(a[1],-100,2000),tx:num(a[2],-500,500),v:num(a[3],0,40),l:num(a[4],-1.5,1.5),crash:num(a[5],0,CRASH),ra:num(a[6],0,200),trick:num(a[7],-60,60),spin:a[8]<0?-1:1,f:num(a[9],0,1e7),grow:num(a[10],0,1),at:now})})}
+  if(!b||!b.remote||b.ch!==ci){if(b)dropAvatar(b.av);b={id:'rb'+i,remote:1,n:CHARS[ci].n+' 봇',ch:ci,x:num(a[2],-500,500),d:num(a[1],-100,FIN+400),vx:0,v:0,crash:0,inv:0,spin:1,f:0,av:makeAvatar(ci)};bots[i]=b}
+  Object.assign(b,{td:num(a[1],-100,FIN+400),tx:num(a[2],-500,500),v:num(a[3],0,40),l:num(a[4],-1.5,1.5),crash:num(a[5],0,CRASH),ra:num(a[6],0,200),trick:num(a[7],-60,60),spin:a[8]<0?-1:1,f:num(a[9],0,1e7),grow:num(a[10],0,1),at:now})})}
 function fixChar0(){if(state==='lobby')setTimeout(fixChar,0)}
 function onSync(){if(!room)return;let st={};try{st=room.presenceState()}catch(e){}const seen=new Set(),now=performance.now();let added=false;
   for(const k in st)for(const m of st[k]||[]){const id=String(m.i||'').slice(0,20);if(!id||id===myId)continue;seen.add(id);if(upd(m,now))added=true}
@@ -930,7 +951,7 @@ function startRace(r,solo,late,g){
   state='count';cdT=3;$('lobby').hidden=true;$('result').hidden=true;showHud(true);presence()}
 function toLobby(){clearPodium();clearGifts();P1.launch=0;P1.grow=0;if(myAv)skinFx(myAv,P1);slowT=0;state='lobby';fin=0;rid='';bots.forEach(b=>dropAvatar(b.av));bots=[];$('result').hidden=true;$('lobby').hidden=false;showHud(false);Object.assign(P1,{x:cen(0),d:-6,v:0,crash:0});presence();renderWho()}
 function goFull(){try{const d=document.documentElement;if(document.fullscreenElement||!matchMedia('(pointer:coarse)').matches)return;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'})?.catch?.(()=>{})}catch(e){}}
-function showHud(on){document.body.classList.toggle('racing',!!on);if(on)goFull();['hud','prog','ranks','hint','camBtn'].forEach(id=>$(id).hidden=!on);const k=CHARS[me.ch].sk;$('skBtn').hidden=!on||!k.act;$('skPas').hidden=!on||!!k.act;if(on){$('skBtn').querySelector('.ic').textContent=k.ic;$('skBtn').querySelector('.nm').textContent=k.nm;$('skPas').textContent=k.ic+' '+k.nm+' · 자동'}}
+function showHud(on){document.body.classList.toggle('racing',!!on);if(on)goFull();['hud','track','spd'].forEach(id=>$(id).hidden=!on);$('camBtn').hidden=true;$('hint').hidden=!on;clearTimeout(window.__hintT);if(on)window.__hintT=setTimeout(()=>{$('hint').hidden=true},6000);const k=CHARS[me.ch].sk;$('skBtn').hidden=!on||!k.act;$('skPas').hidden=!on||!!k.act;if(on){$('skBtn').querySelector('.ic').textContent=k.ic;$('skBtn').querySelector('.nm').textContent=k.nm;$('skPas').textContent=k.ic+' '+k.nm+' · 자동'}}
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;toastT=1.4}
 
 // ================= INPUT =================
@@ -1059,11 +1080,18 @@ function labelFor(id,name,col,x,y,z){let el=labelEls.get(id);if(!el){el=document
 function racers(){const L=[{n:me.n||CHARS[me.ch].n,ch:me.ch,d:P1.d,f:fin,me:1}];for(const b of bots)L.push({n:b.n,ch:b.ch,d:b.d,f:b.f});for(const p of peers.values())if(p.r===rid&&rid)L.push({n:p.n,ch:p.ch,d:p.d,f:p.f});
   return L.sort((a,b)=>(a.f&&b.f)?a.f-b.f:a.f?-1:b.f?1:b.d-a.d)}
 const fmt=ms=>(ms/1000).toFixed(2)+'초';
-function hud(){if(state==='lobby')return;const t=state==='race'?performance.now()-t0:fin||0;$('hT').textContent=(t/1000).toFixed(1);$('hV').textContent=Math.round(P1.v*3.6);$('hD').textContent=Math.max(0,Math.round(FIN-P1.d));
-  const L=racers(),ri=L.findIndex(r=>r.me);$('hR').textContent=`${ri+1}/${L.length}`;
-  $('prog').innerHTML=L.map(r=>`<i style="top:${clamp(r.d/FIN*100,0,100)}%;background:${CHARS[r.ch].col}${r.me?';z-index:2;box-shadow:0 0 0 2px #11222f':''}"></i>`).join('');
-  const rk=$('ranks');rk.textContent='';L.slice(0,MAXP).forEach((r,i)=>{const d=document.createElement('div');d.className=r.me?'me':'';d.textContent=`${i+1}. ${r.n}${r.f?' · 완주':''}`;rk.append(d)})}
-setInterval(hud,120);
+const tEls=new Map();
+function hud(){if(state==='lobby')return;const kmh=Math.round(P1.v*3.6);$('hV').textContent=kmh;$('hVb').style.width=clamp(kmh/170*100,0,100)+'%';const sp=$('spd');sp.classList.toggle('hot',kmh>=120);sp.classList.toggle('boost',!!P1.launch||(P1.dash>0));
+  const L=racers(),ri=L.findIndex(r=>r.me);$('hR').textContent=ri+1;$('hN').textContent='/'+L.length;$('hR').parentElement.classList.toggle('p1',ri===0);
+  const box=$('tdots'),Hh=box.clientHeight||300,seen=new Set();
+  const items=L.map((r,i)=>({r,i,key:r.me?'me':(r.n+'|'+r.ch),y:(1-clamp(r.f?1:r.d/FIN,0,1))*Hh}));
+  const byY=[...items].sort((a,b)=>a.y-b.y);let last=-1e9;for(const it of byY){it.ly=Math.max(it.y,last+18);last=it.ly}
+  const over=last-Hh;if(over>0){for(let k=byY.length-1,lim=Hh;k>=0;k--){byY[k].ly=Math.min(byY[k].ly,lim);lim=byY[k].ly-18}}
+  for(const it of items){seen.add(it.key);let e=tEls.get(it.key);if(!e){const dt=document.createElement('i'),lb=document.createElement('div');dt.className='dt';lb.className='lb';box.append(dt,lb);e={dt,lb};tEls.set(it.key,e)}
+    const me=!!it.r.me;e.dt.className='dt'+(me?' me':'');e.lb.className='lb'+(me?' me':'');e.dt.style.top=it.y+'px';e.dt.style.background=CHARS[it.r.ch].col;e.lb.style.top=it.ly+'px';
+    const txt=(it.i+1)+' '+it.r.n+(it.r.f?' 🏁':'');if(e.lb.dataset.t!==txt){e.lb.dataset.t=txt;e.lb.textContent='';const n=document.createElement('s');n.textContent=it.i+1;e.lb.append(n,it.r.n+(it.r.f?' 🏁':''))}}
+  for(const[k,e]of tEls)if(!seen.has(k)){e.dt.remove();e.lb.remove();tEls.delete(k)}}
+setInterval(hud,100);
 function showResult(){if(state!=='done')return;podium=true;$('result').classList.add('low');$('result').hidden=false;showHud(false);const best=store.get('sb4_best_'+MAP_ID,0);const L0=racers(),ri=L0.findIndex(r=>r.me)+1;
   $('rTitle').textContent=ri===1?'1등! 우승이에요':`${ri}등으로 완주!`;$('rSub').textContent=`기록 ${fmt(fin)} · 넘어진 횟수 ${P1.hits}번 · 개인 최고 ${best?fmt(best):'-'}`;
   const draw=()=>{if($('result').hidden)return;const L=racers(),box=$('rList');box.textContent='';L.forEach((r,i)=>{const d=document.createElement('div');d.className=r.me?'me':'';const a=document.createElement('span'),n=document.createElement('span'),b=document.createElement('b');a.textContent=(i+1)+'위';n.textContent=`${r.n} · ${CHARS[r.ch].n}`+(r.me?' (나)':'');b.textContent=r.f?fmt(r.f):`${Math.max(0,Math.round(FIN-r.d))}m 남음`;d.append(a,n,b);box.append(d)});setTimeout(draw,500)};draw()}
