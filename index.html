@@ -253,8 +253,14 @@ html.land #cd{font-size:96px;padding-top:70px}
 #spd{top:calc(12px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important}
 #spd .num b{font-size:46px!important}#spd .num span{font-size:15px}#spd i{width:130px;height:6px;margin-top:4px}
 #skBtn{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(22px + env(safe-area-inset-bottom))!important}
-#skPas{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(26px + env(safe-area-inset-bottom))!important;text-align:center!important;max-width:78%!important}
-html.land #spd .num b{font-size:40px!important}
+#skPas{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(30px + env(safe-area-inset-bottom))!important;text-align:center!important;max-width:124px!important;font-size:11px!important;line-height:1.3;padding:5px 8px!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.land #spd .num b{font-size:40px!important}html.land #skPas{bottom:calc(22px + env(safe-area-inset-bottom))!important;max-width:118px!important}#skBtn:not([hidden])~#skPas{display:none!important}
+/* steering arrows (visual only: the whole left/right half still steers) */
+.ctl{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(17,34,47,.3);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;pointer-events:none;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .08s,background .08s,opacity .6s}
+#ctlL{left:calc(50% - 56px - 14px - 66px)}#ctlR{left:calc(50% + 56px + 14px)}
+.ctl.on{background:rgba(226,65,43,.85);transform:scale(.92)}.ctl.dim{opacity:.45}.ctl.dim.on{opacity:1}
+html.land .ctl{width:58px;height:58px;font-size:24px;bottom:calc(22px + env(safe-area-inset-bottom))}html.land #ctlL{left:calc(50% - 52px - 18px - 58px)}html.land #ctlR{left:calc(50% + 52px + 18px)}
+#track{bottom:calc(130px + env(safe-area-inset-bottom))!important}html.land #track{bottom:calc(96px + env(safe-area-inset-bottom))!important}
 #load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#11222f;z-index:5;background:#cfe0f0}
 </style>
 <header class="top"><h1>Snow <span>Race</span></h1><div id="net">연결 중…</div></header>
@@ -272,6 +278,7 @@ html.land #spd .num b{font-size:40px!important}
     <div class="hint" id="hint" hidden><span>◀ 왼쪽 누르기</span><span>오른쪽 누르기 ▶</span></div>
     <button id="skBtn" hidden aria-label="스킬 쓰기"><span class="ring"></span><span class="ic"></span><span class="nm"></span><span class="ct"></span></button>
     <div id="skPas" hidden></div>
+    <div id="ctlL" class="ctl" hidden aria-hidden="true">◀</div><div id="ctlR" class="ctl" hidden aria-hidden="true">▶</div>
     <button id="a2hs" type="button" hidden>📲 공유 → <b>홈 화면에 추가</b>하면 주소창 없이 전체화면 <s>✕</s></button>
     <button id="rotHint" type="button">📱 가로로 돌리면 더 넓게 보여요 <s>✕</s></button>
     <div id="load">설산을 만드는 중…</div>
@@ -343,7 +350,7 @@ html.land #spd .num b{font-size:40px!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b31';
+const BUILD='b32';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -1165,11 +1172,11 @@ function showTeach(){const c=CHARS[me.ch],k=c.sk,t=$('teach');t.querySelector('.
 function hideTeach(now){const t=$('teach');$('skBtn').classList.remove('teach');if(t.hidden)return;if(now){t.hidden=true;return}t.classList.add('fade');clearTimeout(window.__teachT);window.__teachT=setTimeout(()=>{t.hidden=true},450)}
 function toLobby(){hideTeach(true);clearPodium();clearGifts();P1.launch=0;P1.grow=0;if(myAv)skinFx(myAv,P1);slowT=0;state='lobby';fin=0;rid='';bots.forEach(b=>dropAvatar(b.av));bots=[];$('result').hidden=true;$('lobby').hidden=false;showHud(false);Object.assign(P1,{x:cen(0),d:-6,v:0,crash:0});presence();renderWho()}
 function goFull(){try{const d=document.documentElement;if(document.fullscreenElement||!matchMedia('(pointer:coarse)').matches)return;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'})?.catch?.(()=>{})}catch(e){}}
-function showHud(on){document.body.classList.toggle('racing',!!on);if(on)goFull();['hud','track','spd'].forEach(id=>$(id).hidden=!on);$('camBtn').hidden=true;$('hint').hidden=!on;clearTimeout(window.__hintT);if(on)window.__hintT=setTimeout(()=>{$('hint').hidden=true},6000);const k=CHARS[me.ch].sk;$('skBtn').hidden=!on||!k.act;$('skPas').hidden=!on||!!k.act;if(on){$('skBtn').querySelector('.ic').textContent=k.ic;$('skBtn').querySelector('.nm').textContent=k.nm;$('skPas').textContent=k.ic+' '+k.nm+' · 자동'}}
+function showHud(on){{const L=$('ctlL'),R=$('ctlR');for(const e of[L,R]){e.hidden=!on;e.classList.remove('dim')}clearTimeout(window.__ctlT);if(on)window.__ctlT=setTimeout(()=>{L.classList.add('dim');R.classList.add('dim')},7000)}document.body.classList.toggle('racing',!!on);if(on)goFull();['hud','track','spd'].forEach(id=>$(id).hidden=!on);$('camBtn').hidden=true;$('hint').hidden=true;clearTimeout(window.__hintT);if(on)window.__hintT=setTimeout(()=>{$('hint').hidden=true},6000);const k=CHARS[me.ch].sk;$('skBtn').hidden=!on||!k.act;$('skPas').hidden=!on||!!k.act;if(on){$('skBtn').querySelector('.ic').textContent=k.ic;$('skBtn').querySelector('.nm').textContent=k.nm;$('skPas').textContent=k.ic+' '+k.nm+' · 자동'}}
 let toastT=0;function toast(t,hot){const e=$('toast');e.textContent=t;e.classList.toggle('hot',!!hot);e.style.opacity=1;toastT=hot?1.8:1.4}
 
 // ================= INPUT =================
-const ptrs=new Map(),keys={l:0,r:0};const calc=()=>{let s=0;for(const v of ptrs.values())s+=v;steer=clamp(s+keys.r-keys.l,-1,1)};
+const ptrs=new Map(),keys={l:0,r:0};const calc=()=>{let s=0;for(const v of ptrs.values())s+=v;steer=clamp(s+keys.r-keys.l,-1,1);$('ctlL').classList.toggle('on',steer<-.1);$('ctlR').classList.toggle('on',steer>.1)};
 const game=$('game');
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();ptrs.set(e.pointerId,e.clientX-r.left<r.width/2?-1:1);cv.setPointerCapture?.(e.pointerId);calc()});
 const up=e=>{ptrs.delete(e.pointerId);calc()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
