@@ -281,7 +281,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b13';
+const BUILD='b14';
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
@@ -596,6 +596,8 @@ const CHARS=[
 const k10=v=>1+(v-5.5)/4.5*.1;
 const ST=CHARS.map(c=>{const[s,a,t,w,j,r]=c.s;return{spd:k10(s),acc:k10(a),turn:k10(t),mass:170*k10(w),jump:k10(j),dur:.5+1.2*(2-k10(r))}});
 const MODEL_SCALE=.62;
+// small, low-slung characters are scaled up so they read on screen like the others (collision size unchanged)
+const SIZE={penguin:1.35,leopard:1.25,seal:1.2};
 const modelOf=(()=>{const THREE=T;let tris=0;
 const mats={};const M=c=>typeof c!=='string'?c:mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.85}));
 const G={ico:new THREE.IcosahedronGeometry(1,1),box:new THREE.BoxGeometry(1,1,1),cone:new THREE.ConeGeometry(1,1,6),cyl:new THREE.CylinderGeometry(1,1,1,8),hex:new THREE.CylinderGeometry(1,1,1,6),tor:new THREE.TorusGeometry(.9,.34,7,14),ros:new THREE.TorusGeometry(1,.34,3,7),sph:new THREE.SphereGeometry(1,10,8),sphL:new THREE.SphereGeometry(1,8,6)};
@@ -777,7 +779,7 @@ goggle(g,{shades:1,c:[0,1.08,1.04],R:.33,y:.06,w:.6,h:.125,zs:.94,tilt:-.03,top:
 const TPL=[],DEF_OBC=THREE.Material.prototype.onBeforeCompile;
 const special=m=>{const t=m.material;return t.transparent||t.vertexColors||t.onBeforeCompile!==DEF_OBC||(t.metalness||0)>.2};
 return i=>{if(TPL[i])return TPL[i];const g=new THREE.Group();build[CHARS[i].id](g);g.updateMatrixWorld(true);
-  const FIX=new THREE.Matrix4().compose(new THREE.Vector3(),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,CHARS[i].id==='polar'?PI/2:PI,0)),new THREE.Vector3(MODEL_SCALE,MODEL_SCALE,MODEL_SCALE));
+  const FIX=new THREE.Matrix4().compose(new THREE.Vector3(),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,CHARS[i].id==='polar'?PI/2:PI,0)),new THREE.Vector3(1,1,1).multiplyScalar(MODEL_SCALE*(SIZE[CHARS[i].id]||1)));
   const root=new THREE.Group(),items=[];let n=0;
   g.traverse(o=>{if(!o.isMesh)return;const gi=o.geometry;n+=(gi.index?gi.index.count:gi.attributes.position.count)/3;const rolls=o.parent===g.userData.ball;
     if(rolls||special(o)){if(o.userData.patL)o.userData.patL.copy(o.matrix);const holder=new THREE.Group();holder.matrixAutoUpdate=false;holder.matrix.multiplyMatrices(FIX,o.parent.matrixWorld);
