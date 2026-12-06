@@ -147,6 +147,29 @@ button{font:inherit;cursor:pointer}
 .lob #who div{gap:4px}.lob #who i{width:8px;height:8px}.lob #who em{margin-left:2px;font-size:11px}
 @media (max-height:700px){.lob .pv{min-height:120px;max-height:140px}.lob .clamp{-webkit-line-clamp:1}.lob{gap:5px;padding:10px}.lob .b1{min-height:46px}.lob .chars button{min-height:34px}.skc .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 
+
+/* phones held sideways: two-column lobby, thumb-friendly skill button */
+@media (orientation:landscape) and (max-height:560px){
+  .top h1{display:none}
+  .top{justify-content:flex-end;padding-top:calc(env(safe-area-inset-top) + 6px)}
+  .panel.lob{top:50%;width:min(96%,900px);max-height:calc(100% - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-auto-flow:row dense;column-gap:12px;row-gap:6px;padding:10px 12px;align-content:start}
+  .lob>.lrow,.lob>.pick{grid-column:1}
+  .lob>.chars,.lob>.seg,.lob>.btns,.lob>#hostNote,.lob>.whobox{grid-column:2}
+  .lob>.pick{grid-row:2 / span 6}
+  .lob>.lrow{grid-row:1}
+  .lob .pick{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
+  .lob .pv{min-height:0;max-height:none;aspect-ratio:auto;height:100%}
+  .lob .chars button{min-height:30px;font-size:11px}
+  .lob .seg button{min-height:32px}
+  .lob .b{min-height:38px;font-size:14px}.lob .b1{min-height:42px;font-size:15px}
+  .lob .botn{min-height:38px}
+  .lob .skc .ds{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #skBtn{left:auto;right:calc(18px + env(safe-area-inset-right));transform:none;bottom:calc(46px + env(safe-area-inset-bottom));width:76px;height:76px}
+  #skPas{left:auto;right:calc(14px + env(safe-area-inset-right));transform:none;bottom:calc(46px + env(safe-area-inset-bottom))}
+  #ranks{top:calc(58px + env(safe-area-inset-top))}
+  .hud .hb{padding:4px 9px}.hud .hb b{font-size:16px}
+}
+
 /* mobile: the game fills the whole screen like an app */
 @media (max-width:820px),(pointer:coarse){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -258,7 +281,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b12';
+const BUILD='b13';
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
@@ -777,7 +800,7 @@ function poseAvatar(a,x,d,lean,crashT,spin,blink,time,yAbs,trick){const gy=H(x,d
 
 // ================= STATE =================
 const myId=Math.random().toString(36).slice(2,10);
-const me={n:store.get('sb3_n',''),ch:store.get('sb3_c',0),cam:store.get('sb3_cam','high')};if(me.cam!=='chase')me.cam='high';
+const me={n:store.get('sb3_n',''),ch:store.get('sb3_c',0),cam:store.get('sb4_cam','chase')};if(me.cam!=='high')me.cam='chase';
 const P1={x:0,vx:0,d:0,v:0,crash:0,spin:1,inv:0,hits:0};
 let nBots=clamp(store.get('sb3_nb',3)|0,0,8);let state='lobby',rid='',cdT=0,t0=0,fin=0,steer=0,myAv=null,slot=0,bots=[],ready=false;
 const clean=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,16);
@@ -861,7 +884,7 @@ const pv=(()=>{const box=$('pvBox'),c=$('pv'),r=new T.WebGLRenderer({canvas:c,an
   return{set(i){if(mesh)hold.remove(mesh);mesh=modelOf(i).clone(true);hold.add(mesh);mesh.userData.spin=false},
     draw(dt,t){if(!mesh)return;if(auto>0)auto-=dt;else yaw+=dt*.6;if(mesh.userData.spin)mesh.rotation.y=t*.6;const R0=4.2;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*R0,.85+Math.sin(pitch)*R0,Math.cos(yaw)*Math.cos(pitch)*R0);cam.lookAt(0,.75,0);r.render(sc,cam)}}})();
 const camNames={high:'높게',chase:'추격',pov:'1인칭'};
-function setCam(c){me.cam=c;store.set('sb3_cam',c);[...$('camSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('camBtn').textContent='카메라: '+camNames[c]}
+function setCam(c){me.cam=c;store.set('sb4_cam',c);[...$('camSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('camBtn').textContent='카메라: '+camNames[c]}
 $('camSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCam(b.dataset.c)});
 $('camBtn').onclick=e=>{e.stopPropagation();const o=['high','chase'];setCam(o[(o.indexOf(me.cam)+1)%2])};
 $('camBtn').addEventListener('pointerdown',e=>e.stopPropagation());
@@ -928,7 +951,7 @@ function hitRider(o,dir){if(o===P1||(bots.includes(o)&&!o.remote)){crash(o,dir);
 function skInit(r){r.cd=0;r.skT=0;r.gifts=5;r.sb=0;r.grow=0;r.dash=0}
 let GIFTS=[];const giftMesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshLambertMaterial({color:'#ffffff'}),80);giftMesh.count=0;giftMesh.frustumCulled=false;S3.add(giftMesh);
 const giftRib=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshLambertMaterial({color:'#ffcf3a'}),80);giftRib.count=0;giftRib.frustumCulled=false;S3.add(giftRib);
-function addGift(x,d,c){if(GIFTS.length>=80)return;GIFTS.push({x,d,c:c||['#e2412b','#2f7ae0','#18b3a3','#7b4fc9'][GIFTS.length%4]});drawGifts()}
+function addGift(x,d,c){if(GIFTS.length>=80)return;GIFTS.push({x,d,c:c||'#d7263d'});drawGifts()}
 function drawGifts(){GIFTS.forEach((g,i)=>{const y=H(g.x,g.d);dummy.position.set(g.x,y+.45,-g.d);dummy.rotation.set(0,i*.7,0);dummy.scale.set(.9,.9,.9);dummy.updateMatrix();giftMesh.setMatrixAt(i,dummy.matrix);giftMesh.setColorAt(i,C(g.c));dummy.scale.set(.95,.95,.2);dummy.updateMatrix();giftRib.setMatrixAt(i,dummy.matrix)});
   giftMesh.count=giftRib.count=GIFTS.length;giftMesh.instanceMatrix.needsUpdate=giftRib.instanceMatrix.needsUpdate=true;if(giftMesh.instanceColor)giftMesh.instanceColor.needsUpdate=true}
 function clearGifts(){GIFTS=[];giftMesh.count=giftRib.count=0}
@@ -1019,9 +1042,9 @@ function updateCam(dt,t,tx,td,crashing,airH){airH=airH||0;if(podium){const px=ce
   const gy=H(tx,td)+airH*(P1.launch&&state!=='spec'?1:.6);let cp,cl,k=Math.min(1,dt*5);
   if(state==='lobby'){const a=t/6000;cp=new T.Vector3(tx+Math.sin(a)*7,gy+3,-(td-Math.cos(a)*7));cl=new T.Vector3(tx,gy+1,-td);k=Math.min(1,dt*2)}
   else if(me.cam==='pov'&&!crashing&&state!=='spec'){cp=new T.Vector3(tx,gy+1.6,-td+.2);cl=new T.Vector3(tx+P1.vx*.8,H(tx,td+30)+.2,-(td+30));k=Math.min(1,dt*12)}
-  else if(me.cam==='chase'){const bd=td-6;cp=new T.Vector3(tx,Math.max(H(tx,bd)+1.5,gy+3),-bd);cl=new T.Vector3(tx,(P1.launch?gy-6:H(tx,td+28)+1),-(td+28))}
+  else if(me.cam==='chase'){const por=cam.aspect<1,bd=td-(por?8.5:6.5),la=por?34:30;cp=new T.Vector3(tx,Math.max(H(tx,bd)+1.5,gy+(por?3.6:2.6)),-bd);cl=new T.Vector3(tx,(P1.launch?gy-6:H(tx,td+la)+1),-(td+la))}
   else{const bd=td-12;cp=new T.Vector3(tx,Math.max(H(tx,bd)+4,gy+11),-bd);cl=new T.Vector3(tx,(P1.launch?gy-8:H(tx,td+26)+1),-(td+26))}
-  if(state!=='lobby'&&me.cam!=='pov')clearView(cp,tx,gy+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*14);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov')clearView(camPos,tx,gy+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y=gh;cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=58+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
+  if(state!=='lobby'&&me.cam!=='pov')clearView(cp,tx,gy+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*14);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov')clearView(camPos,tx,gy+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y=gh;cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=(cam.aspect<1?64:54)+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
   if(state!=='lobby'&&!(me.cam==='pov'&&!crashing)){const rh=new T.Vector3(tx,gy+.8,-td);for(let i=0;i<6;i++){cam.updateMatrixWorld();const v=rh.clone().project(cam);if(v.y>-.5&&v.y<.65&&Math.abs(v.x)<.15)break;lk.lerp(rh,.3);cam.lookAt(lk)}}}
 function layout(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,0,w,h);cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(layout);ro.observe(cv);layout();
