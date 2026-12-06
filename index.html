@@ -238,7 +238,7 @@ button{font:inherit;cursor:pointer}
     <div class="panel lob" id="lobby">
       <div class="lrow">
         <input id="nm" maxlength="10" autocomplete="off" placeholder="닉네임" aria-label="닉네임">
-        <input id="rc" maxlength="16" autocomplete="off" placeholder="방 코드 (main)" aria-label="방 코드">
+        <input id="rc" maxlength="16" autocomplete="off" placeholder="방 코드" aria-label="방 코드">
       </div>
       <div class="pick">
         <div class="pv" id="pvBox"><canvas id="pv"></canvas><span class="pvh">↻ 끌어서 회전</span></div>
@@ -303,7 +303,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b22';
+const BUILD='b23';
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
@@ -948,8 +948,10 @@ const me={n:store.get('sb3_n',''),ch:store.get('sb3_c',0),cam:'chase'};
 const P1={x:0,vx:0,d:0,v:0,crash:0,spin:1,inv:0,hits:0};
 let nBots=clamp(store.get('sb3_nb',3)|0,0,8);let state='lobby',rid='',cdT=0,t0=0,fin=0,steer=0,myAv=null,slot=0,bots=[],ready=false;
 const clean=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,16);
-let code=clean(location.hash.slice(1))||'main';
-$('nm').value=me.n;$('rc').value=code==='main'?'':code;
+const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
+const setHash=c=>{try{history.replaceState(null,'',location.pathname+location.search+'#'+c)}catch(_){}};
+let code=clean(location.hash.slice(1))||newCode();setHash(code);
+$('nm').value=me.n;$('rc').value=code;
 
 // ================= NETWORK (Supabase Realtime) =================
 const SB_URL='https://lozdfuynducelprdgvxu.supabase.co',SB_KEY='sb_publishable_MyjM26ylqvwmipNSBCbIiw_Si1igBjv';
@@ -1034,8 +1036,8 @@ $('camBtn').onclick=e=>{e.stopPropagation();const o=['high','chase'];setCam(o[(o
 $('camBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 setCam(me.cam);
 $('nm').addEventListener('input',e=>{me.n=e.target.value.trim().slice(0,10);store.set('sb3_n',me.n);presence();renderWho()});
-$('rc').addEventListener('change',e=>{const c=clean(e.target.value)||'main';e.target.value=c==='main'?'':c;if(c!==code){code=c;try{location.hash=c==='main'?'':c}catch(_){}joinRoom()}});
-addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1))||'main';if(c!==code){code=c;$('rc').value=c==='main'?'':c;joinRoom()}});
+$('rc').addEventListener('change',e=>{const c=clean(e.target.value)||newCode();e.target.value=c;if(c!==code){code=c;setHash(c);joinRoom()}});
+addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1));if(c&&c!==code){code=c;$('rc').value=c;joinRoom()}});
 const sLabel={lobby:'로비',count:'출발 준비',race:'질주 중',done:'완주',spec:'관전'};
 function liveRacers(){return[...peers.values()].filter(p=>(p.s==='race'||p.s==='count')&&p.r)}
 function renderWho(){if($('nBot'))renderBots();const w=$('who');w.textContent='';const rows=[{n:(me.n||CHARS[me.ch].n)+' (나)',ch:me.ch,s:state},...peers.values()];
@@ -1048,7 +1050,7 @@ function humans(){return 1+[...peers.values()].filter(p=>p.s==='lobby').length}
 function renderBots(){const mx=Math.max(0,MAXP-humans());const v=Math.min(nBots,mx),h=isHost();$('nBot').textContent=v;$('bMinus').disabled=!h||v<=0;$('bPlus').disabled=!h||v>=mx;renderHost()}
 $('bMinus').onclick=()=>{if(!isHost())return;nBots=Math.max(0,Math.min(nBots,MAXP-humans())-1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
 $('bPlus').onclick=()=>{if(!isHost())return;nBots=Math.min(MAXP-humans(),nBots+1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
-$('bInv').onclick=async()=>{const u=location.origin+location.pathname+(code==='main'?'':'#'+code);const t='Snow Race 같이 타자! '+MAP.n+' · 방 #'+code;try{if(navigator.share){await navigator.share({title:'Snow Race',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 카톡에 붙여넣으세요')}catch(e){prompt('이 링크를 복사하세요',u)}};
+$('bInv').onclick=async()=>{const u=location.origin+location.pathname+'#'+code;const t='Snow Race 같이 타자! '+MAP.n+' · 방 #'+code;try{if(navigator.share){await navigator.share({title:'Snow Race',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요. 카톡에 붙여넣으세요')}catch(e){prompt('이 링크를 복사하세요',u)}};
 ['bAll','bSolo','bJoin'].forEach(id=>$(id).addEventListener('pointerdown',goFull));
 $('bAll').onclick=()=>{if(!isHost())return;const r='r'+Date.now().toString(36)+Math.floor(Math.random()*1e4);const g={rid:r,m:MAP_ID,host:myId};try{room&&room.send({type:'broadcast',event:'go',payload:g})}catch(e){}startRace(r,false,false,g)};
 $('bSolo').onclick=()=>startRace('solo'+Date.now().toString(36),true);
