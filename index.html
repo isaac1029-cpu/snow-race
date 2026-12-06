@@ -249,6 +249,12 @@ html.land #cd{font-size:96px;padding-top:70px}
   #skBtn{bottom:calc(26px + env(safe-area-inset-bottom));right:calc(16px + env(safe-area-inset-right))}#skPas{bottom:calc(52px + env(safe-area-inset-bottom))}
 }
 
+/* layout v2: speed on top-centre, skill button bottom-centre */
+#spd{top:calc(12px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important}
+#spd .num b{font-size:46px!important}#spd .num span{font-size:15px}#spd i{width:130px;height:6px;margin-top:4px}
+#skBtn{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(22px + env(safe-area-inset-bottom))!important}
+#skPas{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(26px + env(safe-area-inset-bottom))!important;text-align:center!important;max-width:78%!important}
+html.land #spd .num b{font-size:40px!important}
 #load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#11222f;z-index:5;background:#cfe0f0}
 </style>
 <header class="top"><h1>Snow <span>Race</span></h1><div id="net">연결 중…</div></header>
@@ -337,7 +343,7 @@ html.land #cd{font-size:96px;padding-top:70px}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b29';
+const BUILD='b30';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
