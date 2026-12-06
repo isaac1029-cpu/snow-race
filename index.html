@@ -252,7 +252,7 @@ button{font:inherit;cursor:pointer}
       </div>
       <div class="chars" id="chars"></div>
       <div class="seg" id="mapSeg"><span>맵</span><button data-m="snow">☀️ 설원</button><button data-m="canyon">🧊 빙하 협곡</button><button data-m="niseko">🌨️ 니세코</button></div>
-      <div class="seg" id="camSeg"><span>카메라</span><button data-c="high">높은 카메라</button><button data-c="chase">추격</button></div>
+      <div class="seg" id="camSeg" hidden><button data-c="chase">추격</button></div>
       <div class="btns">
         <button class="b b1" id="bAll">모두 함께 출발</button>
         <button class="b b2" id="bJoin" hidden>진행 중인 레이스 참가</button>
@@ -303,7 +303,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b20';
+const BUILD='b21';
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
@@ -865,7 +865,7 @@ function poseAvatar(a,x,d,lean,crashT,spin,blink,time,yAbs,trick){const gy=H(x,d
 
 // ================= STATE =================
 const myId=Math.random().toString(36).slice(2,10);
-const me={n:store.get('sb3_n',''),ch:store.get('sb3_c',0),cam:store.get('sb4_cam','chase')};if(me.cam!=='high')me.cam='chase';
+const me={n:store.get('sb3_n',''),ch:store.get('sb3_c',0),cam:'chase'};
 const P1={x:0,vx:0,d:0,v:0,crash:0,spin:1,inv:0,hits:0};
 let nBots=clamp(store.get('sb3_nb',3)|0,0,8);let state='lobby',rid='',cdT=0,t0=0,fin=0,steer=0,myAv=null,slot=0,bots=[],ready=false;
 const clean=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,16);
@@ -949,7 +949,7 @@ const pv=(()=>{const box=$('pvBox'),c=$('pv'),r=new T.WebGLRenderer({canvas:c,an
   return{set(i){if(mesh)hold.remove(mesh);mesh=modelOf(i).clone(true);hold.add(mesh);mesh.userData.spin=false},
     draw(dt,t){if(!mesh)return;if(auto>0)auto-=dt;else yaw+=dt*.6;if(mesh.userData.spin)mesh.rotation.y=t*.6;const R0=4.2;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*R0,.85+Math.sin(pitch)*R0,Math.cos(yaw)*Math.cos(pitch)*R0);cam.lookAt(0,.75,0);r.render(sc,cam)}}})();
 const camNames={high:'높게',chase:'추격',pov:'1인칭'};
-function setCam(c){me.cam=c;store.set('sb4_cam',c);[...$('camSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('camBtn').textContent='카메라: '+camNames[c]}
+function setCam(c){c='chase';me.cam=c;store.set('sb4_cam',c);[...$('camSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('camBtn').textContent='카메라: '+camNames[c]}
 $('camSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCam(b.dataset.c)});
 $('camBtn').onclick=e=>{e.stopPropagation();const o=['high','chase'];setCam(o[(o.indexOf(me.cam)+1)%2])};
 $('camBtn').addEventListener('pointerdown',e=>e.stopPropagation());
