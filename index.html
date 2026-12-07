@@ -11,7 +11,19 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Snow Race</title>
+<title>Snow Race - 친구들과 스노보드 레이스</title>
+<meta name="description" content="링크 하나로 바로 친구들과 스노보드 레이스! 설치 없이 최대 9명, 맵 4개 · 캐릭터 9종">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snow Race">
+<meta property="og:title" content="Snow Race - 친구들과 스노보드 레이스">
+<meta property="og:description" content="링크 하나로 바로 한 판! 설치 없이 최대 9명이 같이 달려요">
+<meta property="og:url" content="https://isaac1029-cpu.github.io/snow-race/">
+<meta property="og:image" content="https://isaac1029-cpu.github.io/snow-race/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="눈 덮인 숲 코스를 내려가는 펭귄, 산타, 눈표범 등 캐릭터들">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://isaac1029-cpu.github.io/snow-race/og.jpg?v=1">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 친구들과 우르르 내려가는 겨울 운동회 — 왁자지껄하고 밝게
@@ -359,7 +371,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b41';
+const BUILD='b42';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
