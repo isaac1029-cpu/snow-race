@@ -397,7 +397,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b50';
+const BUILD='b51';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -441,7 +441,7 @@ const SX=FIN/1600,sD=d=>d<=1590?d*SX:d-1600+FIN,sCP=cp=>cp.map(([d,g])=>[sD(d),g
 const MAPS={
   pyeongchang:{n:'평창',sub:'금강소나무 숲과 얼어붙은 계곡 · 겹겹이 푸른 능선',
     CP:[[-150,.12],[0,.3],[150,.46],[420,.5],[700,.58],[850,.66],[1050,.62],[1120,.55],[1450,.56],[1550,.6],[1900,.56],[2150,.46],[2320,.34],[2390,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>40*Math.sin(d/190)+12*Math.sin(d/95+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[900,990,1520,1640],bends:[[1070,1450,127,10,.7]],
+    cen:d=>40*Math.sin(d/190)+12*Math.sin(d/95+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[900,990,1160,1330],
     hwPts:[[0,16],[120,30],[300,34],[780,34],[830,26],[1030,26],[1080,14],[1440,14],[1500,30],[1990,30],[2060,40],[2300,36]],fine:110,
     zones:[[0,300,'slope'],[300,820,'glade'],[820,1060,'boulder'],[1060,1460,'creek'],[1460,2020,'glade'],[2020,2400,'meadow']],
     trees:[['kpine',.7],['oak',.3]],ice:[1060,1460],farCones:true,land:'ridges',
@@ -449,7 +449,7 @@ const MAPS={
     snow:['#edf2f8','#d0dded'],farTree:'#2f4f3c',forC:['#3c5a46','#4f6b58']},
   niseko:{n:'니세코',sub:'함박눈 속 자작나무 글레이드와 필로우 · 요테이산',
     CP:[[-150,.12],[0,.32],[150,.5],[600,.55],[800,.62],[1100,.6],[1200,.52],[1500,.56],[2000,.52],[2300,.38],[2390,.32],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>32*Math.sin(d/290)+9*Math.sin(d/130+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[1700,1950],bends:[[270,790,104,4.5,.3],[810,1100,97,5.5,.35],[1515,1675,80,3.5,.3],[1785,1925,70,3,.3]],
+    cen:d=>32*Math.sin(d/290)+9*Math.sin(d/130+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[1700,1950],
     hwPts:[[0,16],[120,30],[260,40],[780,40],[840,30],[1090,30],[1140,16],[1480,17],[1540,38],[2040,38],[2100,34]],fine:110,
     zones:[[0,260,'powder'],[260,800,'glade'],[800,1110,'pillow'],[1110,1510,'gully'],[1510,2060,'glade'],[2060,2400,'meadow']],
     trees:[['birch',.55],['beech',.45]],snowfall:true,pillows:true,land:'yotei',
@@ -457,7 +457,7 @@ const MAPS={
     snow:['#f7f8f9','#e1e6eb'],farTree:'#6e6862',forC:['#8b8178','#9a9189']},
   zermatt:{n:'체르마트',sub:'빙하 위 크레바스와 세락 · 마터호른',
     CP:[[-150,.12],[0,.24],[200,.3],[700,.34],[780,.7],[1000,.74],[1080,.52],[1850,.5],[1950,.42],[2300,.38],[2360,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>38*Math.sin(d/240)+8*Math.sin(d/100+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[286,436,576,1120,1220],bends:[[725,1060,134,15,.85]],crevs:[300,450,590],
+    cen:d=>38*Math.sin(d/240)+8*Math.sin(d/100+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[286,436,576,880,960],crevs:[300,450,590],
     hwPts:[[0,18],[120,60],[700,64],[760,30],[1020,30],[1080,26],[1860,26],[1950,34],[2280,32]],fine:120,
     zones:[[0,720,'glacier'],[720,1060,'moraine'],[1060,1920,'glade'],[1920,2400,'meadow']],
     trees:[['larch',.75],['arolla',.25]],land:'matterhorn',
@@ -465,7 +465,7 @@ const MAPS={
     snow:['#edf3f9','#cbdbeb'],farTree:'#4a3f33',forC:['#7a6a55','#8a7a64']},
   whistler:{n:'휘슬러',sub:'구름층을 뚫고 거대 원시림으로 · 블랙 터스크',
     CP:[[-150,.12],[0,.4],[150,.56],[480,.6],[560,.5],[700,.52],[760,.62],[1500,.58],[1600,.5],[2200,.5],[2330,.34],[2390,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>42*Math.sin(d/260)+9*Math.sin(d/110+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[300,420,2000,2100],bends:[[505,715,420,20,.4],[1585,1935,125,12,1]],
+    cen:d=>42*Math.sin(d/260)+9*Math.sin(d/110+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[300,420,1700,1820],
     hwPts:[[0,18],[120,46],[480,48],[560,30],[720,30],[780,34],[1520,34],[1600,16],[1900,16],[1960,36],[2280,34]],fine:110,
     zones:[[0,500,'alpine'],[500,720,'cloud'],[720,1580,'giant'],[1580,1940,'creek'],[1940,2400,'glade']],
     trees:[['dfir',.65],['cedar',.35]],cloudZ:[500,720],farCones:true,land:'tusk',
