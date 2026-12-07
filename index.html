@@ -66,8 +66,7 @@ html.typing #rotHint,html.typing .top{display:none!important}html.port #teach .r
 #muteRace{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:4;border:0;border-radius:12px;background:rgba(17,34,47,.55);font-size:18px;width:40px;height:40px}
 body.racing #muteRace{display:block}
 #bRand{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;background:#fff6d6;border-color:#f0c64a}#bRand:disabled{opacity:.45}#bRand span:first-child{font-size:15px}
-body.rm #chars{position:relative}body.rm #chars>button:not(#bRand){opacity:.25;pointer-events:none}body.rm #chars::after{content:var(--rmtxt,'🎲 랜덤 모드 · 캐릭터와 맵은 출발할 때 공개돼요');position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:13px;color:#11222f;background:rgba(255,246,214,.92);border:2px solid #f0c64a;border-radius:12px;padding:8px 6px;pointer-events:none}
-body.rm #bRand{opacity:.25;pointer-events:none}body.rm #pvBox{position:relative}body.rm #pvBox::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;font:400 72px 'Black Han Sans',sans-serif;color:#11222f;background:rgba(233,240,246,.92);border-radius:inherit}body.rm #pName,body.rm #pRide,body.rm #pRole,body.rm #pBars,body.rm #pSkill,body.rm #pWeak{visibility:hidden}#mapSeg .rndm[aria-pressed=true]{background:#f0c64a;color:#11222f}
+body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 눌러서 둘러보세요! 내 캐릭터와 맵은 출발할 때 공개돼요');grid-column:1/-1;text-align:center;font-weight:800;font-size:12px;color:#5a4208;background:#fff6d6;border:1.5px solid #f0c64a;border-radius:10px;padding:5px 6px}body.rm #chars>button[aria-pressed=true]{box-shadow:none!important;border-color:#dbe4ec!important}body.rm #chars>button.peek{border-color:#f0c64a!important;box-shadow:0 0 0 2px #f0c64a inset!important}body.rm #bRand{opacity:.25;pointer-events:none}body.rm #pvBox{position:relative}body.rm #pvBox::after{content:'👀';position:absolute;right:8px;top:6px;font-size:18px}#mapSeg .rndm[aria-pressed=true]{background:#f0c64a;color:#11222f}
 #langBtn{pointer-events:auto;border:0;border-radius:10px;background:#11222f;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;min-height:30px;min-width:44px}#net b{color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 10px}
 #game{position:relative;height:min(84vh,820px);min-height:520px;border-radius:20px;overflow:hidden;background:#cfe0f0;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -371,7 +370,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b43';
+const BUILD='b44';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -400,7 +399,7 @@ function tr(s){if(LANG==='ko'||!s||!HAN.test(s))return s;const m=s.match(/^(\s*)
 function trNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}return}
   if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;for(const a of['placeholder','aria-label','title'])if(n.hasAttribute&&n.hasAttribute(a)&&HAN.test(n.getAttribute(a)))n.setAttribute(a,tr(n.getAttribute(a)));
   for(const c of n.childNodes)trNode(c)}
-if(LANG==='en'){document.documentElement.lang='en';document.title=tr(document.title);document.documentElement.style.setProperty('--rmtxt',"'🎲 Random mode · characters and map are revealed at the start'");trNode(document.body);
+if(LANG==='en'){document.documentElement.lang='en';document.title=tr(document.title);document.documentElement.style.setProperty('--rmtxt',"'🎲 Random mode · tap to browse! Your character and map are revealed at the start'");trNode(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else for(const n of m.addedNodes)trNode(n)}}).observe(document.body,{subtree:true,childList:true,characterData:true})}
 {const b=document.createElement('button');b.id='langBtn';b.type='button';b.textContent=LANG==='ko'?'EN':'한국어';b.setAttribute('aria-label',LANG==='ko'?'Switch to English':'한국어로 바꾸기');
   b.onclick=()=>{try{localStorage.setItem('sb_lang',LANG==='ko'?'en':'ko')}catch(e){}location.reload()};document.querySelector('.top').append(b)}
@@ -1093,7 +1092,7 @@ function renderHost(){const h=isHost();{const r=$('bRand');if(r){r.disabled=!h;r
   const ba=$('bAll');ba.disabled=!h;ba.textContent=h?'모두 함께 출발':'👑 방장이 출발을 누르면 시작해요';$('lobby').classList.toggle('guest',!h);
   const hb=$('hostNote');if(hb){const hp=peers.get(hostId());hb.textContent=h?(peers.size?'👑 내가 방장이에요 · 맵·봇·출발을 정해요':''):('👑 방장 '+(hp?hp.n:'')+'님이 맵·봇·출발을 정해요')}}
 
-function setRM(v){RM=!!v;document.body.classList.toggle('rm',RM);markMap();markChars();renderHost()}
+function setRM(v){const was=RM;RM=!!v;document.body.classList.toggle('rm',RM);setTimeout(renderWho,0);if(was&&!RM)showChar(me.ch);markMap();markChars();renderHost()}
 function applyCfg(c){if(c.m&&MAPS[c.m]&&c.m!==MAP_ID)setMap(String(c.m));if(c.nb!=null){nBots=clamp(c.nb|0,0,MAXP-1);store.set('sb3_nb',nBots);renderBots()}if('rm' in c)setRM(c.rm)}
 function sendCfg(){if(!isHost())return;cfgSeen=true;try{room&&room.send({type:'broadcast',event:'cfg',payload:{m:MAP_ID,nb:nBots,rm:RM?1:0,from:myId}})}catch(e){}bcast()}
 function remoteBots(arr,now){arr.slice(0,MAXP).forEach((a,i)=>{if(!Array.isArray(a))return;let b=bots[i];const ci=num(a[0],0,CHARS.length-1)|0;
@@ -1134,8 +1133,9 @@ function shuffleAll(){if(!isHost()||state!=='lobby'||RM)return;const ids=[myId,.
   let best=null,bs=-1;for(let k=0;k<60;k++){const perm=[...CHARS.keys()].sort(()=>Math.random()-.5),a={};ids.forEach((id,j)=>a[id]=perm[j]);const sc=ids.filter(id=>a[id]!==cur(id)).length;if(sc>bs){bs=sc;best=a}if(sc===ids.length)break}
   try{room&&room.send({type:'broadcast',event:'shuf',payload:{a:best,from:myId}})}catch(e){}applyShuf(best)}
 function applyShuf(a){shufUntil=Date.now()+8000;for(const[id,ch]of Object.entries(a)){const p=peers.get(id);if(p)p.ch=ch}if(a[myId]!=null&&a[myId]!==me.ch){pickChar(a[myId],true);toast('🔀 '+CHARS[a[myId]].n+'!',true)}else markChars();renderWho()}
-function markChars(){const chars=$('chars');if(!chars)return;[...chars.children].slice(0,CHARS.length).forEach((x,j)=>{const p=j!==me.ch&&takenBy(j);x.disabled=!!p;x.title=p?p.n+' 선택 중':''})}
-function pickChar(i,force){if(!force&&(takenBy(i)||RM))return;me.ch=i;P1.ch=i;store.set('sb3_c',i);[...chars.children].slice(0,CHARS.length).forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if(myAv){dropAvatar(myAv);myAv=makeAvatar(i)}showChar(i);presence();renderWho()}
+function peekChar(i){window.__peek=i;showChar(i);[...$('chars').children].slice(0,CHARS.length).forEach((x,j)=>x.classList.toggle('peek',j===i))}
+function markChars(){const chars=$('chars');if(!chars)return;[...chars.children].slice(0,CHARS.length).forEach((x,j)=>{const p=!RM&&j!==me.ch&&takenBy(j);x.disabled=!!p;x.title=p?p.n+' 선택 중':'';if(!RM)x.classList.remove('peek')})}
+function pickChar(i,force){if(!force&&RM){peekChar(i);return}if(!force&&takenBy(i))return;me.ch=i;P1.ch=i;store.set('sb3_c',i);[...chars.children].slice(0,CHARS.length).forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if(myAv){dropAvatar(myAv);myAv=makeAvatar(i)}showChar(i);presence();renderWho()}
 function showChar(i){const c=CHARS[i];$('pName').textContent=c.n;$('pRide').textContent=c.ride;$('pRole').textContent=c.role;
   const pb=$('pBars');pb.textContent='';c.s.forEach((v,k)=>{const d=document.createElement('div'),a=document.createElement('span'),n=document.createElement('b'),b=document.createElement('s'),u=document.createElement('u');a.textContent=STATS[k].replace('최고속도','속도');n.textContent=v;u.style.width=v*10+'%';u.style.background=v>=9?'#e2412b':'#4b6172';b.append(u);d.append(a,n,b);pb.append(d)});
   {const k=c.sk,b=$('pSkill');b.textContent='';const ic=document.createElement('span');ic.className='ic';ic.textContent=k.ic;const hd=document.createElement('div');hd.className='hd';const nm=document.createElement('b');nm.textContent=k.nm;const ty=document.createElement('span');ty.className='ty '+(k.act?'a':'p');ty.textContent=k.act?('버튼 · 쿨 '+k.cd+'초'+(k.n?' · '+k.n+'개':'')):'자동';hd.append(nm,ty);const ds=document.createElement('div');ds.className='ds';ds.textContent=k.desc;b.append(ic,hd,ds);
@@ -1165,7 +1165,7 @@ addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1));if(c&&c
 const sLabel={lobby:'로비',count:'출발 준비',race:'질주 중',done:'완주',spec:'관전'};
 function liveRacers(){return[...peers.values()].filter(p=>(p.s==='race'||p.s==='count')&&p.r)}
 function renderWho(){if($('nBot'))renderBots();const w=$('who');w.textContent='';const rows=[{n:(me.n||CHARS[me.ch].n)+' (나)',ch:me.ch,s:state},...peers.values()];
-  for(const p of rows){const d=document.createElement('div'),i=document.createElement('i'),s=document.createElement('span'),em=document.createElement('em');i.style.background=CHARS[p.ch].col;s.textContent=`${(p.id||myId)===hostId()&&room?'👑 ':''}${p.n} · ${CHARS[p.ch].n}`;em.textContent=sLabel[p.s]||'';d.append(i,s,em);w.append(d)}
+  for(const p of rows){const d=document.createElement('div'),i=document.createElement('i'),s=document.createElement('span'),em=document.createElement('em');const rmw=RM&&state==='lobby';i.style.background=rmw?'#f0c64a':CHARS[p.ch].col;s.textContent=`${(p.id||myId)===hostId()&&room?'👑 ':''}${rmw&&p===rows[0]&&!me.n?'나':p.n}${rmw?' · 🎲':' · '+CHARS[p.ch].n}`;em.textContent=sLabel[p.s]||'';d.append(i,s,em);w.append(d)}
   $('cnt').textContent=`${rows.length}명`;const live=liveRacers(),byRid={};for(const p of live)byRid[p.r]=(byRid[p.r]||0)+1;const top=Object.entries(byRid).sort((a,b)=>b[1]-a[1])[0];
   const bj=$('bJoin');bj.hidden=!top||state!=='lobby';if(top){bj.textContent=top[1]>=MAXP?`진행 중인 레이스 꽉 참 (${top[1]}/${MAXP})`:`진행 중인 레이스 참가 (${top[1]}/${MAXP})`;bj.disabled=top[1]>=MAXP;bj.dataset.r=top[0]}}
 function goMap_unused(id,follow){if(!follow&&room){try{room.send({type:'broadcast',event:'map',payload:{m:id}})}catch(e){}}store.set('sb3_map',id);const q=new URLSearchParams(location.search);if(id==='snow')q.delete('map');else q.set('map',id);q.delete('v');setTimeout(()=>location.replace(location.pathname+(q.toString()?'?'+q:'')+location.hash),follow?0:250)}
