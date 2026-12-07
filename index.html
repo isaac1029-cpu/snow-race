@@ -355,7 +355,7 @@ body:not(.racing) #skPas{display:none!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b38';
+const BUILD='b39';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -816,7 +816,7 @@ const CHARS=[
 ];
 const TIPS={penguin:'얼음과 긴 직선에서 쓰세요. 쓰는 동안은 방향을 못 바꿔요',polar:'점프대에서 360°나 720°에 딱 맞춰 착지하세요',reindeer:'앞에 장애물이 보이면 눌러서 뛰어넘으세요',seal:'다른 선수에게 일부러 부딪혀도 괜찮아요',santa:'바로 뒤에 선수가 있을 때 떨어뜨리세요',grizzly:'작은 나무는 피하지 말고 그냥 밀고 가세요',husky:'버튼이 켜지고 🪢가 뜨면 눌러서 앞 선수를 끌고 가다 추월하세요',snowman:'안 넘어질수록 눈덩이가 커져서 빨라져요',leopard:'버튼이 빨갛게 켜지고 🎯가 뜨면 바로 누르세요'};
 const k10=v=>1+(v-5.5)/4.5*.1;
-const ST=CHARS.map(c=>{const[s,a,t,w,j,r]=c.s;return{spd:k10(s),acc:k10(a),turn:k10(t),mass:170*k10(w),jump:k10(j),dur:.5+1.2*(2-k10(r))}});
+const ST=CHARS.map(c=>{const[s,a,t,w,j,r]=c.s;return{spd:k10(s),acc:k10(a),turn:k10(t),mass:170*k10(w),jump:k10(j),dur:.35+.8*(2-k10(r))}});
 const MODEL_SCALE=.62;
 // small, low-slung characters are scaled up so they read on screen like the others (collision size unchanged)
 const SIZE={leopard:1.125};
@@ -1272,14 +1272,20 @@ function step(r,dt,s,isMe){
     if(Math.abs(s)>.3)r.trick+=Math.sign(s)*2*PI*1.55*st.turn*dt;else{const tg=Math.round(r.trick/(2*PI))*2*PI;r.trick+=clamp(tg-r.trick,-7*dt,7*dt)}
     if(r.pounce&&r.ptg){const o=r.ptg.pid?peers.get(r.ptg.pid):r.ptg;if(o){r.x+=(o.x-r.x)*Math.min(1,dt*6);const dx=o.x-r.x,dy=o.d-r.d;if(dy<-1.5)r.ptg=null;else if(dx*dx+dy*dy<2.4&&!(o.crash>0||o.c>0)){hitRider(r.ptg.pid?r.ptg:o,dx>0?1:-1);r.ptg=null;r.v=Math.max(10,(o.v||r.v)-2);if(r===P1)toast('🐾 덮쳤다!')}}}
     const g=H(r.x,r.d);if(r.ay<=g&&r.vy<0)land(r);return}
-  if(r.crash>0){r.crash+=dt;r.v*=Math.pow(.15,dt);r.d+=r.v*dt*.6;r.vx*=.9;if(r.crash>=st.dur){r.crash=0;r.inv=1.4;r.v=0}return}
+  if(r.crash>0){r.crash+=dt;r.v*=Math.pow(.55,dt);r.d+=r.v*dt*.85;r.vx*=Math.pow(.2,dt);r.x+=r.vx*dt;if(r.crash>=st.dur){r.crash=0;r.inv=1.4;r.v=Math.max(10,r.v);r.vx=0;r.rboost=1.1;if(r===P1)SNOWP.emit(r.x,H(r.x,r.d)+.3,-r.d+.8,26,3,3,snowC,6)}return}
   r.inv=Math.max(0,r.inv-dt);
   const onIce=MAP.ice&&r.d>MAP.ice[0]&&r.d<MAP.ice[1]&&Math.abs(r.x-cen(r.d))<hwOf(r.d)+1;if(onIce&&!r.iceT&&r===P1){r.iceT=1;toast('🧊 빙판 · 속도↑ 회전↓',true)}if(!onIce)r.iceT=0;if(r===P1&&MAP.crevs){const cv=MAP.crevs.find(c=>c-r.d>40&&c-r.d<75);if(cv&&r.cvT!==cv){r.cvT=cv;toast('⚠️ 크레바스! 점프하거나 얼음다리로',true)}}
-  const side=(H(r.x+.5,r.d)-H(r.x-.5,r.d));r.vx+=(s*9*st.turn-r.vx)*Math.min(1,dt*4*st.turn*(onIce?.55:1));r.vx-=side*26*dt;r.x+=r.vx*dt;const u=r.x-cen(r.d),lim=hwOf(r.d)+32;if(Math.abs(u)>lim){r.x=cen(r.d)+Math.sign(u)*lim;r.vx=-Math.sign(u)*2}
+  const side=(H(r.x+.5,r.d)-H(r.x-.5,r.d)),vx0=r.vx;r.vx+=(s*9*st.turn-r.vx)*Math.min(1,dt*4*st.turn*(onIce?.55:1));{const S0=Math.hypot(r.v,r.vx),lim=Math.max(3,S0*.62);if(Math.abs(r.vx)>lim)r.vx=Math.sign(r.vx)*lim}
+  const latA=Math.abs(r.vx-vx0)/Math.max(dt,1e-3),carveMax=24*st.turn*(onIce?.7:1);r.skid=Math.max(0,latA-carveMax);r.vx-=side*26*dt;r.x+=r.vx*dt;const u=r.x-cen(r.d),lim=hwOf(r.d)+32;if(Math.abs(u)>lim){r.x=cen(r.d)+Math.sign(u)*lim;r.vx=-Math.sign(u)*2}
   if(MAP.boost&&!r.finished){for(const bd of MAP.boost)if(r.d>=bd&&r.d<bd+9&&Math.abs(r.x-cen(r.d))<hwOf(r.d)+1){r.air=1;r.launch=1;r.ay=H(r.x,r.d)+.5;r.vy=22;r.v=Math.max(r.v,46);r.trick=0;r.airT=0;SNOWP.emit(r.x,r.ay,-r.d,r===P1?60:15,6,5,snowC,5);if(r===P1){toast('🚀 부스터!',true);presence()}return}}
-  const grade=-(prof(r.d+2)-prof(r.d-2))/4,g01=clamp(grade/.6,0,1),turnAmt=clamp(Math.abs(r.vx)/(9*st.turn),0,1),straight=1-turnAmt;
-  if(r.finished)r.v+=(0-r.v)*dt*(r.d>FIN+40?1.8:.7);else{const cm=capMul(r),cap=lerp(35,30,forestF(r.d))*(.92+.16*g01)*st.spd*(r.skill||1)*(1+.12*straight)*cm*(onIce?1.08:1);
-    r.pad=0;r.v+=3.4*st.acc*(.55+.9*g01)*(cm>1.08?1.12:1)*Math.pow(straight,1.5)*dt;if(r.dash>0)r.v+=30*dt;r.v-=7*Math.pow(turnAmt,1.4)*dt;r.v-=Math.max(0,Math.abs(side)-.15)*9*dt;if(r.v>cap)r.v-=(r.v-cap)*1.2*dt;r.v=Math.max(7,r.v)}
+  const grade=-(prof(r.d+2)-prof(r.d-2))/4,g01=clamp(grade/.6,0,1);
+  if(r.finished)r.v+=(0-r.v)*dt*(r.d>FIN+40?1.8:.7);else{const cm=capMul(r),Seq=lerp(35,30,forestF(r.d))*(.92+.16*g01)*st.spd*(r.skill||1)*1.0*cm*(onIce?1.08:1);
+    let S=Math.hypot(r.v,r.vx);const cosH=S>.1?r.v/S:1,A=5.2*st.acc*(.55+.9*g01)*(cm>1.08?1.12:1)*(r.rboost>0?2.2:1);
+    let dv=A*Math.max(.15,cosH)*(1-(S/Seq)**2);if(dv<0)dv=Math.max(dv,-5);S+=dv*dt;if(r.dash>0)S+=30*dt;
+    S-=r.skid*.16*dt;S-=Math.max(0,Math.abs(side)-.15)*5*dt;S=Math.max(9,S);r.pad=0;
+    if(r.rboost>0)r.rboost-=dt;
+    r.v=Math.sqrt(Math.max(1,S*S-r.vx*r.vx));
+    if(r.skid>4){if(r===P1){Music.skid(Math.min(1,r.skid/40))}if(r===P1||Math.random()<.3)SNOWP.emit(r.x-Math.sign(r.vx)*.5,H(r.x,r.d)+.15,-r.d+.3,r===P1?Math.min(6,1+r.skid/8|0):1,2.6,2,snowC,6)}}
   if(r.tow>0){const tg=riderById(r.towK);r.tow-=dt;const dd=tg?tg.d-r.d:0;
     if(!tg||tg.crash>0||dd<2.2||r.tow<=0||r.crash>0){if(tg&&r.crash<=0){r.v=Math.max(r.v,(tg.v||r.v)+5);r.dash=.35;if(r===P1)toast('🪢 슬링샷!',true)}r.tow=0;r.snapT=.25;r.snapK=r.towK}
     else{const want=Math.max(r.v,(tg.v||r.v)*1.15);r.v+=(want-r.v)*Math.min(1,dt*2.5);r.vx+=(clamp((tg.x-r.x)*2.2,-9,9)-r.vx)*Math.min(1,dt*3)}}
@@ -1292,7 +1298,7 @@ function step(r,dt,s,isMe){
       if(t.s==='pillow'){const dx=t.x-r.x,dy=t.y-r.d;if(dx*dx+dy*dy<(t.r+.2)**2&&r.air<=0&&r.crash===0){const gr=-(H(r.x,r.d+2)-H(r.x,r.d-2))/4;r.air=1;r.ay=H(r.x,r.d)+.3;r.vy=4.6-r.v*gr;r.trick=0;r.airT=0;if(r===P1)SNOWP.emit(r.x,r.ay,-r.d,14,3,2.5,snowC,6)}continue}
       if(t.s==='log'){const c=Math.cos(t.ry),sn=Math.sin(t.ry),px=r.x-t.x,pd=r.d-t.y,al=clamp(px*c+pd*sn,-t.len/2,t.len/2),qx=px-al*c,qd=pd-al*sn;if(qx*qx+qd*qd<(t.big?.9:.6)**2){crash(r,qx<0?1:-1);return}continue}
       const rr=t.s==='young'?t.h*.13+.3:(t.s==='rock'||t.s==='serac'||t.s==='crev')?t.r:t.s==='stump'?.5:SPECIES[t.s]&&SPECIES[t.s].col?SPECIES[t.s].col:t.r+.35,dx=t.x-r.x,dy=t.y-r.d;if(dx*dx+dy*dy<rr*rr){crash(r,dx>0?1:-1);return}}
-    for(const o of others(r)){if(o.crash>0||o.dash>0)continue;const dx=o.x-r.x,dy=o.d-r.d;if(dx*dx+dy*dy<1.05){const mo=massOf(o),mr=massOf(r),local=(o===P1||bots.includes(o))&&!o.remote&&!o.finished;
+    if(!(state==='race'&&performance.now()-t0<3000))for(const o of others(r)){if(o.crash>0||o.dash>0)continue;const dx=o.x-r.x,dy=o.d-r.d;if(dx*dx+dy*dy<1.05){const mo=massOf(o),mr=massOf(r),local=(o===P1||bots.includes(o))&&!o.remote&&!o.finished;
       if(cid(r)==='seal'){r.v*=1.08;r.vx=(dx>0?-1:1)*7;r.x+=(dx>0?-1:1)*.6}else if(mr<mo*1.07)crash(r,dx>0?1:-1);else r.v*=.9;
       if(local&&mo<mr*1.07){if(o.ch!=null&&CHARS[o.ch].id==='seal'){o.v*=1.08;o.vx=(dx>0?1:-1)*7}else crash(o,dx>0?-1:1)}return}}}}
 function botSteer(b,t){if(b.air>0){if(b.plan==null){const est=2*(b.vy+b.v*.4)/14;b.plan=Math.min(Math.floor(est*1.25*ST[b.ch].turn),Math.random()<.75?2:1);b.pdir=Math.random()<.5?-1:1}
@@ -1371,7 +1377,7 @@ let slowT=0;const td0=()=>podium?PODD:P1.d;
 // ================= BGM: procedural music per map (Web Audio, no files) =================
 let SIL=null;function unlockEl(){try{if(!SIL){const n=800,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
   SIL=document.createElement('audio');SIL.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));SIL.loop=true;SIL.setAttribute('playsinline','');SIL.volume=.01}const pr=SIL.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
-const Music=(()=>{let ac=null,master=null,lp=null,dly=null,padBus=null,noise=null,on=false,muted=store.get('sb_mute',false),map=null,step=0,nextT=0,timer=null,mode='lobby';
+const Music=(()=>{let mk0=null,ac=null,master=null,lp=null,dly=null,padBus=null,noise=null,on=false,muted=store.get('sb_mute',false),map=null,step=0,nextT=0,timer=null,mode='lobby';
   const mtof=m=>440*Math.pow(2,(m-69)/12),_=null;
   // lead: 64 steps (4 bars) of semitones above key; ch: chord per bar [root midi, intervals]
   const S={
@@ -1395,7 +1401,7 @@ const Music=(()=>{let ac=null,master=null,lp=null,dly=null,padBus=null,noise=nul
   function init(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.gain.value=0;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;
     padBus=ac.createGain();padBus.connect(lp);
     dly=ac.createDelay(1);dly.delayTime.value=.24;const fb=ac.createGain();fb.gain.value=.3;const wet=ac.createGain();wet.gain.value=.22;dly.connect(fb);fb.connect(dly);dly.connect(wet);wet.connect(lp);
-    const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.15;const mk=ac.createGain();mk.gain.value=1.7;
+    mk0=ac.createGain();mk0.gain.value=1.2;mk0.connect(ac.destination);const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.15;const mk=ac.createGain();mk.gain.value=1.7;
     lp.connect(master);master.connect(comp);comp.connect(mk);mk.connect(ac.destination);
     noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   function env(g,t,a,peak,dec,sus,end){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*sus),t+a+dec);g.gain.exponentialRampToValueAtTime(.0001,end)}
@@ -1432,6 +1438,7 @@ const Music=(()=>{let ac=null,master=null,lp=null,dly=null,padBus=null,noise=nul
   return{start,setMap(id){if(id===map)return;map=id;if(ac&&on){master.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>{step=0;nextT=ac.currentTime+.1;apply()},300)}},
     mode(m){if(m===mode)return;mode=m;if(m==='race')step=Math.ceil(step/16)*16;apply()},
     speed(v){if(lp&&ac)lp.frequency.setTargetAtTime(mode==='race'?Math.min(S[map]?.cut||4000,1200+v*130):(S[map]?.cut||4000)*.75,ac.currentTime,.3)},
+    skid(lv){if(!ac||!on||muted)return;const t=ac.currentTime;if(t<(this._sn||0))return;this._sn=t+.11;const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2600+lv*1400;f.Q.value=.8;const g=ac.createGain();s.connect(f);f.connect(g);g.connect(mk0||master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09+.12*lv,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);s.start(t,Math.random()*.5);s.stop(t+.18)},
     toggle(){muted=!muted;store.set('sb_mute',muted);if(!muted)start();else if(SIL)SIL.pause();apply();return muted},get muted(){return muted},
     pause(p){if(!ac)return;if(p){ac.suspend();if(SIL)SIL.pause()}else if(on&&!muted){ac.resume();unlockEl()}}}})();
 Music.setMap(MAP_ID);window.__music=Music;
