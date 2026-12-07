@@ -66,7 +66,7 @@ html.typing #rotHint,html.typing .top{display:none!important}html.port #teach .r
 #muteRace{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:4;border:0;border-radius:12px;background:rgba(17,34,47,.55);font-size:18px;width:40px;height:40px}
 body.racing #muteRace{display:block}
 #bRand{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;background:#fff6d6;border-color:#f0c64a}#bRand:disabled{opacity:.45}#bRand span:first-child{font-size:15px}
-body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 눌러서 둘러보세요! 내 캐릭터와 맵은 출발할 때 공개돼요');grid-column:1/-1;text-align:center;font-weight:800;font-size:12px;color:#5a4208;background:#fff6d6;border:1.5px solid #f0c64a;border-radius:10px;padding:5px 6px}body.rm #chars>button[aria-pressed=true]{box-shadow:none!important;border-color:#dbe4ec!important}body.rm #chars>button.peek{border-color:#f0c64a!important;box-shadow:0 0 0 2px #f0c64a inset!important}body.rm #bRand{opacity:.25;pointer-events:none}body.rm #pvBox{position:relative}body.rm #pvBox::after{content:'👀';position:absolute;right:8px;top:6px;font-size:18px}#mapSeg .rndm[aria-pressed=true]{background:#f0c64a;color:#11222f}
+body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 내 캐릭터와 맵은 출발할 때 공개돼요');grid-column:1/-1;text-align:center;font-weight:800;font-size:12px;color:#5a4208;background:#fff6d6;border:1.5px solid #f0c64a;border-radius:10px;padding:5px 6px}body.rm #chars>button[aria-pressed=true]{box-shadow:none!important;border-color:#dbe4ec!important}body.rm #chars>button.peek{border-color:#f0c64a!important;box-shadow:0 0 0 2px #f0c64a inset!important}body.rm #bRand{opacity:.25;pointer-events:none}body.rm #pvBox{position:relative}body.rm #pvBox::after{content:'👀';position:absolute;right:8px;top:6px;font-size:18px}#mapSeg .rndm[aria-pressed=true]{background:#f0c64a;color:#11222f}
 #langBtn{pointer-events:auto;border:0;border-radius:10px;background:#11222f;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;min-height:30px;min-width:44px}#net b{color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 10px}
 #game{position:relative;height:min(84vh,820px);min-height:520px;border-radius:20px;overflow:hidden;background:#cfe0f0;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -370,7 +370,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b44';
+const BUILD='b45';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -399,7 +399,7 @@ function tr(s){if(LANG==='ko'||!s||!HAN.test(s))return s;const m=s.match(/^(\s*)
 function trNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}return}
   if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;for(const a of['placeholder','aria-label','title'])if(n.hasAttribute&&n.hasAttribute(a)&&HAN.test(n.getAttribute(a)))n.setAttribute(a,tr(n.getAttribute(a)));
   for(const c of n.childNodes)trNode(c)}
-if(LANG==='en'){document.documentElement.lang='en';document.title=tr(document.title);document.documentElement.style.setProperty('--rmtxt',"'🎲 Random mode · tap to browse! Your character and map are revealed at the start'");trNode(document.body);
+if(LANG==='en'){document.documentElement.lang='en';document.title=tr(document.title);document.documentElement.style.setProperty('--rmtxt',"'🎲 Random mode · Your character and map are revealed at the start'");trNode(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else for(const n of m.addedNodes)trNode(n)}}).observe(document.body,{subtree:true,childList:true,characterData:true})}
 {const b=document.createElement('button');b.id='langBtn';b.type='button';b.textContent=LANG==='ko'?'EN':'한국어';b.setAttribute('aria-label',LANG==='ko'?'Switch to English':'한국어로 바꾸기');
   b.onclick=()=>{try{localStorage.setItem('sb_lang',LANG==='ko'?'en':'ko')}catch(e){}location.reload()};document.querySelector('.top').append(b)}
