@@ -61,7 +61,7 @@ body.racing #muteRace{display:block}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #labels div{position:absolute;transform:translate(-50%,-100%);background:rgba(17,34,47,.78);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:9px;white-space:nowrap}
 #labels div i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-#labels div.dot{background:none;padding:0}#labels div.dot span{display:none}#labels div.dot i{width:9px;height:9px;margin:0;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#labels div.dot{background:rgba(17,34,47,.55);padding:1px 6px 1px 4px;font-size:10px;border-radius:7px}#labels div.dot i{width:7px;height:7px;margin-right:3px}
 #labels div.tgt i{width:16px;height:16px;border:3px solid #ff3b2f;background:#fff!important;box-shadow:0 0 0 0 rgba(255,59,47,.6);animation:tgtP .7s ease-out infinite}body.tgRope #labels div.tgt::before{content:'🪢'}#labels div.tgt::before{content:'🎯';position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:16px}
 @keyframes tgtP{0%{box-shadow:0 0 0 0 rgba(255,59,47,.7)}100%{box-shadow:0 0 0 12px rgba(255,59,47,0)}}
 #skBtn.nolock{filter:grayscale(.7);opacity:.5}#skBtn.lock{box-shadow:0 0 0 4px #ff3b2f,0 0 18px 4px rgba(255,59,47,.6)!important;animation:lockP .6s ease-in-out infinite}@keyframes lockP{0%,100%{scale:1}50%{scale:1.08}}
@@ -266,6 +266,8 @@ html.land .ctl{width:58px;height:58px;font-size:24px;bottom:calc(18px + env(safe
 #track{bottom:calc(130px + env(safe-area-inset-bottom))!important}html.land #track{bottom:calc(106px + env(safe-area-inset-bottom))!important}
 .lrow .fld{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;margin:0}.lrow .fld span{font-size:11px;font-weight:800;color:#5d7386;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrow .fld input{width:100%;box-sizing:border-box}
 body:not(.racing) #skPas{display:none!important}
+#toast{top:calc(84px + env(safe-area-inset-top))!important;font-size:18px!important}#toast.hot{font-size:18px!important;font-style:normal!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #b8420e!important;background:rgba(17,34,47,.55);padding:3px 12px;border-radius:12px}
+html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 #load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#11222f;z-index:5;background:#cfe0f0}
 </style>
 <header class="top"><h1>Snow <span>Race</span></h1><div id="net">연결 중…</div></header>
@@ -355,7 +357,7 @@ body:not(.racing) #skPas{display:none!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b39';
+const BUILD='b40';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -1320,7 +1322,7 @@ function updateCam(dt,t,tx,td,crashing,airH){airH=airH||0;if(podium){const px=ce
   const gy=H(tx,td)+airH*(P1.launch&&state!=='spec'?1:.6);let cp,cl,k=Math.min(1,dt*5);
   if(state==='lobby'){const a=t/6000;cp=new T.Vector3(tx+Math.sin(a)*7,gy+3,-(td-Math.cos(a)*7));cl=new T.Vector3(tx,gy+1,-td);k=Math.min(1,dt*2)}
   else if(me.cam==='pov'&&!crashing&&state!=='spec'){cp=new T.Vector3(tx,gy+1.6,-td+.2);cl=new T.Vector3(tx+P1.vx*.8,H(tx,td+30)+.2,-(td+30));k=Math.min(1,dt*12)}
-  else if(me.cam==='chase'){const por=cam.aspect<1,bd=td-(por?8.5:6.5),la=por?34:30;cp=new T.Vector3(tx,Math.max(H(tx,bd)+1.5,gy+(por?3.6:2.6)),-bd);cl=new T.Vector3(tx,(P1.launch?gy-6:H(tx,td+la)+1),-(td+la))}
+  else if(me.cam==='chase'){const por=cam.aspect<1,bd=td-(por?5:3.9),la=por?26:22;cp=new T.Vector3(tx,Math.max(H(tx,bd)+1.2,gy+(por?2.4:1.75)),-bd);cl=new T.Vector3(tx,(P1.launch?gy-6:H(tx,td+la)+1),-(td+la))}
   else{const bd=td-12;cp=new T.Vector3(tx,Math.max(H(tx,bd)+4,gy+11),-bd);cl=new T.Vector3(tx,(P1.launch?gy-8:H(tx,td+26)+1),-(td+26))}
   if(state!=='lobby'&&me.cam!=='pov')clearView(cp,tx,gy+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*14);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov')clearView(camPos,tx,gy+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y=gh;cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=(cam.aspect<1?64:54)+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
   if(state!=='lobby'&&!(me.cam==='pov'&&!crashing)){const rh=new T.Vector3(tx,gy+.8,-td);for(let i=0;i<6;i++){cam.updateMatrixWorld();const v=rh.clone().project(cam);if(v.y>-.5&&v.y<.65&&Math.abs(v.x)<.15)break;lk.lerp(rh,.3);cam.lookAt(lk)}}}
