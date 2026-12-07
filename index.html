@@ -397,14 +397,13 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b52';
+const BUILD='b53';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1117,19 +1116,35 @@ let code=clean(location.hash.slice(1))||newCode();setHash(code);
 $('nm').value=me.n;$('rc').value=code;
 
 // ================= NETWORK (Supabase Realtime) =================
-const SB_URL='https://lozdfuynducelprdgvxu.supabase.co',SB_KEY='sb_publishable_MyjM26ylqvwmipNSBCbIiw_Si1igBjv';
+const CF_WS='wss://snow-race.isaachgray.workers.dev';
+// Cloudflare Durable Object relay with the same small API the game used before (channel/on/subscribe/send/track/presenceState)
+function cfClient(base){return{channel(name){return cfChannel(base+'/room/'+encodeURIComponent(String(name).replace(/^slope3d-/,'')))},removeChannel(ch){ch&&ch._close&&ch._close()}}}
+function cfChannel(url){const hb={},hp=[];let ws=null,list=[],subCb=null,lastP=null,closed=false,retry=0,pingT=0;
+  const ch={on(type,f,cb){if(type==='broadcast')hb[f.event]=cb;else if(type==='presence')hp.push(cb);return ch},
+    subscribe(cb){subCb=cb;open();return ch},
+    send(m){if(ws&&ws.readyState===1&&m&&m.type==='broadcast'){ws.send(JSON.stringify({t:'b',e:m.event,p:m.payload}));return 'ok'}return 'error'},
+    track(p){lastP=p;if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'track',p}))},
+    presenceState(){const o={};for(const p of list)if(p&&p.i)o[p.i]=[p];return o},
+    _close(){closed=true;clearInterval(pingT);try{ws&&ws.close()}catch(e){}}};
+  function open(){if(closed)return;try{ws=new WebSocket(url)}catch(e){again();return}
+    ws.onopen=()=>{retry=0;ws.send(lastP?JSON.stringify({t:'track',p:lastP}):'{"t":"hello"}');subCb&&subCb('SUBSCRIBED');clearInterval(pingT);pingT=setInterval(()=>{try{ws.readyState===1&&ws.send('ping')}catch(e){}},25000)};
+    ws.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.t==='b'){const h=hb[m.e];if(h)h({payload:m.p})}else if(m.t==='pres'){list=Array.isArray(m.s)?m.s:[];hp.forEach(f=>f())}};
+    ws.onclose=()=>{clearInterval(pingT);if(closed)return;subCb&&subCb('CHANNEL_ERROR');again()};ws.onerror=()=>{}}
+  function again(){if(closed)return;retry++;setTimeout(open,Math.min(8000,400*2**Math.min(retry,4)))}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!closed&&ws&&ws.readyState>1){retry=0;open()}});
+  return ch}
 let sb=null,room=null;const peers=new Map();
 function num(v,lo,hi){v=Number(v);return isFinite(v)?clamp(v,lo,hi):0}
 function myState(){return{fx:state==='race'?fxOf(P1):0,rm:RM?1:0,tw:P1.tow>0?P1.towK:(P1.snapT>0?'~'+P1.snapK:0),i:myId,jt:joinT,gw:+(P1.grow||0).toFixed(2),n:me.n||CHARS[me.ch].n,ch:me.ch,s:state,r:rid,m:MAP_ID,nb:nBots,b:(state!=='lobby'&&bots.length&&!bots[0].remote)?bots.map(b=>[b.ch,+b.d.toFixed(1),+b.x.toFixed(2),+b.v.toFixed(1),+(b.vx/9).toFixed(2),+b.crash.toFixed(2),+(b.air>0?b.ay-H(b.x,b.d):b.ramp||0).toFixed(2),+(b.trick||0).toFixed(2),b.spin,b.f||0,+(b.grow||0).toFixed(2),fxOf(b)]):0,d:+P1.d.toFixed(1),x:+P1.x.toFixed(2),v:+P1.v.toFixed(1),l:+(P1.vx/9).toFixed(2),f:fin,c:+P1.crash.toFixed(2),a:+(P1.air>0?P1.ay-H(P1.x,P1.d):P1.ramp||0).toFixed(2),tk:+(P1.trick||0).toFixed(2),sp:P1.spin,h:P1.hits}}
 // free plan budget: every send costs 1 + (players-1) receives; keep project under ~80 events/s
-function sendGap(){const n=peers.size+1;return n<=1?2000:Math.max(250,Math.min(1400,n*n*1000/80))}
+function sendGap(){const n=peers.size+1;return n<=1?2000:n<=5?110:140}
 let lastSend=0,sendQ=0,lastTrack=0,trackT=0;
 function bcast(){if(!room)return;lastSend=performance.now();try{room.send({type:'broadcast',event:'st',payload:myState()})}catch(e){}}
-function track(){if(!room)return;const now=performance.now(),gap=6500;clearTimeout(trackT);
+function track(){if(!room)return;const now=performance.now(),gap=1200;clearTimeout(trackT);
   if(now-lastTrack<gap){trackT=setTimeout(track,gap-(now-lastTrack)+20);return}
   lastTrack=now;const s=myState();try{room.track({i:s.i,jt:s.jt,n:s.n,ch:s.ch,s:s.s,r:s.r,f:s.f})}catch(e){}}
 // called on any meaningful change: crash, finish, state change, name/char change
-function presence(){if(!room)return;const now=performance.now();if(now-lastSend>=250)bcast();else if(!sendQ)sendQ=setTimeout(()=>{sendQ=0;bcast()},250);track()}
+function presence(){if(!room)return;const now=performance.now();if(now-lastSend>=80)bcast();else if(!sendQ)sendQ=setTimeout(()=>{sendQ=0;bcast()},80);track()}
 function upd(s,now){if(!s||typeof s!=='object'||!('s' in s))return;const id=String(s.i||'').slice(0,20);if(!id||id===myId)return;
   if(state==='lobby'&&s.m&&id===hostId()&&(s.m!==MAP_ID||s.nb!==nBots||!!s.rm!==RM)){cfgSeen=true;applyCfg({m:s.m,nb:s.nb,rm:!!s.rm})}
   if(Array.isArray(s.b)&&String(s.r||'')===rid&&rid)remoteBots(s.b,now);
@@ -1169,11 +1184,11 @@ async function joinRoom(){if(!sb)return;try{room&&sb.removeChannel(room)}catch(e
     .on('broadcast',{event:'cfg'},m=>{const c=m&&m.payload;if(c&&state==='lobby'&&(!c.from||c.from===hostId())){cfgSeen=true;applyCfg(c)}})
     .on('presence',{event:'sync'},onSync)
     .subscribe(s=>{if(s==='SUBSCRIBED'){room=ch;lastTrack=0;track();bcast();netText()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('net').textContent='연결 재시도 중…'}})}
-(()=>{try{sb=window.supabase&&supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:10}}})}catch(e){}if(!sb){$('net').textContent='오프라인 · 봇 연습만 가능';return}joinRoom()})();
+(()=>{try{sb=window.WebSocket&&cfClient(CF_WS)}catch(e){}if(!sb){$('net').textContent='오프라인 · 봇 연습만 가능';return}joinRoom()})();
 let tok=2,tokT=performance.now(),sentL=0,sentC=0,sentA=0;
 setInterval(()=>{if(!(state==='race'||state==='count'||state==='done'))return;const now=performance.now(),g=sendGap();tok=Math.min(3,tok+(now-tokT)/g);tokT=now;
   const l=P1.vx/9,ev=Math.abs(l-sentL)>.35||(P1.crash>0)!==(sentC>0)||(P1.air>0)!==(sentA>0);
-  if(tok>=1&&((ev&&now-lastSend>=140)||now-lastSend>=g*1.5)){tok-=1;sentL=l;sentC=P1.crash;sentA=P1.air>0?1:0;bcast()}},50);
+  if(tok>=1&&((ev&&now-lastSend>=70)||now-lastSend>=g)){tok-=1;sentL=l;sentC=P1.crash;sentA=P1.air>0?1:0;bcast()}},50);
 setInterval(()=>{if(state==='lobby'&&performance.now()-lastSend>=8000)bcast()},1000);
 
 // ================= LOBBY UI =================
