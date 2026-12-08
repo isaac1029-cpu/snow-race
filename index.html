@@ -132,7 +132,7 @@ body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 내 캐릭터�
 #skBtn{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;border:0;background:rgba(17,34,47,.82);color:#fff;z-index:3;display:grid;place-items:center;padding:0;touch-action:manipulation}
 #skBtn .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(255,255,255,.0) var(--p,360deg),rgba(0,0,0,.55) 0);pointer-events:none}
 #skBtn .ic{font-size:30px;line-height:1;margin-top:-10px}#skBtn .nm{position:absolute;bottom:12px;font-size:11px;font-weight:800;white-space:nowrap}#skBtn .ct{position:absolute;top:-4px;right:-4px;background:#e2412b;border-radius:10px;padding:0 6px;font-size:12px;font-weight:900}#skBtn .ct:empty{display:none}
-#skBtn.ready{box-shadow:0 0 0 3px #ffcf3a,0 6px 18px rgba(0,0,0,.3)}#skBtn:disabled{opacity:.55}
+#skBtn.ready{box-shadow:0 0 0 3px #ffcf3a,0 6px 18px rgba(0,0,0,.3)}#skBtn:disabled{opacity:.55}#skBtn.off{filter:grayscale(1) brightness(.85);opacity:.55}#skBtn.off .gb{filter:none}
 #skPas.on{background:#e2412b;box-shadow:0 0 0 2px #ffcf3a}
 #skPas{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:rgba(17,34,47,.72);color:#fff;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700;pointer-events:none;white-space:nowrap}
 .hint{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none;color:rgba(17,34,47,.55);font-weight:700;font-size:13px}
@@ -405,7 +405,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b57';
+const BUILD='b58';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -472,7 +472,7 @@ const MAPS={
     snow:['#edf3f9','#cbdbeb'],farTree:'#4a3f33',forC:['#7a6a55','#8a7a64']},
   whistler:{n:'휘슬러',sub:'구름층을 뚫고 거대 원시림으로 · 블랙 터스크',
     CP:[[-150,.12],[0,.4],[150,.56],[480,.6],[560,.5],[700,.52],[760,.62],[1500,.58],[1600,.5],[2200,.5],[2330,.34],[2390,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>42*Math.sin(d/260)+9*Math.sin(d/110+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[300,420,1990,2025,2060],path:[['shift',1590,1650,13,1],['shift',1710,1800,-26,1],['shift',1860,1920,13,1]],gates:[1570,1950],
+    cen:d=>42*Math.sin(d/260)+9*Math.sin(d/110+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[300,420,1990,2025,2060],path:[['shift',1590,1650,13,1],['shift',1710,1800,-26,1],['shift',1860,1920,13,1]],gates:[1570,1950],camLock:[[1560,2110]],
     hwPts:[[0,18],[120,46],[480,48],[560,30],[720,30],[780,34],[1520,34],[1600,16],[1900,16],[1960,36],[2280,34]],fine:110,
     zones:[[0,500,'alpine'],[500,720,'cloud'],[720,1580,'giant'],[1580,1940,'creek'],[1940,2400,'glade']],
     trees:[['dfir',.65],['cedar',.35]],cloudZ:[500,720],farCones:true,land:'tusk',
@@ -1400,14 +1400,15 @@ function botSkill(b,t){const k=CHARS[b.ch].sk;if(!k.act||b.cd>0||b.air>0||b.cras
   else if(id==='seal'){const near=others(b).some(o=>Math.abs(o.d-b.d)<6&&Math.abs(o.x-cen(o.d)-b.x+cen(b.d))<3&&!o.crash);const ob=treesNear(b.d+4,b.d+10).some(o=>Math.abs(o.x-cen(o.y)-b.x+cen(b.d))<1.5);if(near||ob||Math.random()<.03)useSkill(b)}
   else if(id==='grizzly'){const ob=treesNear(b.d+4,b.d+16).filter(o=>Math.abs(o.x-cen(o.y)-b.x+cen(b.d))<2).length>=2;const rd=others(b).some(o=>o.d-b.d>1&&o.d-b.d<8&&Math.abs(o.x-cen(o.d)-b.x+cen(b.d))<2&&!o.crash);if(ob||rd||Math.random()<.03)useSkill(b)}
   else if(id==='snowman'){if((b.grow||0)>=.5&&others(b).some(o=>o.d-b.d>3&&o.d-b.d<30&&Math.abs(o.x-cen(o.d)-b.x+cen(b.d))<3&&!o.crash)&&Math.random()<.5)useSkill(b)}}
+function skCond(r){const id=cid(r);if(id==='snowman')return(r.grow||0)>=.2;if(id==='husky')return!(r.tow>0)&&!!towTarget(r);if(id==='leopard')return!!leopardTarget(r);if(id==='penguin'||id==='polar'||id==='reindeer'||id==='leopard')return!(r.air>0);return true}
 function pasState(r){const id=cid(r);
-  if(id==='snowman')return['⛄ 눈덩이 '+Math.round(100+40*(r.grow||0))+'% · 속도 +'+(8*(r.grow||0)).toFixed(1)+'%',(r.grow||0)>.05];
+  if(id==='snowman')return['⛄ 눈덩이 '+Math.round(100+100*(r.grow||0))+'% · 속도 +'+(10*(r.grow||0)).toFixed(1)+'%',(r.grow||0)>.05];
   if(id==='grizzly')return[(r.smashT>0?'🪓 와장창!':'🪓 벌목 돌진 · 작은 장애물은 그냥 부숴요'),r.smashT>0];
   if(id==='seal')return['🎱 핀볼 · 부딪혀도 튕겨 나가요',0];
   if(id==='polar')return[r.air>0?'🌌 트릭 성공하면 착지 부스트 +50%':'🌌 오로라 트릭 · 점프대에서 돌려 보세요',r.air>0];
   return null}
 function skillHud(){{const cidm=CHARS[me.ch].id,lp=state==='race'&&(cidm==='leopard'||cidm==='husky'||cidm==='snowman')&&!P1.finished&&!(P1.tow>0),tg=lp?(cidm==='leopard'?leopardTarget(P1):cidm==='snowman'?snowTarget(P1):towTarget(P1)):null,b=$('skBtn');window.__tgtId=tg?lblKey(tg):null;document.body.classList.toggle('tgRope',cidm==='husky');b.classList.toggle('lock',!!tg&&P1.cd<=0);b.classList.toggle('nolock',lp&&!tg&&cidm!=='snowman');if(tg&&P1.cd<=0&&!window.__lockOn){window.__lockOn=1;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}}if(!tg)window.__lockOn=0}const ps=$('skPas');if(!ps.hidden){const st=pasState(P1);if(st){ps.textContent=st[0];ps.classList.toggle('on',!!st[1])}P1.smashT=Math.max(0,(P1.smashT||0)-.016)}if($('skBtn').hidden)return;const k=CHARS[me.ch].sk,b=$('skBtn');const p=P1.cd>0?(1-P1.cd/k.cd)*360:360;b.style.setProperty('--p',p+'deg');
-  const can=P1.cd<=0&&P1.crash===0&&state==='race'&&!((cid(P1)==='penguin'||cid(P1)==='reindeer'||cid(P1)==='polar')&&P1.air>0)&&!(cid(P1)==='snowman'&&(P1.grow||0)<.2);{let gb=b.querySelector('.gb');if(cid(P1)==='snowman'){if(!gb){gb=document.createElement('span');gb.className='gb';b.append(gb)}gb.textContent='⛄ '+Math.round(100+100*(P1.grow||0))+'%';gb.classList.toggle('full',(P1.grow||0)>=.995);gb.classList.toggle('ok',(P1.grow||0)>=.2)}else if(gb)gb.remove()}b.classList.toggle('ready',can);b.disabled=false;
+  const can=P1.cd<=0&&P1.crash===0&&state==='race'&&!P1.finished&&skCond(P1);b.classList.toggle('off',P1.cd<=0&&!can);{let gb=b.querySelector('.gb');if(cid(P1)==='snowman'){if(!gb){gb=document.createElement('span');gb.className='gb';b.append(gb)}gb.textContent='⛄ '+Math.round(100+100*(P1.grow||0))+'%';gb.classList.toggle('full',(P1.grow||0)>=.995);gb.classList.toggle('ok',(P1.grow||0)>=.2)}else if(gb)gb.remove()}b.classList.toggle('ready',can);b.disabled=false;
   b.querySelector('.ct').textContent=P1.cd>0?Math.ceil(P1.cd):''}
 
 function pinball(s_,o){let nx=s_.x-o.x,nd=s_.d-o.d;const L=Math.hypot(nx,nd)||1;nx/=L;nd/=L;s_.vx=(Math.abs(nx)<.15?(Math.random()<.5?-1:1)*.15:nx)*7/Math.max(.35,Math.abs(nx))*Math.min(1,Math.abs(nx)+.35);s_.x+=nx*.6;
@@ -1472,18 +1473,20 @@ function botSteer2(b,t){const ub=b.x-cen(b.d);
       if(sc<best){best=sc;bu=xu}}b.tu=bu;b.tx=cen(da)+bu}
   const e=b.tu-ub;if(Math.abs(e)<.5)return 0;return clamp(e*.32-b.vx*.12,-1,1)}
 
+let camLY=null;const camLockW=d=>{let w=0;for(const[a,b]of MAP.camLock||[])w=Math.max(w,ss(a-30,a,d)*(1-ss(b,b+30,d)));return w};
 // ================= CAMERA =================
 const camPos=new T.Vector3(0,10,10),camLook=new T.Vector3();
 function clearView(c,tx,ty,td){for(const k of[.12,.25,.4,.55,.7,.82,.92]){const px=lerp(c.x,tx,k),pz=lerp(c.z,-td,k),py=lerp(c.y,ty,k),h=H(px,-pz)+1.1;if(h>py)c.y+=(h-py)/(1-k)}return c}
 let camYaw=0,camGY=null;
 function updateCam(dt,t,tx,td,crashing,airH){if(state==='lobby'||podium)camYaw=0;else camYaw+=(Math.atan(cenS(td+8))*.5-camYaw)*Math.min(1,dt*1);const cyT=Math.tan(camYaw);airH=airH||0;if(podium){const px=cen(PODD),py=H(px,PODD),a=Math.sin(t/4000)*.25;const D=8*Math.max(1,1.25/cam.aspect);const cp=new T.Vector3(px+Math.sin(a)*D,py+2.2+D*.08,-(PODD+D*Math.cos(a)));camPos.lerp(cp,Math.min(1,dt*2));camLook.lerp(new T.Vector3(px,py+.2,-PODD),Math.min(1,dt*2));cam.position.copy(camPos);if(Math.abs(cam.fov-50)>.2){cam.fov+=(50-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}cam.lookAt(camLook);return}
   const gyRaw=H(tx,td)+airH*(P1.launch&&state!=='spec'?1:.6),res=gyRaw-prof(td);if(camGY==null||state==='lobby'||Math.abs(res-camGY)>12)camGY=res;else camGY+=(res-camGY)*Math.min(1,dt*(airH>0?5:3));
+  if(camLY==null||state==='lobby'||Math.abs(gyRaw-camLY)>12)camLY=gyRaw;else camLY+=(gyRaw-camLY)*Math.min(1,dt*7);const lw=state==='race'||state==='spec'||state==='count'?camLockW(td):0;
   const gy=state==='lobby'?gyRaw:prof(td)+camGY,pr=d=>prof(d)-prof(td)+gy;let cp,cl,k=Math.min(1,dt*5);
   if(state==='lobby'){const a=t/6000;cp=new T.Vector3(tx+Math.sin(a)*7,gy+3,-(td-Math.cos(a)*7));cl=new T.Vector3(tx,gy+1,-td);k=Math.min(1,dt*2)}
   else if(me.cam==='pov'&&!crashing&&state!=='spec'){cp=new T.Vector3(tx,gy+1.6,-td+.2);cl=new T.Vector3(tx+cyT*30+P1.vx*.8,H(tx+cyT*30,td+30)+.2,-(td+30));k=Math.min(1,dt*12)}
-  else if(me.cam==='chase'){const por=cam.aspect<1,bd=td-(por?5:3.9),la=por?26:22;const cbx=tx-cyT*(td-bd),clx=tx+cyT*la;cp=new T.Vector3(cbx,Math.max(pr(bd)+1.2,gy+(por?2.4:1.75)),-bd);cl=new T.Vector3(clx,(P1.launch?gy-6:pr(td+la)+1),-(td+la))}
+  else if(me.cam==='chase'){const por=cam.aspect<1,bd=td-(por?5:3.9),la=por?26:22;const cbx=tx-cyT*(td-bd),clx=tx+cyT*la;cp=new T.Vector3(cbx,Math.max(pr(bd)+1.2,gy+(por?2.4:1.75)),-bd);cl=new T.Vector3(clx,(P1.launch?gy-6:pr(td+la)+1),-(td+la));if(lw>0){const g0=(prof(FIN)-prof(0))/FIN;cp.y=lerp(cp.y,camLY+(por?2.4:1.75)-g0*(td-bd),lw);cl.y=lerp(cl.y,camLY+1+g0*la,lw)}}
   else{const bd=td-12,cbx=tx-cyT*12,clx=tx+cyT*26;cp=new T.Vector3(cbx,Math.max(pr(bd)+4,gy+11),-bd);cl=new T.Vector3(clx,(P1.launch?gy-8:pr(td+26)+1),-(td+26))}
-  if(state!=='lobby'&&me.cam!=='pov')clearView(cp,tx,gyRaw+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*8);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov')clearView(camPos,tx,gyRaw+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y+=(gh-camPos.y)*Math.min(1,dt*10);cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=(cam.aspect<1?64:54)+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
+  if(state!=='lobby'&&me.cam!=='pov'&&lw<.5)clearView(cp,tx,gyRaw+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*8);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov'&&lw<.5)clearView(camPos,tx,gyRaw+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y+=(gh-camPos.y)*Math.min(1,dt*10);cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=(cam.aspect<1?64:54)+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
   if(state!=='lobby'&&!(me.cam==='pov'&&!crashing)){const rh=new T.Vector3(tx,gyRaw+.8,-td);for(let i=0;i<6;i++){cam.updateMatrixWorld();const v=rh.clone().project(cam);if(v.y>-.5&&v.y<.65&&Math.abs(v.x)<.15)break;lk.lerp(rh,.3);cam.lookAt(lk)}}}
 function layout(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,0,w,h);cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(layout);ro.observe(cv);layout();
