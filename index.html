@@ -405,7 +405,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b61';
+const BUILD='b62';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -891,7 +891,7 @@ const STATS=['최고속도','가속','회전','무게','점프','회복'];
 const CHARS=[
 {id:'penguin',n:'펭귄',ride:'맨몸 배썰매',col:'#23272e',role:'직진 본능',s:[9,5,2,4,2,7],weak:'급커브, 점프대, 깊은 눈',sk:{nm:'배 다이브',ic:'🐧',act:1,cd:7,sh:'납작 엎드려 1.5초 동안 가속! 방향을 틀면 풀려요',wh:'긴 직선에서 누르세요',desc:'1.5초 동안 납작 엎드려 속도 +8%. 방향을 틀면 바로 풀려요'},pas:{nm:'빙판 질주',ic:'🧊',desc:'얼음 위에서는 항상 +3%'},skill:'1.5초 동안 납작 엎드려 속도 +8%. 방향을 틀면 바로 풀려요'},
 {id:'polar',n:'북극곰',ride:'와이드 스노보드',col:'#d3c7aa',role:'트릭 마스터',s:[6,5,6,7,6,4],weak:'특출난 1위가 없음, 넘어지면 회복 느림',sk:{nm:'프리스타일 점프',ic:'🤸',act:1,cd:7,sh:'높이 뛰어 공중제비! 장애물을 넘고 착지하면 가속',wh:'장애물 바로 앞에서 누르세요',desc:'제자리에서 뛰어올라 공중제비! 장애물을 넘고, 착지하면 1.5초 동안 +12%'},pas:{nm:'오로라 트릭',ic:'🌌',desc:'공중에서 돌려 트릭에 성공하면 착지 부스트 +50%'},skill:'제자리에서 뛰어올라 공중제비! 장애물을 넘고, 착지하면 1.5초 동안 +12%'},
-{id:'reindeer',n:'순록',ride:'원목 썰매 (서서 타기)',col:'#8f5f3c',role:'비행사',s:[8,5,4,5,10,5],weak:'숲 (뿔 때문에 충돌 판정이 큼)',sk:{nm:'하늘 썰매',ic:'🦌',act:1,cd:8,sh:'2.5초 동안 하늘을 날아 모든 장애물을 넘어요',wh:'숲이나 바위 앞에서 누르세요',desc:'2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능, 착지하면 1.5초 동안 +10%'},pas:{nm:'높이뛰기',ic:'🦘',desc:'점프 10 · 점프대에서 가장 높이 날고, 착지하면 1초 동안 +6%'},skill:'2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능, 착지하면 1.5초 동안 +10%'},
+{id:'reindeer',n:'순록',ride:'원목 썰매 (서서 타기)',col:'#8f5f3c',role:'비행사',s:[6,5,4,5,10,5],weak:'숲 (뿔 때문에 충돌 판정이 큼)',sk:{nm:'하늘 썰매',ic:'🦌',act:1,cd:8,sh:'2.5초 동안 하늘을 날아 모든 장애물을 넘어요',wh:'숲이나 바위 앞에서 누르세요',desc:'2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능, 착지하면 1.5초 동안 +10%'},pas:{nm:'높이뛰기',ic:'🦘',desc:'점프 10 · 점프대에서 가장 높이 날고, 착지하면 1초 동안 +6%'},skill:'2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능, 착지하면 1.5초 동안 +10%'},
 {id:'seal',n:'하프물범',ride:'얼음빛 튜브',col:'#c9c6bd',role:'폭주족',s:[7,6,4,3,5,9],weak:'정밀 조작, 평지',sk:{nm:'튜브 스핀',ic:'🌀',act:1,cd:8,sh:'빙글빙글 돌며 부딪힌 선수를 넘어뜨려요',wh:'선수들 사이에서 누르세요',desc:'1.5초 동안 빙글빙글! 부딪힌 선수는 넘어지고, 나무에 박아도 튕겨 나가요. 끝나면 +8%'},pas:{nm:'핀볼',ic:'🎱',desc:'선수와 부딪혀도 넘어지지 않고 반대쪽으로 튕겨요. 뒤에서 받히면 앞으로 +8%, 내가 들이받으면 −4% (가속은 2초에 한 번)'},skill:'1.5초 동안 빙글빙글! 부딪힌 선수는 넘어지고, 나무에 박아도 튕겨 나가요. 끝나면 +8%'},
 {id:'santa',n:'산타',ride:'선물 자루 썰매',col:'#d7263d',role:'방해꾼',s:[6,5,5,8,5,6],weak:'점프대 (썰매가 무거움)',sk:{nm:'선물 투하',ic:'🎁',act:1,cd:3,sh:'뒤에 선물 상자를 떨어뜨려 뒤 선수를 넘어뜨려요',wh:'바로 뒤에 선수가 있을 때 누르세요',desc:'뒤에 선물 상자를 떨어뜨려요. 밟은 선수는 넘어져요'},pas:{nm:'가벼워진 자루',ic:'🛷',desc:'상자를 떨어뜨릴 때마다 최고속도 +2% (최대 +6%) · 점프대 스핀 성공 시 착지 부스트 +50%와 1.5초 가속'},skill:'뒤에 선물 상자를 떨어뜨려요. 밟은 선수는 넘어져요'},
 {id:'grizzly',n:'그리즐리',ride:'통나무 썰매',col:'#6b4426',role:'불도저',s:[8,3,3,10,2,8],weak:'출발, 커브 탈출 가속',sk:{nm:'벌목 돌진',ic:'🪓',act:1,cd:9,sh:'2.5초 돌진! 큰 나무도 부수고 선수도 넘어뜨려요',wh:'큰 나무 숲 앞에서 누르세요',desc:'2.5초 동안 +10% 돌진! 큰 나무까지 부수고, 부딪힌 선수는 넘어져요 (바위는 조심)'},pas:{nm:'통나무 썰매',ic:'🪵',desc:'작은 나무·그루터기·통나무·선물 상자는 평소에도 부수고 지나가요'},skill:'2.5초 동안 +10% 돌진! 큰 나무까지 부수고, 부딪힌 선수는 넘어져요 (바위는 조심)'},
