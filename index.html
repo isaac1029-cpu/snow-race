@@ -405,7 +405,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b58';
+const BUILD='b59';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -448,7 +448,7 @@ const SX=FIN/1600,sD=d=>d<=1590?d*SX:d-1600+FIN,sCP=cp=>cp.map(([d,g])=>[sD(d),g
 const MAPS={
   pyeongchang:{n:'평창',sub:'금강소나무 숲과 얼어붙은 계곡 · 겹겹이 푸른 능선',
     CP:[[-150,.12],[0,.3],[150,.46],[420,.5],[700,.58],[850,.66],[1050,.62],[1120,.55],[1450,.56],[1550,.6],[1900,.56],[2150,.46],[2320,.34],[2390,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>40*Math.sin(d/190)+12*Math.sin(d/95+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[900,990,1520,1640],path:[['arc',1080,1440,36,.3]],fork:[1080,1440],
+    cen:d=>40*Math.sin(d/190)+12*Math.sin(d/95+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[],klay:[[150,780,3,'ssm'],[850,1030,2,'mb'],[1480,1980,3,'smm']],path:[['arc',1080,1440,36,.3]],fork:[1080,1440],
     hwPts:[[0,16],[120,30],[300,34],[780,34],[830,26],[1030,26],[1080,14],[1440,14],[1500,30],[1990,30],[2060,40],[2300,36]],fine:110,
     zones:[[0,300,'slope'],[300,820,'glade'],[820,1060,'boulder'],[1060,1460,'creek'],[1460,2020,'glade'],[2020,2400,'meadow']],
     trees:[['kpine',.7],['oak',.3]],ice:[1060,1460],farCones:true,land:'ridges',
@@ -456,7 +456,7 @@ const MAPS={
     snow:['#edf2f8','#d0dded'],farTree:'#2f4f3c',forC:['#3c5a46','#4f6b58']},
   niseko:{n:'니세코',sub:'함박눈 속 자작나무 글레이드와 필로우 · 요테이산',
     CP:[[-150,.12],[0,.32],[150,.5],[600,.55],[800,.62],[1100,.6],[1200,.52],[1500,.56],[2000,.52],[2300,.38],[2390,.32],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>32*Math.sin(d/290)+9*Math.sin(d/130+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[1700,1950],groom:true,vmul:.96,
+    cen:d=>32*Math.sin(d/290)+9*Math.sin(d/130+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[],klay:[[250,760,2,'sm'],[820,1090,3,'sss'],[1150,1480,1,'m'],[1550,2020,3,'smm'],[2080,2250,1,'b']],groom:true,vmul:.96,
     hwPts:[[0,16],[120,30],[260,40],[780,40],[840,30],[1090,30],[1140,16],[1480,17],[1540,38],[2040,38],[2100,34]],fine:110,
     zones:[[0,260,'powder'],[260,800,'glade'],[800,1110,'pillow'],[1110,1510,'gully'],[1510,2060,'glade'],[2060,2400,'meadow']],
     trees:[['birch',.55],['beech',.45]],snowfall:true,pillows:true,land:'yotei',
@@ -464,7 +464,7 @@ const MAPS={
     snow:['#f1f2f8','#d5d7e6'],farTree:'#6e6862',forC:['#8b8178','#9a9189']},
   zermatt:{n:'체르마트',sub:'빙하 위 크레바스와 세락 · 마터호른',
     CP:[[-150,.12],[0,.32],[200,.44],[700,.48],[780,.7],[1000,.74],[1080,.62],[1850,.6],[1950,.52],[2300,.44],[2360,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>38*Math.sin(d/240)+8*Math.sin(d/100+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[286,436,576,1120,1220],path:[['shift',730,850,46,.6],['shift',930,1050,-46,.6]],thin:[[700,1080,.75]],vmul:1.22,crevs:[300,450,590],
+    cen:d=>38*Math.sin(d/240)+8*Math.sin(d/100+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[],klay:[[1100,1350,2,'sm'],[1450,1850,2,'mm'],[1920,2250,1,'b']],path:[['shift',730,850,46,.6],['shift',930,1050,-46,.6]],thin:[[700,1080,.75]],vmul:1.22,crevs:[300,450,590],
     hwPts:[[0,18],[120,60],[700,64],[760,30],[1020,30],[1080,26],[1860,26],[1950,34],[2280,32]],fine:120,
     zones:[[0,720,'glacier'],[720,1060,'moraine'],[1060,1920,'glade'],[1920,2400,'meadow']],
     trees:[['larch',.75],['arolla',.25]],land:'matterhorn',
@@ -472,7 +472,7 @@ const MAPS={
     snow:['#edf3f9','#cbdbeb'],farTree:'#4a3f33',forC:['#7a6a55','#8a7a64']},
   whistler:{n:'휘슬러',sub:'구름층을 뚫고 거대 원시림으로 · 블랙 터스크',
     CP:[[-150,.12],[0,.4],[150,.56],[480,.6],[560,.5],[700,.52],[760,.62],[1500,.58],[1600,.5],[2200,.5],[2330,.34],[2390,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>42*Math.sin(d/260)+9*Math.sin(d/110+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[300,420,1990,2025,2060],path:[['shift',1590,1650,13,1],['shift',1710,1800,-26,1],['shift',1860,1920,13,1]],gates:[1570,1950],camLock:[[1560,2110]],
+    cen:d=>42*Math.sin(d/260)+9*Math.sin(d/110+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[],klay:[[200,480,3,'smm'],[760,1540,3,'ssm'],[1960,2080,2,'sb'],[2150,2300,1,'s']],path:[['shift',1590,1650,13,1],['shift',1710,1800,-26,1],['shift',1860,1920,13,1]],gates:[1570,1950],camLock:[[1560,2110]],
     hwPts:[[0,18],[120,46],[480,48],[560,30],[720,30],[780,34],[1520,34],[1600,16],[1900,16],[1960,36],[2280,34]],fine:110,
     zones:[[0,500,'alpine'],[500,720,'cloud'],[720,1580,'giant'],[1580,1940,'creek'],[1940,2400,'glade']],
     trees:[['dfir',.65],['cedar',.35]],cloudZ:[500,720],farCones:true,land:'tusk',
@@ -526,7 +526,7 @@ function H(x,d){const u=x-cen(d),au=Math.abs(u);let h=prof(d)+380*(1-Math.exp(-(
   const hw=hwOf(d),e=Math.max(0,au-hw),wf=ss(-90,-30,d)*(1-ss(FIN+50,FIN+220,d));h+=wf*(MAP.zones?sideBlend(d,au,hw,x):(MAP.flat?2.4*(Math.min(au,hw)/hw)**2:.004*Math.min(au,hw)**2)+(MAP.wall?MAP.wall.h*(1-Math.exp(-((e/MAP.wall.w)**2)))+MAP.wall.rough*ridged(x/38,d/38)*ss(2,14,e):24*(1-Math.exp(-((e/34)**2)))));
   h+=(MAP.pillows?1.8*Math.max(0,Math.sin(x/6.5)*Math.sin(d/6.5+x/23))*ss(hw-1,hw+7,au)*wf:0)+(fbm(x/55,d/55,3)*.6*(1-m)+fbm(x/220,d/220,3)*(MAP.flat?9*ss(hw-4,hw+20,au):9))*(MAP.path?1-pathFlat(d)*(1-ss(hw-2,hw+14,au)):1);return h}
 const KL=5.5,KH=1.6,KW=6;let KICKERS=[];
-const kZone=y=>MAP.kicks.some(r=>y>r-18&&y<r+60)||(MAP.boost||[]).some(b=>y>b-30&&y<b+20);
+const kZone=y=>(MAP.boost||[]).some(b=>y>b-30&&y<b+20);const kNear=(x,y)=>KICKERS.some(k=>y>k.d-25&&y<k.d+k.L+42&&Math.abs(x-k.x)<k.W/2+5);
 const forestF=d=>Math.max(0,...MAP.forest.map(([a,b])=>ss(a-40,a+10,d)*(1-ss(b-10,b+40,d))));
 // half width of the groomed run: wide open bowls, narrow forest chokepoints
 function hwOf(d){let w;if(MAP.hwPts){const P=MAP.hwPts;w=P[P.length-1][1];if(d<=P[0][0])w=P[0][1];else for(let i=1;i<P.length;i++)if(d<=P[i][0]){w=lerp(P[i-1][1],P[i][1],ss(P[i-1][0],P[i][0],d));break}}
@@ -651,7 +651,7 @@ function gen(k){if(gcache.has(k))return gcache.get(k);const r=rng(4421+k*7919),o
   if(MAP.thin&&y0>-40&&y0<FIN){for(const[a,b,f]of MAP.thin)for(let i=out.length-1;i>=0;i--){const o=out[i];if(o.col&&o.s!=='crev'&&o.y>a&&o.y<b&&Math.abs(o.x-cen(o.y))<hwOf(o.y)+1&&hash(o.x*.37,o.y*.53)<f)out.splice(i,1)}}
   if(MAP.fork&&y0>-40&&y0<FIN){const[a,b]=MAP.fork;for(let i=out.length-1;i>=0;i--){const o=out[i];if(o.col&&o.y>a+30&&o.y<b-10){const u=o.x-cen(o.y);if(Math.abs(u)<hwOf(o.y)&&o.s!=='blk')out.splice(i,1)}}
     for(let yy=Math.ceil(Math.max(a+40,y0)/5)*5;yy<Math.min(b-20,y0+20);yy+=5){const sp=r()<.55;add(sp?MAP.trees[0][0]:'rock',cen(yy)+(r()-.5)*.8,yy,true,sp?lerp(.45,.65,r()):lerp(.8,1.3,r()))}}
-  {const keep=out.filter(o=>o.s==='crev'||!(o.col&&kZone(o.y)&&Math.abs(o.x-cen(o.y))<hwOf(o.y)+2));out.length=0;out.push(...keep)}
+  {const keep=out.filter(o=>o.s==='crev'||!(o.col&&Math.abs(o.x-cen(o.y))<hwOf(o.y)+2&&(kZone(o.y)||kNear(o.x,o.y))));out.length=0;out.push(...keep)}
   gcache.set(k,out);if(gcache.size>160)gcache.delete(gcache.keys().next().value);return out}
 const MR=(x,y,z,sx,sy,sz,rx,ry,rz)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),new T.Vector3(sx,sy,sz));
 const I0=new T.IcosahedronGeometry(1,0),I1=new T.IcosahedronGeometry(1,1);
@@ -701,13 +701,24 @@ function buildGates(){if(!MAP.gates&&!MAP.groom)return;const pole=new T.Cylinder
       dummy.position.set(x-sd*.5,y+2.2,-d);dummy.rotation.set(0,yaw,0);dummy.updateMatrix();const red=(k%2===0)===(sd<0);(red?fr:fb).setMatrixAt(red?nr++:nb++,dummy.matrix)}}}
   if(MAP.groom){const po=new T.InstancedMesh(pole,mO,400);let n=0;for(let d=80;d<FIN-80&&n<398;d+=22){const g=cen(d)+groomU(d);for(const sd of[-1,1]){const x=g+sd*6.4,y=H(x,d);dummy.position.set(x,y+.9,-d);dummy.rotation.set(0,0,0);dummy.scale.set(1,.7,1);dummy.updateMatrix();po.setMatrixAt(n++,dummy.matrix)}}po.count=n;po.frustumCulled=false;W.add(po)}
   poles.count=np;fr.count=nr;fb.count=nb;[poles,fr,fb].forEach(m=>{m.frustumCulled=false;W.add(m)})}
-function buildKickers(){KICKERS=[];const sh=new T.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(KL*.62,KH*.12,KL,KH);sh.lineTo(KL+1.2,KH*.82);sh.lineTo(KL+3.2,0);sh.lineTo(0,0);
+const KTY={s:{L:4,H:1,W:5,vj:.8,lip:['#1fa37a','#8fd6b8']},m:{L:5.5,H:1.6,W:6,vj:1,lip:['#2f7ae0','#9ccbe8']},b:{L:8,H:2.6,W:7,vj:1.3,lip:['#e2412b','#f2a184']}};
+let KSEED=7,KMESH=[];const hashStr=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function kickPlan(seed){let q=seed|0;const R=()=>{q=q+0x6D2B79F5|0;let t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},K=[];
+  for(const c of MAP.crevs||[]){const sg=R()<.5?-1:1;K.push({d:c-14,u:sg*(.15+R()*.4),t:'m'});K.push({d:c-14,u:-sg*(.15+R()*.4),t:'m'})}
+  for(const[a,b,n,pool]of MAP.klay||[]){const ty=pool.split('');for(let i=ty.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ty[i],ty[j]]=[ty[j],ty[i]]}
+    for(let i=0;i<n;i++){let d=a,u=0,ok=false;for(let tr=0;tr<30&&!ok;tr++){d=a+R()*(b-a);u=ty[i]==='b'?(R()-.5)*.3:(R()*2-1)*.6;ok=K.every(k=>Math.abs(k.d-d)>24)}K.push({d:Math.round(d),u,t:ty[i]})}}
+  return K}
+function kickGeo(t){const{L:KL,H:KH,W:KW,lip}=KTY[t];const sh=new T.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(KL*.62,KH*.12,KL,KH);sh.lineTo(KL+1.2,KH*.82);sh.lineTo(KL+3.2,0);sh.lineTo(0,0);
   const kg=new T.ExtrudeGeometry(sh,{depth:KW,bevelEnabled:false,curveSegments:10});kg.rotateY(PI/2);kg.translate(-KW/2,0,0);
-  const geo=merge([{g:kg,m:new T.Matrix4(),c:C('#f4f8fb'),j:3},{g:new T.BoxGeometry(KW,.06,.35),m:MR(0,KH+.02,-KL+.12,1,1,1),c:C('#2f7ae0'),j:0},
-    {g:new T.BoxGeometry(KW,.04,.25),m:MR(0,.03,-.2,1,1,1),c:C('#2f7ae0'),j:0},{g:new T.CylinderGeometry(.04,.04,1.3,6),m:MR(KW/2+.3,KH*.5+.65,-KL,1,1,1),c:C('#ff6a1a'),j:0},{g:new T.CylinderGeometry(.04,.04,1.3,6),m:MR(-KW/2-.3,KH*.5+.65,-KL,1,1,1),c:C('#ff6a1a'),j:0}]);
-  const mat=new T.MeshLambertMaterial({vertexColors:true});const ngeo=merge([{g:kg,m:new T.Matrix4(),c:C('#dfe9f3'),j:3},{g:new T.BoxGeometry(KW,.07,.35),m:MR(0,KH+.03,-KL+.1,1,1,1),c:C('#9ccbe8'),j:0},{g:new T.BoxGeometry(KW+.4,.02,3.4),m:MR(0,.03,-KL-2.4,1,1,1),c:C('#8fa6bd'),j:0},{g:new T.BoxGeometry(KW+.6,.02,1.6),m:MR(0,.02,-KL-5,1,1,1),c:C('#b3c4d5'),j:0}]);
-  for(const row of MAP.kicks){const hw=hwOf(row),offs=hw>30?[-.5,0,.5]:[-.35,.35];for(const o of offs){const x=cen(row)+o*hw,y=H(x,row),sl=Math.atan((H(x,row+KL)-y)/KL);
-    const m=new T.Mesh(MAP.zones?ngeo:geo,mat);m.position.set(x,y-.03,-row);m.rotation.x=sl;m.receiveShadow=true;W.add(m);KICKERS.push({x,d:row,slope:-sl})}}}
+  const geo=merge([{g:kg,m:new T.Matrix4(),c:C('#f4f8fb'),j:3},{g:new T.BoxGeometry(KW,.06,.35),m:MR(0,KH+.02,-KL+.12,1,1,1),c:C(lip[0]),j:0},
+    {g:new T.BoxGeometry(KW,.04,.25),m:MR(0,.03,-.2,1,1,1),c:C(lip[0]),j:0},{g:new T.CylinderGeometry(.04,.04,1.3,6),m:MR(KW/2+.3,KH*.5+.65,-KL,1,1,1),c:C('#ff6a1a'),j:0},{g:new T.CylinderGeometry(.04,.04,1.3,6),m:MR(-KW/2-.3,KH*.5+.65,-KL,1,1,1),c:C('#ff6a1a'),j:0}]);
+  const ngeo=merge([{g:kg,m:new T.Matrix4(),c:C('#dfe9f3'),j:3},{g:new T.BoxGeometry(KW,.07,.35),m:MR(0,KH+.03,-KL+.1,1,1,1),c:C(lip[1]),j:0},{g:new T.BoxGeometry(KW,.05,.3),m:MR(0,.04,-.2,1,1,1),c:C(lip[0]),j:0},{g:new T.BoxGeometry(KW+.4,.02,3.4),m:MR(0,.03,-KL-2.4,1,1,1),c:C('#8fa6bd'),j:0},{g:new T.BoxGeometry(KW+.6,.02,1.6),m:MR(0,.02,-KL-5,1,1,1),c:C('#b3c4d5'),j:0}]);
+  return[geo,ngeo]}
+const kMat=new T.MeshLambertMaterial({vertexColors:true});
+function buildKickers(){const old=new Set();for(const m of KMESH){if(m.parent)m.parent.remove(m);old.add(m.geometry)}old.forEach(g=>g.dispose());KMESH=[];KICKERS=[];const G={};
+  for(const p of kickPlan(KSEED)){const kt=KTY[p.t],g=G[p.t]||(G[p.t]=kickGeo(p.t)),hw=hwOf(p.d),x=cen(p.d)+p.u*hw,y=H(x,p.d),sl=Math.atan((H(x,p.d+kt.L)-y)/kt.L);
+    const m=new T.Mesh(MAP.zones?g[1]:g[0],kMat);m.position.set(x,y-.03,-p.d);m.rotation.x=sl;m.receiveShadow=true;W.add(m);KMESH.push(m);KICKERS.push({x,d:p.d,slope:-sl,L:kt.L,H:kt.H,W:kt.W,vj:kt.vj,t:p.t})}
+  Object.keys(G).forEach(t=>{const[a,b]=G[t];(MAP.zones?a:b).dispose()});gcache.clear();built=-999}
 function buildFinish(){
   const xc=cen(FIN),y=H(xc,FIN),R=hwOf(FIN)+2.5,red='#e2412b';
   // inflatable arch (half torus) with white seams
@@ -1265,7 +1276,7 @@ $('boards').innerHTML=CHARS.map(c=>`<div><svg viewBox="0 0 96 26"><rect x="2" y=
 function slotX(i,d){return cen(d)+(-HALF+1+i*((HALF*2-2)/(MAXP-1)))}
 function startRace(r,solo,late,g){
   if(g&&g.asg){for(const[id,c]of Object.entries(g.asg)){const ci=clamp(c|0,0,CHARS.length-1);if(id===myId){shufUntil=Date.now()+8000;pickChar(ci,true)}else{const pp=peers.get(id);if(pp)pp.ch=ci}}}
-  window.__rmReveal=!!(g&&g.rm);rid=r;fin=0;P1.ch=me.ch;
+  window.__rmReveal=!!(g&&g.rm);rid=r;fin=0;P1.ch=me.ch;KSEED=hashStr(r+'|'+MAP_ID);buildKickers();
   const hum=[myId,...[...peers.values()].filter(p=>p.r===r||p.s==='lobby').map(p=>p.id)].sort();slot=Math.max(0,hum.indexOf(myId));
   if(!late&&slot>=MAXP){state='spec';$('lobby').hidden=true;toast('정원 9명이 다 찼어요. 관전할게요');presence();return}
   if(late)slot=Math.floor(Math.random()*MAXP);
@@ -1415,7 +1426,7 @@ function pinball(s_,o){let nx=s_.x-o.x,nd=s_.d-o.d;const L=Math.hypot(nx,nd)||1;
   if(!(s_.pbT>0)){s_.pbT=2;s_.v*=nd>=0?1+.02+.06*nd:1+.04*nd;if(s_===P1&&nd>.4)toast('🎱 핀볼 부스트!',true)}SNOWP.emit(s_.x,H(s_.x,s_.d)+.5,-s_.d,10,2,2,snowC,6)}
 function spinBounce(r,dir){r.vx=-dir*8;r.x-=dir*.5;r.v*=.85;SNOWP.emit(r.x,H(r.x,r.d)+.5,-r.d,12,3,3,snowC,6)}
 function crash(r,dir,w,n){if(r.crash>0||r.inv>0||r.dash>0)return;if(r===P1&&w){const m=hitMsg(w,n);if(m)setTimeout(()=>toast(m,true),0)}r.crash=.001;r.spin=dir||(Math.random()<.5?-1:1);r.hits=(r.hits||0)+1;if(r===P1)presence()}
-function rampAt(r){for(const k of KICKERS){const a=r.d-k.d;if(a>=0&&a<=KL&&Math.abs(r.x-k.x)<KW/2)return{k,h:KH*Math.pow(a/KL,1.6)}}return null}
+function rampAt(r){for(const k of KICKERS){const a=r.d-k.d;if(a>=0&&a<=k.L&&Math.abs(r.x-k.x)<k.W/2)return{k,h:k.H*Math.pow(a/k.L,1.6)}}return null}
 const TRICK_NAMES=['스트레이트 에어','360','720','1080','1440'];
 function land(r){const fj=r.fj;r.fj=0;r.flip=0;r.glf=0;r.glide=0;const st=ST[r.ch||0],tr=Math.abs(r.trick),rem=tr%(2*PI),ok=fj||rem<.9||rem>2*PI-.9,n=Math.round(tr/(2*PI));r.air=0;r.vy=0;r.ay=H(r.x,r.d);
   SNOWP.emit(r.x,r.ay+.2,-r.d,r===P1?40:14,4,2.5,snowC,6);
@@ -1451,7 +1462,7 @@ function step(r,dt,s,isMe){
     else{const want=Math.max(r.v,(tg.v||r.v)*1.15);r.v+=(want-r.v)*Math.min(1,dt*2.5);r.vx+=(clamp((tg.x-r.x)*2.2,-9,9)-r.vx)*Math.min(1,dt*3)}}
   if(r.snapT>0)r.snapT-=dt;
   {const d0=r.d;r.d+=Math.max(0,r.v)*dt;r.x+=cen(r.d)-cen(d0)}
-  {const ra=rampAt(r);if(ra){r.ramp=ra.h;r.rampK=ra.k}else if(r.ramp>0){const k=r.rampK;r.ramp=0;if(!r.finished&&Math.abs(r.x-k.x)<KW/2+.5&&r.d<k.d+KL+2.5){r.air=1;r.ay=H(r.x,r.d)+KH*.9;{const gr=-(H(r.x,r.d+2)-H(r.x,r.d-2))/4;r.vy=7.3*st.jump*clamp(r.v/30,.6,1.2)-r.v*gr};r.trick=0;r.airT=0}}}
+  {const ra=rampAt(r);if(ra){r.ramp=ra.h;r.rampK=ra.k}else if(r.ramp>0){const k=r.rampK;r.ramp=0;if(!r.finished&&Math.abs(r.x-k.x)<k.W/2+.5&&r.d<k.d+k.L+2.5){r.air=1;r.ay=H(r.x,r.d)+k.H*.9;{const gr=-(H(r.x,r.d+2)-H(r.x,r.d-2))/4;r.vy=7.3*st.jump*k.vj*clamp(r.v/30,.6,1.2)-r.v*gr};if(k.t==='b'&&r===P1)toast('🚀 빅에어!');r.trick=0;r.airT=0}}}
   if(cid(r)==='grizzly')smash(r);const tough=r.spinT>0||r.chg>0;
   if(r.inv<=0&&r.dash<=0&&!r.finished){for(const g of GIFTS){const dx=g.x-r.x,dy=g.d-r.d;if(dx*dx+dy*dy<.7){if(cid(r)==='grizzly'||r.spinT>0){continue}if(!(r.crash>0||r.inv>0||r.dash>0))giftHit(g,r);crash(r,dx>0?1:-1,'g');return}}
     for(const t of treesNear(r.d-4,r.d+4)){if(cid(r)==='grizzly'&&(t.s==='young'||t.s==='stump'||t.s==='log'||(r.chg>0&&!HARD[t.s])))continue;
