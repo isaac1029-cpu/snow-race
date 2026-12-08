@@ -397,7 +397,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b54';
+const BUILD='b55';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -1460,14 +1460,14 @@ const camPos=new T.Vector3(0,10,10),camLook=new T.Vector3();
 function clearView(c,tx,ty,td){for(const k of[.12,.25,.4,.55,.7,.82,.92]){const px=lerp(c.x,tx,k),pz=lerp(c.z,-td,k),py=lerp(c.y,ty,k),h=H(px,-pz)+1.1;if(h>py)c.y+=(h-py)/(1-k)}return c}
 let camYaw=0,camGY=null;
 function updateCam(dt,t,tx,td,crashing,airH){if(state==='lobby'||podium)camYaw=0;else camYaw+=(Math.atan(cenS(td+8))*.5-camYaw)*Math.min(1,dt*1);const cyT=Math.tan(camYaw);airH=airH||0;if(podium){const px=cen(PODD),py=H(px,PODD),a=Math.sin(t/4000)*.25;const D=8*Math.max(1,1.25/cam.aspect);const cp=new T.Vector3(px+Math.sin(a)*D,py+2.2+D*.08,-(PODD+D*Math.cos(a)));camPos.lerp(cp,Math.min(1,dt*2));camLook.lerp(new T.Vector3(px,py+.2,-PODD),Math.min(1,dt*2));cam.position.copy(camPos);if(Math.abs(cam.fov-50)>.2){cam.fov+=(50-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}cam.lookAt(camLook);return}
-  const gyRaw=H(tx,td)+airH*(P1.launch&&state!=='spec'?1:.6);if(camGY==null||state==='lobby'||Math.abs(gyRaw-camGY)>12)camGY=gyRaw;else camGY+=(gyRaw-camGY)*Math.min(1,dt*(airH>0?4:2.6));
-  const gy=state==='lobby'?gyRaw:camGY,pr=d=>prof(d)-prof(td)+gy;let cp,cl,k=Math.min(1,dt*5);
+  const gyRaw=H(tx,td)+airH*(P1.launch&&state!=='spec'?1:.6),res=gyRaw-prof(td);if(camGY==null||state==='lobby'||Math.abs(res-camGY)>12)camGY=res;else camGY+=(res-camGY)*Math.min(1,dt*(airH>0?5:3));
+  const gy=state==='lobby'?gyRaw:prof(td)+camGY,pr=d=>prof(d)-prof(td)+gy;let cp,cl,k=Math.min(1,dt*5);
   if(state==='lobby'){const a=t/6000;cp=new T.Vector3(tx+Math.sin(a)*7,gy+3,-(td-Math.cos(a)*7));cl=new T.Vector3(tx,gy+1,-td);k=Math.min(1,dt*2)}
   else if(me.cam==='pov'&&!crashing&&state!=='spec'){cp=new T.Vector3(tx,gy+1.6,-td+.2);cl=new T.Vector3(tx+cyT*30+P1.vx*.8,H(tx+cyT*30,td+30)+.2,-(td+30));k=Math.min(1,dt*12)}
   else if(me.cam==='chase'){const por=cam.aspect<1,bd=td-(por?5:3.9),la=por?26:22;const cbx=tx-cyT*(td-bd),clx=tx+cyT*la;cp=new T.Vector3(cbx,Math.max(pr(bd)+1.2,gy+(por?2.4:1.75)),-bd);cl=new T.Vector3(clx,(P1.launch?gy-6:pr(td+la)+1),-(td+la))}
   else{const bd=td-12,cbx=tx-cyT*12,clx=tx+cyT*26;cp=new T.Vector3(cbx,Math.max(pr(bd)+4,gy+11),-bd);cl=new T.Vector3(clx,(P1.launch?gy-8:pr(td+26)+1),-(td+26))}
-  if(state!=='lobby'&&me.cam!=='pov')clearView(cp,tx,gy+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*8);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov')clearView(camPos,tx,gy+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y+=(gh-camPos.y)*Math.min(1,dt*10);cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=(cam.aspect<1?64:54)+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
-  if(state!=='lobby'&&!(me.cam==='pov'&&!crashing)){const rh=new T.Vector3(tx,gy+.8,-td);for(let i=0;i<6;i++){cam.updateMatrixWorld();const v=rh.clone().project(cam);if(v.y>-.5&&v.y<.65&&Math.abs(v.x)<.15)break;lk.lerp(rh,.3);cam.lookAt(lk)}}}
+  if(state!=='lobby'&&me.cam!=='pov')clearView(cp,tx,gyRaw+1,td);camPos.lerp(cp,k);camLook.lerp(cl,k);if(state!=='lobby'){const kx=Math.min(1,dt*8);camPos.x+=(cp.x-camPos.x)*kx;camLook.x+=(cl.x-camLook.x)*kx}if(state!=='lobby'&&me.cam!=='pov')clearView(camPos,tx,gyRaw+1,td);const gh=H(camPos.x,-camPos.z)+.6;if(camPos.y<gh)camPos.y+=(gh-camPos.y)*Math.min(1,dt*10);cam.position.copy(camPos);const lk=camLook.clone();lk.y=camPos.y+(lk.y-camPos.y)*(state==='lobby'?1:.8);{const f=(cam.aspect<1?64:54)+(state==='race'?clamp((P1.v-22)/16,0,1)*12:0);if(Math.abs(cam.fov-f)>.2){cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}cam.lookAt(lk);
+  if(state!=='lobby'&&!(me.cam==='pov'&&!crashing)){const rh=new T.Vector3(tx,gyRaw+.8,-td);for(let i=0;i<6;i++){cam.updateMatrixWorld();const v=rh.clone().project(cam);if(v.y>-.5&&v.y<.65&&Math.abs(v.x)<.15)break;lk.lerp(rh,.3);cam.lookAt(lk)}}}
 function layout(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,0,w,h);cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(layout);ro.observe(cv);layout();
 
