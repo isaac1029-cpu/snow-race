@@ -405,7 +405,7 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b62';
+const BUILD='b63';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
 if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 (async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -464,7 +464,7 @@ const MAPS={
     snow:['#f1f2f8','#d5d7e6'],farTree:'#6e6862',forC:['#8b8178','#9a9189']},
   zermatt:{n:'체르마트',sub:'빙하 위 크레바스와 세락 · 마터호른',
     CP:[[-150,.12],[0,.32],[200,.44],[700,.48],[780,.7],[1000,.74],[1080,.62],[1850,.6],[1950,.52],[2300,.44],[2360,.3],[FIN+40,.1],[FIN+80,.02],[FIN+200,0]],
-    cen:d=>38*Math.sin(d/240)+8*Math.sin(d/100+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[],klay:[[1100,1350,2,'sm'],[1450,1850,2,'mm'],[1920,2250,1,'b']],path:[['shift',730,850,46,.6],['shift',930,1050,-46,.6]],thin:[[700,1080,.75]],vmul:1.22,crevs:[300,450,590],
+    cen:d=>38*Math.sin(d/240)+8*Math.sin(d/100+1)*ss(40,140,d)*(1-ss(FIN-120,FIN-20,d)),forest:[],kicks:[],klay:[[1100,1350,2,'sm'],[1450,1850,2,'mm'],[1920,2250,1,'b']],path:[['shift',730,850,46,.6],['shift',930,1050,-46,.6]],camLock:[[250,620],[700,1080]],thin:[[700,1080,.75]],vmul:1.22,crevs:[300,450,590],
     hwPts:[[0,18],[120,60],[700,64],[760,30],[1020,30],[1080,26],[1860,26],[1950,34],[2280,32]],fine:120,
     zones:[[0,720,'glacier'],[720,1060,'moraine'],[1060,1920,'glade'],[1920,2400,'meadow']],
     trees:[['larch',.75],['arolla',.25]],land:'matterhorn',
