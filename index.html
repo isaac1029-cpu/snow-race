@@ -282,7 +282,8 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 #stInv{display:flex;align-items:center;gap:12px;background:#11222f;color:#fff;border-radius:16px;padding:10px 14px;flex:none}#stInv[hidden]{display:none}#stInv>span{font-size:28px;line-height:1}#stInv div{display:flex;flex-direction:column;gap:2px;min-width:0}#stInv b{font-size:19px;line-height:1.25;overflow-wrap:anywhere}#stInv small{font-size:13px;font-weight:700;color:#cfe0ef}
 #sStart.inv .lgb{margin-top:0}#lobby .logB{height:36px;border:0;border-radius:10px;background:#11222f;color:#fff;font-size:14px;font-weight:800;padding:0 12px;white-space:nowrap;flex:none}#lobby .logB[hidden]{display:none}.lw #sRooms>.logB{grid-column:1;grid-row:1;justify-self:end;height:30px!important}
 @media(orientation:landscape) and (max-height:350px){#sStart.inv .lgn p{display:none}}
-html.sa #game{height:100vh}
+/* home-screen app on iPhone: iOS leaves a strip under the page that only shows the root background, so give it the page's colour */
+html.sa{background:#e8f1f8}
 #lobby #bOut{width:auto;display:flex;align-items:center;gap:6px;padding:0 12px 0 10px;font-size:14px;font-weight:900;white-space:nowrap}#bOut i{font-style:normal}
 #sStart .frm{display:flex;flex-direction:column;gap:10px;flex:none}
 #lobby .nmi{height:52px;border-radius:14px;border:2px solid #fff;background:rgba(255,255,255,.9);font:800 20px "Noto Sans KR",sans-serif;text-align:center;color:#11222f;width:100%;padding:0 12px}
@@ -475,7 +476,7 @@ body:not(.racing) #toast{top:42%!important;background:rgba(17,34,47,.9);text-sha
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b73';
+const BUILD='b74';
 // running inside the iOS app (Capacitor)? app-only behaviour hangs off this flag
 const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const APP_VER='1.1.0',PROTO=1,SUPPORT_EMAIL='isaachgray@gmail.com',WEB_URL='https://isaac1029-cpu.github.io/snow-race/',PRIVACY_URL=WEB_URL+'privacy.html';
