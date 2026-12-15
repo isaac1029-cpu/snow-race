@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="스노우 레이스">
+<meta name="apple-mobile-web-app-title" content="Snow Race">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -72,20 +72,12 @@ html.port #coach .tp{top:calc(96px + env(safe-area-inset-top))}
 .sech .crown{font-size:10px;background:#11222f;color:#ffcf3a;border-radius:6px;padding:1px 5px;font-weight:800;line-height:1.4}
 #bRand{display:flex;align-items:center;gap:4px;border:1.5px solid #f0c64a;background:#fff6d6;color:#5a4208;border-radius:999px;padding:3px 6px 3px 10px;font-weight:900;font-size:12px;min-height:28px;cursor:pointer}
 #bRand span:first-child{font-size:14px}#bRand:disabled{opacity:.45}
-#rmTog{display:flex;align-items:center;gap:6px;border:1.5px solid #dbe4ec;background:#fff;color:#11222f;border-radius:999px;padding:3px 4px 3px 10px;font-weight:900;font-size:12px;min-height:28px;cursor:pointer}
-#rmTog .sw{width:32px;height:19px;border-radius:10px;background:#c9d4de;position:relative;transition:background .15s}#rmTog .sw::after{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
-#rmTog[aria-pressed=true]{border-color:#f0c64a;background:#fff6d6}#rmTog[aria-pressed=true] .sw{background:#f0b400}#rmTog[aria-pressed=true] .sw::after{left:15px}
-#rmTog:disabled{opacity:.55}html.land .sech{margin:3px 0 2px;min-height:22px}html.land #bRand,html.land #rmTog{min-height:24px;padding-top:1px;padding-bottom:1px}html.land body.rm #chars::before{display:none}html.land body.rm #chHd>b::after{content:var(--rmshort,'  🎲 캐릭터·맵은 출발할 때 공개');color:#8a6a10;font-weight:800}body.rm #mapSeg button{opacity:.45}
 </style>
 </head>
 <body>
 <style>
-.top{max-width:1180px;margin:0 auto;padding:14px 14px 10px;display:flex;justify-content:space-between;align-items:end;gap:10px}
-.top h1{font-size:30px}.top h1 span{color:var(--acc)}
-#net{font-size:13px;color:var(--soft);text-align:right;margin-left:auto}
 #mapSeg button{white-space:nowrap;font-size:12px!important;padding:2px 4px!important;letter-spacing:-.2px}
 html[lang=en] #mapSeg button{font-size:11px!important}html[lang=en] #mapSeg>span{display:none}html[lang=en] #mapSeg button[data-m=pyeongchang]{flex:1.4}
-html[lang=en] .lob .chars button{white-space:normal;font-size:10.5px;line-height:1.05;letter-spacing:-.2px;padding:2px 3px}
 #teach{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);width:min(92%,440px);background:rgba(17,34,47,.88);color:#fff;border-radius:16px;padding:10px 14px;z-index:3;pointer-events:none;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .4s}
 #teach .th{display:flex;align-items:center;gap:7px}#teach .ic{font-size:24px;line-height:1}#teach .nm{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:20px}
 #teach .ty{font-size:11px;font-weight:800;border-radius:6px;padding:1px 7px;background:#e2412b}#teach .ty.p{background:#3d5a73}
@@ -94,17 +86,9 @@ html[lang=en] .lob .chars button{white-space:normal;font-size:10.5px;line-height
 #teach .rot{display:none;color:#bcd0e0;font-size:12px}
 #teach.fade{opacity:0}
 #skBtn.teach{animation:skPulse .8s ease-in-out infinite}@keyframes skPulse{0%,100%{box-shadow:0 0 0 3px #ffcf3a,0 0 0 0 rgba(255,207,58,.7)}50%{box-shadow:0 0 0 3px #ffcf3a,0 0 0 14px rgba(255,207,58,0)}}
-#a2hs{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;border:0;border-radius:14px;background:#2f7ae0;color:#fff;font-weight:700;font-size:12px;padding:6px 12px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}#a2hs s{text-decoration:none;opacity:.7;margin-left:6px}body.racing #a2hs,html.typing #a2hs{display:none}
-html.land #a2hs{bottom:auto;top:calc(6px + env(safe-area-inset-top));left:12px;transform:none}
-#rotHint{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(46px + env(safe-area-inset-top));z-index:5;border:0;border-radius:14px;background:#11222f;color:#fff;font-weight:700;font-size:12px;padding:5px 12px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-#rotHint s{text-decoration:none;opacity:.6;margin-left:6px}
-html.typing #rotHint,html.typing .top{display:none!important}html.port #teach .rot{display:block}html.port body:not(.racing):not(.norot) #rotHint{display:block}
-#muteTop{pointer-events:auto;border:0;border-radius:10px;background:rgba(255,255,255,.85);font-size:15px;min-height:30px;min-width:36px;padding:2px 6px}
 #muteRace{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:4;border:0;border-radius:12px;background:rgba(17,34,47,.55);font-size:18px;width:40px;height:40px}
 body.racing #muteRace{display:block}
 
-body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 내 캐릭터와 맵은 출발할 때 공개돼요');grid-column:1/-1;text-align:center;font-weight:800;font-size:12px;color:#5a4208;background:#fff6d6;border:1.5px solid #f0c64a;border-radius:10px;padding:5px 6px}body.rm #chars>button[aria-pressed=true]{box-shadow:none!important;border-color:#dbe4ec!important}body.rm #chars>button.peek{border-color:#f0c64a!important;box-shadow:0 0 0 2px #f0c64a inset!important}body.rm #bRand{opacity:.25;pointer-events:none}body.rm #pvBox{position:relative}body.rm #pvBox::after{content:'👀';position:absolute;right:8px;top:6px;font-size:18px}#mapSeg .rndm[aria-pressed=true]{background:#f0c64a;color:#11222f}
-#langBtn{pointer-events:auto;border:0;border-radius:10px;background:#11222f;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;min-height:30px;min-width:44px}#net b{color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 10px}
 #game{position:relative;height:min(84vh,820px);min-height:520px;border-radius:20px;overflow:hidden;background:#cfe0f0;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -143,29 +127,7 @@ body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 내 캐릭터�
 .panel label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
 .panel input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #cbd8e3;border-radius:12px;background:#fff;color:#11222f}
 .panel input:focus{outline:none;border-color:#2f7ae0}
-.chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.chars button i{width:14px!important;height:14px!important;border-radius:50%!important}
-.chars button{min-height:52px;border:2px solid #cbd8e3;background:#fff;color:#11222f;border-radius:12px;padding:6px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2}
-.chars button i{display:block;width:34px;height:8px;border-radius:4px}
-.chars button[aria-pressed=true]{border-color:#e2412b;box-shadow:0 0 0 2px #e2412b inset}
-.chars button:disabled{opacity:.35}
-.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;margin-bottom:8px}
-@media(max-width:520px){.pick{grid-template-columns:minmax(0,1fr)}}
-.pv{position:relative;height:230px;border-radius:14px;background:#e3ecf4;overflow:hidden;touch-action:none;cursor:grab}
-.pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pvh{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:#4b6172;pointer-events:none}
-.pinfo{display:flex;flex-direction:column;gap:4px;font-size:13px}
-.pinfo b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;line-height:1.1}
-.pinfo span{color:#4b6172}
-.pinfo em{font-style:normal;align-self:flex-start;background:#dcebf6;border-radius:8px;padding:1px 9px;font-weight:700;font-size:12px}
-.pinfo p{margin:2px 0 0;color:#11222f;font-size:12px;line-height:1.45}.pinfo p i{font-style:normal;font-weight:700;color:#4b6172;margin-right:4px}
-.pbars{display:grid;grid-template-columns:4.2em minmax(0,1fr) 1.4em;gap:3px 6px;align-items:center;font-size:12px;margin-top:4px}
-.pbars s{display:block;height:8px;background:#e3ecf4;border-radius:4px;overflow:hidden;text-decoration:none}.pbars s u{display:block;height:100%;border-radius:4px}
-.pbars span:nth-child(3n){text-align:right;font-weight:700;color:#11222f;font-variant-numeric:tabular-nums}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{min-height:44px;flex:1;border:2px solid #cbd8e3;background:#fff;color:#11222f;border-radius:12px;font-weight:700;font-size:13px;padding:4px 8px}
-.seg button[aria-pressed=true]{background:#11222f;color:#fff;border-color:#11222f}
 .btns{display:grid;gap:8px;margin-top:14px}
 .b{min-height:48px;border:0;border-radius:14px;font-weight:900;font-size:16px;padding:10px 14px}
 .b1{background:var(--acc);color:#fff}.b2{background:#11222f;color:#fff}.b3{background:#e3edf6;color:#11222f}
@@ -182,67 +144,15 @@ body.rm #chars::before{content:var(--rmtxt,'🎲 랜덤 모드 · 내 캐릭터�
 
 
 /* compact lobby: fits a phone screen without scrolling */
-.lob{padding:12px;display:flex;flex-direction:column;gap:8px}
-.lob .lrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.lob input{padding:7px 10px;font-size:16px;border-radius:10px;height:40px}
-.lob .pick{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px;margin:0}
-.lob .pv{height:auto;min-height:150px;aspect-ratio:1/1;max-height:200px}
-.lob .pvh{bottom:4px;font-size:10px}
-.lob .pinfo{gap:3px;font-size:12px}
-.lob .pt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.lob .pinfo b{font-size:22px}
-.lob .pinfo em{font-size:11px;padding:0 7px}
-.lob #pRide{font-size:11px;color:#4b6172}
-.lob .pbars{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:2px}
-.lob .pbars div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 4px;font-size:11px;color:#4b6172}
-.lob .pbars div b{font-family:inherit;font-size:11px;font-weight:900;color:#11222f;text-align:right}
-.lob .pbars s{grid-column:1/-1;height:4px}
-.lob .pinfo{position:relative}.lob .pt{row-gap:0}.lob .pt b,.lob .pt em{white-space:nowrap}
-.ud{margin-left:auto;display:flex;gap:6px;font-size:11px;font-weight:800;color:#11222f;white-space:nowrap}
-.lob .pinfo p.pl{font-size:12.5px;font-weight:700;color:#11222f;line-height:1.35;margin:0}
-.chips{display:flex;gap:5px;flex-wrap:wrap}
-.chip{display:flex;align-items:center;gap:4px;min-height:30px;border:1.5px solid #dbe5ee;background:#f2f6fa;color:#11222f;border-radius:999px;padding:2px 7px 2px 8px;font-size:11.5px;font-weight:800;line-height:1.2}
-.chip small{font-size:10.5px;font-weight:800;color:#fff;background:#e2412b;border-radius:6px;padding:0 5px}.chip.p small{background:#11222f}
-.chip[aria-expanded=true]{border-color:#2f7ae0;box-shadow:0 0 0 2px #2f7ae0 inset}
 .tipb{position:absolute;left:0;right:0;z-index:5;background:#11222f;color:#fff;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.4;box-shadow:0 8px 20px rgba(0,0,0,.28)}
-.lob .pinfo p{font-size:11px;line-height:1.4;margin:0}
-.lob .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-.lob .clamp.open{-webkit-line-clamp:unset}
-.lob #pWeak.clamp{-webkit-line-clamp:1}
-.lob .pinfo b#pName{font-size:28px;line-height:1.05}
-.lob .pinfo em#pRole{background:#11222f;color:#fff;border-radius:7px;padding:2px 7px;font-size:11px;font-weight:800}
-.ud>span{background:#e5f5ec;color:#1d6b40;border-radius:7px;padding:1px 7px}.ud>span+span{background:#fde8e4;color:#a3301f}.lob .pbars div b{text-align:right}html[lang=en] .lob .pbars div{font-size:10px;letter-spacing:-.3px}
-.lob .pinfo p.pl{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:21px;line-height:1.15;color:#11222f;word-break:keep-all}
-html[lang=en] .lob .pinfo p.pl{font-size:17px}
-.chip{border:0;color:#fff!important;background:#e2412b;font-size:12px}.chip *{color:#fff!important}.chip.p{background:#11222f}.chip small{display:none}
-.chip[aria-expanded=true]{box-shadow:0 0 0 2px #fff inset,0 0 0 2px #2f7ae0}
-.lob .pbars{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 4px;margin-top:3px}
-.lob .pbars div{grid-template-columns:auto minmax(0,1fr);font-size:11px;gap:0 2px}
-.lob .pbars div b{font-size:11px}
-.lob .pbars s{height:4px}
 .skc{background:#f2f6fa;border:1.5px solid #dbe5ee;border-radius:10px;padding:5px 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 7px;align-items:center;margin-top:3px}
 .skc .ic{grid-row:span 2;font-size:22px;line-height:1}
 .skc .hd{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.skc .hd b{font-family:inherit;font-size:13px;font-weight:900;color:#11222f}
 .skc .ty{font-size:10px;font-weight:800;border-radius:6px;padding:0 6px;white-space:nowrap}.skc .ty.a{background:#e2412b;color:#fff}.skc .ty.p{background:#11222f;color:#fff}
 .skc .ds{font-size:11px;line-height:1.35;color:#3c5060}.skc .pa{grid-column:1/-1;font-size:10.5px;line-height:1.3;color:#51677a;border-top:1px dashed #cfdbe5;margin-top:4px;padding-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.skc .pa b{color:#11222f;font-weight:900;margin-right:3px;font-family:inherit;font-size:10.5px;display:inline;grid-row:auto}
-.lob .chars{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.lob .chars button{min-height:38px;flex-direction:row;justify-content:center;gap:4px;padding:3px 4px;font-size:12px;border-radius:10px;white-space:nowrap}
-.lob .chars button i{width:10px!important;height:10px!important;flex:none}
-.lob .seg{align-items:center;flex-wrap:nowrap}.lob .seg span{font-size:12px;font-weight:700;color:#4b6172;white-space:nowrap;margin-right:2px}
-.lob .seg button{min-height:36px;padding:2px 6px}
-.lob .btns{margin:0;gap:6px}
-.lob .b{min-height:44px;font-size:15px;padding:6px 10px}.lob .b1{min-height:50px;font-size:17px}
-.lob .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .botn{display:flex;align-items:center;justify-content:space-between;background:#e3edf6;border-radius:14px;padding:0 6px;min-height:44px;font-weight:900;color:#11222f}
 .botn span{font-size:13px;margin-left:6px}.botn b{font-size:18px;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
 .botn button{width:38px;height:36px;border:0;border-radius:10px;background:#fff;color:#11222f;font-size:20px;font-weight:900}.botn button:disabled{opacity:.35}
-.lob #hostNote{font-size:11px;font-weight:700;color:#4b6172;text-align:center;margin:-2px 0}.lob #hostNote:empty{display:none}
-.lob.guest .b1:disabled{opacity:1;background:#c9d6e2;color:#11222f;font-size:14px}
-.lob .whobox{display:flex;gap:8px;align-items:flex-start;font-size:12px;border-top:1px solid #e3ecf4;padding-top:6px}
-.lob .wl{font-weight:700;color:#4b6172;white-space:nowrap}
-.lob #who{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:38px;overflow:auto;font-size:12px}
-.lob #who div{gap:4px}.lob #who i{width:8px;height:8px}.lob #who em{margin-left:2px;font-size:11px}
-html.short .lob .pv{min-height:120px;max-height:140px}html.short .lob .clamp{-webkit-line-clamp:1}html.short .lob{gap:5px;padding:10px}html.short .lob .b1{min-height:46px}html.short .lob .chars button{min-height:34px}html.short .skc .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 
 
@@ -272,21 +182,6 @@ html.short .lob .pv{min-height:120px;max-height:140px}html.short .lob .clamp{-we
 
 /* phones held sideways: two-column lobby, thumb-friendly skill button */
 /* phone held sideways (decided in JS so the keyboard can't flip it) */
-html.land .top h1{display:none}
-html.land .top{justify-content:flex-end;padding-top:calc(env(safe-area-inset-top) + 6px)}
-html.land .panel.lob{top:50%;width:min(96%,900px);max-height:calc(100% - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-auto-flow:row dense;column-gap:12px;row-gap:6px;padding:10px 12px;align-content:start}
-html.land .lob>.lrow,html.land .lob>.pick{grid-column:1}
-html.land .lob>.chars,html.land .lob>.seg,html.land .lob>.btns,html.land .lob>#hostNote,html.land .lob>.whobox{grid-column:2}
-html.land .lob>.pick{grid-row:2 / span 6}
-html.land .lob>.lrow{grid-row:1}
-html.land .lob .pick{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
-html.land .lob .pv{min-height:0;max-height:none;aspect-ratio:auto;height:100%}
-html.land .lob .chars button{min-height:30px;font-size:11px}
-html.land .lob .seg button{min-height:32px}
-html.land .lob .b{min-height:38px;font-size:14px}
-html.land .lob .b1{min-height:42px;font-size:15px}
-html.land .lob .botn{min-height:38px}
-html.land .lob .skc .ds{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 html.land #skBtn{left:auto;right:calc(18px + env(safe-area-inset-right));transform:none;bottom:calc(46px + env(safe-area-inset-bottom));width:76px;height:76px}
 html.land #skPas{left:auto;right:calc(14px + env(safe-area-inset-right));transform:none;bottom:calc(46px + env(safe-area-inset-bottom))}
 html.land #track{top:calc(70px + env(safe-area-inset-top));bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -307,10 +202,6 @@ html.land #cd{font-size:96px;padding-top:70px}
   .wrap{padding:0;max-width:none}
   #game{position:fixed;inset:0;height:100vh;height:100dvh;min-height:0;border-radius:0}
   .info,main.wrap>:not(#game){display:none!important}
-  .top{position:fixed;left:0;right:0;top:0;z-index:10;padding:calc(env(safe-area-inset-top) + 8px) 14px 0;pointer-events:none;align-items:center}
-  .top h1{font-size:22px;color:#11222f;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-  #net{color:#11222f;background:rgba(255,255,255,.85);border-radius:10px;padding:2px 9px;font-size:12px}#net b{color:#11222f}
-  body.racing .top{display:none}
   .panel{top:calc(50% + 26px + env(safe-area-inset-top)/2);max-height:calc(100% - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(94%,560px)}
   .panel.low{bottom:calc(12px + env(safe-area-inset-bottom));top:auto}
   .hud{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right))}
@@ -342,42 +233,147 @@ html.land #toast{top:calc(70px + env(safe-area-inset-top))!important}
 #bExit,#bLob{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(58px + env(safe-area-inset-right));z-index:4;border:0;border-radius:12px;height:40px;padding:0 14px;font-weight:800;font-size:13px;line-height:1;color:#fff;background:rgba(17,34,47,.55);touch-action:manipulation;cursor:pointer}
 #landTip{position:absolute;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;background:rgba(17,34,47,.88);color:#fff;font-size:17px;font-weight:800;padding:8px 16px;border-radius:999px;white-space:nowrap;pointer-events:none}
 #bLob{top:calc(58px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));background:#ff7a1a}#bExit.arm{background:#e2412b}
-.lob .whobox{display:none!important}
-.wbox{background:#11222f;color:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
-.wh{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;overflow:hidden}.wh .wn{color:#ffcf3a}.wh span{font-size:12px;color:#bcd0e0}
-.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,20px);grid-auto-flow:row;gap:2px 10px;font-size:14px}
-.wl div{display:flex;align-items:center;gap:6px;min-width:0;line-height:20px}.wl i{flex:none;width:9px;height:9px;border-radius:50%}
-.wl b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.wl .st{font-size:11px;flex:none}
-.wl .bot b{font-weight:500;color:#9fb3c3}.wl .say{flex:none;background:#ffcf3a;color:#11222f;border-radius:8px;padding:0 6px;font-size:12px;font-weight:900;white-space:nowrap;line-height:18px;animation:sayIn .2s ease-out}
 @keyframes sayIn{from{opacity:0;transform:scale(.6)}}
-.wq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border-top:1px solid rgba(255,255,255,.15);padding-top:6px}
-.wq button{border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:13px;min-height:30px}.wq button:active{background:rgba(255,255,255,.3)}
 #botMax{font-size:10.5px;color:#4b6172;font-weight:800;white-space:nowrap;margin-right:2px}
-html.land .panel.lob{grid-template-columns:210px minmax(0,1fr) auto!important;grid-template-rows:32px 100px 64px 30px 44px 44px!important;row-gap:8px!important;column-gap:12px!important;align-content:start;
-  grid-template-areas:"lrow who who" "pv who who" "pv chars chars" "pv mseg rm" "card start join" "card bots bots"!important}
-html.land .lob>.lrow{grid-area:lrow!important}html.land .lob .lrow .fld>span{display:none}html.land .lob .lrow input{height:32px;font-size:13px;padding:0 8px}
-html.land .lob>.pick,html.land .lob>.btns{display:contents!important}
-html.land .lob .pv{grid-area:pv;height:210px!important;width:210px;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
-html.land .lob .pinfo{grid-area:card;background:#f2f6fa;border-radius:12px;padding:6px 8px;justify-content:space-between;overflow:hidden;gap:2px!important}
-html.land .lob .pinfo b#pName{font-size:18px}html.land .lob .pinfo em#pRole{display:none}html.land .lob .pinfo p.pl{font-size:13px}html.land .lob .ud{font-size:10px}
-html.land .lob .chips{flex-wrap:nowrap}html.land .lob .chip{min-height:22px;font-size:10.5px;padding:1px 7px;white-space:nowrap}
-html.land .lob .pbars{gap:0 3px}html.land .lob .pbars div{font-size:9.5px}html.land .lob .pbars div b{font-size:9.5px}html.land .lob .pbars s{height:3px}
-html.land .lob>.wbox{grid-area:who!important;padding:6px 10px;gap:4px;justify-content:space-between}
-html.land .lob .wh{font-size:12.5px}html.land .lob .wl{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,18px);font-size:12.5px}html.land .lob .wl div{line-height:18px}
-html.land .lob .wq button{min-height:26px;font-size:12px}
-html.land .lob>.sech{display:contents!important}html.land .lob>.sech>b{display:none}
-html.land .lob>.chars{grid-area:chars!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}html.land .lob .chars button{min-height:0!important;height:100%}
-html.land .lob>#mapSeg{grid-area:mseg!important}html.land .lob #mapSeg button{min-height:30px!important;height:30px}
-html.land .lob #rmTog{grid-area:rm;height:30px;align-self:center;font-size:11px;padding:0 6px}html.land .lob #rmTog .crown{display:none}
-html.land .lob #bAll{grid-area:start;min-height:44px!important;height:44px}html.land .lob #bJoin{grid-area:join;min-height:44px;height:44px;font-size:12px;white-space:normal;line-height:1.1;max-width:180px}
-html.land .lob #bJoin[hidden]{display:none}html.land .lob #bAll:only-child{grid-column:2 / -1}
-html.land .lob .two{grid-area:bots;grid-template-columns:1fr 1fr}html.land .lob .two>*{min-height:44px!important;height:44px}
-html.land .lob>#hostNote,html.land .lob>#camSeg,html.land .lob #bSolo{display:none!important}
-.wl b{color:#fff!important}.wl .bot b{color:#8fa6b8!important}
-.lob{gap:6px!important}.lob .sech{margin:2px 0 0;min-height:22px}.wl{grid-template-rows:repeat(5,19px)}.wl div{line-height:19px}.wq button{min-height:28px}.lob .b1{min-height:46px}.lob .pv{max-height:160px}
-html.land .lob #bAll{grid-column:2 / -1}html.land .lob .btns:has(#bJoin:not([hidden])) #bAll{grid-column:2}html.land #net{display:none}
+#setBox{position:fixed;inset:0;z-index:60;background:rgba(10,20,30,.45);display:grid;place-items:center;padding:20px}
+#setBox>div,#pMenu,#updBox>div{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#setBox>div{width:min(320px,100%);padding:8px 0}
+#setBox button,#pMenu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:inherit;font-size:16px;font-weight:700;padding:14px 18px;text-align:left}
+#setBox button+button,#pMenu button+button{border-top:1px solid var(--line)}
+#setBox .ver{font-size:12px;color:var(--soft);text-align:center;padding:10px 0 6px}
+#pMenu{position:fixed;z-index:61;min-width:180px;overflow:hidden}
+#pMenu .pmh{font-size:12px;color:var(--soft);padding:10px 18px 4px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#updBox{position:fixed;inset:0;z-index:70;background:rgba(10,20,30,.6);display:grid;place-items:center;padding:20px}
+#updBox>div{width:min(300px,100%);padding:22px 18px 16px;text-align:center;font-weight:700}
+#updBox button{margin-top:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;padding:10px 22px}
+#a2hs,#rotHint{border:0;border-radius:14px;background:#11222f;font-weight:700;font-size:12px;padding:6px 12px;white-space:nowrap}#a2hs{background:#2f7ae0}#a2hs s,#rotHint s{text-decoration:none;opacity:.65;margin-left:6px}#rotHint{display:none}html.port body:not(.norot) #rotHint{display:block}
+#lobby #sRooms #a2hs,#lobby #sRooms #rotHint{color:#fff;font-size:12px;font-weight:700}
+/* ================= 1.1 screens: start / rooms / room / stats / face (all inside #lobby) ================= */
+#lobby{position:absolute;inset:0;z-index:10;color:#11222f;background:linear-gradient(#8fb5e0,#e8f1f8 45%);overflow:hidden;touch-action:manipulation;--kb:0px}
+#lobby.lw{background:linear-gradient(90deg,#8fb5e0,#e8f1f8 40%)}
+#lobby button{font:inherit;color:#11222f;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#lobby button:focus-visible,#lobby input:focus-visible{outline:3px solid #2f7ae0;outline-offset:2px}
+.bh{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.scr{position:absolute;inset:0;margin:auto;max-width:430px;max-height:900px;display:flex;flex-direction:column;gap:10px;
+  padding:max(14px,calc(env(safe-area-inset-top) + 8px)) 14px max(14px,calc(env(safe-area-inset-bottom) + 4px))}
+.lw .scr{max-width:980px;max-height:480px;padding:14px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;column-gap:14px;row-gap:10px}
+.lw .po,#lobby:not(.lw) .lo{display:none!important}
+.hdr{display:flex;align-items:center;gap:6px;height:36px;flex:none;min-width:0}.hdr .sp{flex:1}.hdr b.bh{font-size:20px;line-height:1.2}
+.hdr img,.lgs{height:28px;width:auto;display:block;flex:none}
+#lobby .ib{width:36px;height:36px;border:0;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:16px;flex:none;padding:0;font-weight:700}
+#lobby .go{border:0;border-radius:16px;background:#e2412b;color:#fff;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:22px;height:52px;flex:none;padding:0 14px;white-space:nowrap}
+#lobby .go:disabled{background:#cfd8e1;color:#4b6172;font-family:inherit;font-weight:800;font-size:17px;cursor:default}
+#lobby .wb{border:0;border-radius:14px;background:#fff;font-weight:800;height:50px;padding:0 10px;white-space:nowrap;font-size:15px}
+.ad{flex:none;align-self:center;justify-self:center;width:320px;height:100px;position:relative}
+.ad i{visibility:hidden}.ad.on i{visibility:visible}.ad i{position:absolute;left:0;top:-15px;background:#ffcf3a;font:900 10px/1.4 "Noto Sans KR",sans-serif;border-radius:4px;padding:0 5px;font-style:normal}
+/* faces */
+.fc{position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s)}
+.fc>span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:3px solid #fff;background:#fff;overflow:hidden;line-height:1;font-size:calc(var(--s)*.5);font-weight:900;color:#fff}
+.fc>span.t{font-size:calc(var(--s)*.42)}.fc svg{width:100%;height:100%;display:block}.fc.me>span{border-color:#ffcf3a}.fc.bot>span{border-color:#c5d0da}
+.fc>em{position:absolute;right:calc(var(--s)*-.12);bottom:calc(var(--s)*-.09);width:calc(var(--s)*.5);height:calc(var(--s)*.5);border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:calc(var(--s)*.31);line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* start */
+#art{position:relative;height:204px;flex:none;border-radius:20px;overflow:hidden;background:#cfe0ef}
+#art .p{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s}#art .p.on{opacity:1}
+#art .dots{position:absolute;right:10px;bottom:10px;display:flex;gap:5px}#art .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 1px 2px rgba(0,0,0,.3)}#art .dots i.on{background:#fff}
+#art img{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:63%;filter:drop-shadow(0 4px 10px rgba(17,34,47,.35))}
+#sStart .lgb{width:300px;max-width:90%;align-self:center;margin-top:clamp(0px,4vh,36px);flex:none}
+#sStart .fl{flex:1;min-height:0}
+#sStart .frm{display:flex;flex-direction:column;gap:10px;flex:none}
+#lobby .nmi{height:52px;border-radius:14px;border:2px solid #fff;background:rgba(255,255,255,.9);font:800 20px "Noto Sans KR",sans-serif;text-align:center;color:#11222f;width:100%;padding:0 12px}
+#bGo{height:58px!important;font-size:24px!important}
+.lw #sStart{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);grid-template-rows:36px minmax(0,1fr)}
+.lw #sStart #art{grid-column:1;grid-row:1/3;height:auto}.lw #sStart .hdr{grid-column:2;grid-row:1}.lw #sStart .frm{grid-column:2;grid-row:2;align-self:end}
+.lw #sStart .ad{grid-column:1/3;grid-row:3}
+/* rooms */
+#pCard{border:0;background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;text-align:left;flex:none}
+#pCard div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}#pCard b{font-size:17px}#pCard small{font-size:12px;color:#4b6172;font-weight:700}#pCard>u{text-decoration:none;font-size:13px;font-weight:800;color:#2b6fd6;white-space:nowrap}
+.rbt{display:flex;gap:8px;flex:none}#lobby #bMake{flex:1;background:#e2412b;color:#fff;font-size:17px}#lobby #bFind{width:96px}#lobby #bPrac{width:50px;font-size:18px}
+.rlh{display:flex;justify-content:space-between;padding:4px 4px 0;font-size:12px;color:#4b6172;font-weight:700;flex:none}.rlh b{font-size:13px}
+#rooms{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-radius:16px}
+.rm{background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex:none;min-width:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.rm>i{width:8px;align-self:stretch;border-radius:4px;flex:none}.rm>div{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.rm .a{display:flex;align-items:baseline;gap:6px;min-width:0}.rm .a b{font-size:15px}.rm .a span{font-size:12px;color:#4b6172;font-weight:700;flex:none}
+.rm .c{display:flex;align-items:center;font-size:15px;line-height:1;gap:3px;white-space:nowrap}.rm .c small{font-size:12px;font-weight:800;color:#4b6172;margin-left:5px}
+#lobby .rm button{height:34px;border:0;border-radius:14px;background:#e2412b;color:#fff;font-weight:800;font-size:13px;padding:0 14px;white-space:nowrap;flex:none}
+#lobby .rm button.r{background:#ffe8cc;color:#b85600;font-variant-numeric:tabular-nums}#lobby .rm button.f{background:#e3e9ef;color:#8795a3}.rm.full{opacity:.6}
+.none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#4b6172;font-weight:700;font-size:14px;text-align:center;min-height:110px}.none span{font-size:38px;line-height:1.1}
+.ftn{text-align:center;font-size:11px;color:#4b6172;font-weight:700;flex:none}
+#rmFoot{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}#rmFoot:empty{display:none}
+#lobby #a2hs,#lobby #rotHint{position:static;transform:none;color:#fff;white-space:normal}
+.lw #sRooms{grid-template-columns:250px minmax(0,1fr);grid-template-rows:30px auto minmax(0,1fr) 52px 44px}
+.lw #sRooms>.lgs{grid-column:1;grid-row:1}.lw #sRooms #pCard{grid-column:1;grid-row:2}.lw #sRooms .rbt{display:contents}
+.lw #sRooms #bMake{grid-column:1;grid-row:4;height:52px}.lw #sRooms .rb2{grid-column:1;grid-row:5;display:flex;gap:8px}.lw #sRooms .rb2 .wb{flex:1;height:44px}.lw #sRooms .rb2 .ib{width:44px;height:44px}
+.lw #sRooms .rgt{grid-column:2;grid-row:1/6;display:flex;flex-direction:column;gap:8px;min-height:0}#lobby:not(.lw) .rgt{display:contents}
+.lw #rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.lw #rooms .none{grid-column:1/3}
+.lw #sRooms .ad{grid-column:1/3;grid-row:6}
+/* room */
+#rPub{background:rgba(255,255,255,.8);border-radius:999px;padding:4px 8px;font-size:12px;flex:none}
+#net{font-size:11px;font-weight:800;color:#b85600;white-space:nowrap;text-align:left;margin:0}#net:empty{display:none}
+#faces{display:flex;justify-content:space-around;padding:14px 2px 0;flex:none}
+#faces>div{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;width:11.1%;min-width:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#faces small{font-size:10px;font-weight:700;max-width:100%;line-height:1.3}#faces .bot small{color:#5f6e7c}#faces .away{opacity:.5}
+#faces u{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#11222f;color:#fff;border-radius:8px;padding:1px 6px;font-size:10px;font-weight:800;white-space:nowrap;text-decoration:none;z-index:2;animation:sayIn .2s ease-out}
+@keyframes sayIn{from{opacity:0}}
+#wQ{display:flex;gap:6px;justify-content:center;flex:none}#lobby #wQ button{height:30px;border:0;padding:0 11px;border-radius:999px;background:#fff;font-size:13px;font-weight:800}
+#pvBox{position:relative;flex:1 1 190px;min-height:84px;max-height:260px;height:auto;border-radius:18px;background:radial-gradient(circle at 50% 70%,#fff,#cfe0ef);overflow:hidden;touch-action:none;cursor:grab}
+#pv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#live{position:absolute;left:10px;right:10px;top:10px;background:rgba(17,34,47,.88);color:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+#live .h{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}#live .h i{width:8px;height:8px;border-radius:50%;background:#ff9a3c;flex:none}#live .h b{white-space:nowrap;font-variant-numeric:tabular-nums}#live .h span{font-size:12px;opacity:.85;margin-left:auto}
+#lvT{position:relative;height:28px;margin:0 14px 0 10px}#lvT::before{content:'';position:absolute;left:-10px;right:0;top:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}#lvT::after{content:'🏁';position:absolute;right:-16px;top:4px;font-size:14px;line-height:20px}
+#lvT span{position:absolute;top:2px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1;transition:left .5s linear}
+.cbx{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:18px;background:rgba(255,255,255,.4);flex:none}
+.ccd{background:#fff;border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:6px}.ccd>div:first-child{display:flex;align-items:baseline;gap:8px;min-width:0}.ccd b{font-size:22px;line-height:1.1;white-space:nowrap}.ccd span.el{font-size:13px;color:#4b6172;font-weight:700}
+#pBars{display:grid;grid-template-columns:repeat(3,auto);gap:3px 10px;justify-content:space-between}#pBars div{display:flex;align-items:center;gap:4px;font-size:10px;color:#4b6172;font-weight:700}#pBars div>span{min-width:24px}#pBars i{width:7px;height:7px;border-radius:2px;background:#dbe3ea;margin-right:-2px}#pBars i.on{background:#2b6fd6}
+#chars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#lobby #chars button{position:relative;height:44px;border-radius:12px;border:3px solid transparent;background:#fff;display:grid;place-items:center;padding:0;font-size:26px;line-height:1;box-shadow:0 1px 2px rgba(17,34,47,.08);opacity:1;min-height:0}
+#lobby #chars button[aria-pressed=true]{border-color:#e2412b}#lobby #chars button:disabled{background:rgba(255,255,255,.45);box-shadow:none}#chars button:disabled>span:first-child{opacity:.4;filter:grayscale(1)}#chars .fc{position:absolute;right:-4px;top:-4px}#chars .fc>span{border-width:2px}
+body.rm #lobby #chars button[aria-pressed=true]{border-color:transparent}body.rm #lobby #chars button.peek{border-color:#f0c64a}
+.rft{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;padding:10px 8px 0;border-top:1.5px dashed rgba(17,34,47,.15);flex:none}
+#mapBar{grid-column:1/6;height:48px;border-radius:14px;color:#fff;display:flex;align-items:center;overflow:hidden;transition:background .2s}
+#lobby #mapBar button{width:56px;height:48px;border:0;background:none;color:#fff;font-weight:900;font-size:18px;text-shadow:0 1px 2px rgba(0,0,0,.25);padding:0}#lobby #mapBar button:disabled{opacity:0}
+#mapBar div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}#mapBar b{font-size:16px;white-space:nowrap;line-height:1.3}#mapBar div span{display:flex;gap:3px}#mapBar i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}#mapBar i.on{width:14px;background:#fff}
+#lobby #bBot{height:52px;font-size:14px;padding:0}#lobby #bBot:disabled{opacity:.7}#bAll{grid-column:2/6}
+.lw #sRoom{grid-template-columns:250px minmax(0,1fr);grid-template-rows:36px auto 30px minmax(0,1fr) auto;row-gap:8px}
+.lw #sRoom #pvBox{grid-column:1;grid-row:1/5;max-height:none;min-height:0}.lw #sRoom .cbx{display:contents}.lw #sRoom .ccd{grid-column:1;grid-row:5;align-self:end}
+.lw #sRoom .hdr{grid-column:2;grid-row:1}.lw #sRoom #faces{grid-column:2;grid-row:2;padding-top:12px}.lw #sRoom #wQ{grid-column:2;grid-row:3}
+.lw #sRoom #chars{grid-column:2;grid-row:4;align-self:center;background:rgba(255,255,255,.4);border-radius:16px;padding:6px 8px}.lw #sRoom #chars button{height:36px!important;font-size:22px!important}
+.lw #sRoom .rft{grid-column:2;grid-row:5;padding-top:8px}.lw #mapBar{grid-column:1/5!important;height:44px!important}.lw #bBot{grid-column:5;grid-row:1;height:44px!important}.lw #bAll{grid-column:1/6!important;height:48px!important}
+.lw #pBars{gap:3px 6px}.lw .ccd b{font-size:19px}.lw .ccd span.el{font-size:12px}
+/* stats + face */
+.who{display:flex;align-items:center;gap:14px;flex:none;border:0;background:none;padding:0;text-align:left}.who div{display:flex;flex-direction:column;gap:3px;min-width:0}.who b{font-size:22px}.who small{font-size:12px;font-weight:700;color:#36506a}
+.n3{display:flex;gap:8px;flex:none}.n3 div{flex:1;background:#fff;border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.n3 b{font-size:28px;line-height:1.1}.n3 span{font-size:12px;color:#4b6172;font-weight:700}
+.crd{background:#fff;border-radius:14px;padding:8px 14px;flex:none}.crd>b{font-size:13px;color:#4b6172}
+.bst{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #edf1f5}.bst i{width:8px;height:24px;border-radius:4px;flex:none}.bst b{font-size:15px;flex:1}.bst u{text-decoration:none;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.oft{display:flex;align-items:center;gap:20px;min-height:56px}.oft div{display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:1.2}.oft small{font-size:11px;font-weight:800}
+#lobby .del{border:0;background:none;color:#c2331f;font-size:13px;font-weight:800;height:40px;flex:none}
+.lw #sStats{grid-template-columns:250px minmax(0,1fr);grid-template-rows:36px auto auto auto minmax(0,1fr)}.lw #sStats>*{grid-column:1}.lw #sStats .rst{grid-column:2;grid-row:1/6;display:flex;flex-direction:column;gap:8px;overflow:auto}#lobby:not(.lw) .rst{display:contents}.lw #sStats .acc{grid-row:5;align-self:end}.lw #sStats .fl{display:none}.lw .bst{padding:5px 0}
+.fl{flex:1;min-height:0}
+#fBig{align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;padding-top:6px}#fBig b{font-size:22px}
+#fTabs{display:flex;gap:6px;flex:none}#lobby #fTabs button{flex:1;height:40px;border:0;border-radius:12px;background:#fff;font-size:13px;font-weight:800;padding:0 4px;white-space:nowrap}#lobby #fTabs button[aria-selected=true]{background:#11222f;color:#fff}
+#fBody{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;touch-action:pan-y;min-height:0}
+#fBody .r{display:flex;align-items:center;gap:12px}#fBody .r>b{width:42px;font-size:13px;color:#4b6172;flex:none}#fBody .r>div{display:flex;gap:8px;flex-wrap:wrap}
+#lobby #fBody button{border:3px solid #fff;border-radius:50%;padding:0;background:none;box-shadow:0 0 0 1px #d5dde5;width:34px;height:34px;display:grid;place-items:center;overflow:hidden}#lobby #fBody button[aria-pressed=true]{border-color:#11222f}#lobby #fBody .h button{width:46px;height:46px;font-size:12px;font-weight:800;color:#4b6172}
+#fBody .em{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#lobby #fBody .em button{width:100%;height:38px;border-radius:12px;box-shadow:none;font-size:23px;line-height:1}
+#fBody p{margin:0;text-align:center;font-size:13px;color:#4b6172;font-weight:700}
+.lw #sFace{grid-template-columns:230px minmax(0,1fr);grid-template-rows:36px minmax(0,1fr) 52px}.lw #sFace .hdr{grid-column:1;grid-row:1}.lw #sFace #fBig{grid-column:1;grid-row:2;align-self:center}.lw #sFace #bFace{grid-column:1;grid-row:3}.lw #sFace .fr{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:8px;min-height:0}.lw #sFace #fBody{flex:1}#lobby:not(.lw) .fr{display:contents}.lw #sFace .fl{display:none}
+/* bottom sheet (new room / find / rename) */
+#sheet{position:absolute;inset:0;background:rgba(17,34,47,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5;padding-bottom:var(--kb)}
+#sheet form{background:#fff;border-radius:26px 26px 0 0;width:100%;max-width:430px;padding:18px 18px max(22px,calc(env(safe-area-inset-bottom) + 10px));display:flex;flex-direction:column;gap:12px;margin:0;animation:shUp .2s ease-out}
+@keyframes shUp{from{transform:translateY(40px);opacity:0}}
+.lw #sheet{align-items:center}.lw #sheet form{border-radius:22px;max-width:456px;padding:16px 18px}
+#sheet h3{margin:0;font-size:22px;line-height:1.1}#sheet input{width:100%;height:58px;border:2px solid #11222f;border-radius:14px;font:800 24px "Noto Sans KR",sans-serif;padding:0 14px;color:#11222f;background:#fff}
+#sheet .ms{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#4b6172;min-height:18px}#sheet .ms .bad{color:#c2331f}
+#sheet .pp{display:flex;gap:8px}#lobby #sheet .pp button{flex:1;height:48px;border:0;border-radius:14px;background:#e8edf3;font-weight:800;font-size:15px}#lobby #sheet .pp button[aria-pressed=true]{background:#11222f;color:#fff}
+.kb #sheet form{border-radius:26px;padding-bottom:16px}
+#toast{z-index:20;max-width:94vw}#load{z-index:30!important}
+.lgn{display:flex;flex-wrap:wrap;gap:8px}.lgn p{width:100%;margin:2px 0 0;display:flex;align-items:center;gap:8px;font-size:12px;color:#36506a;font-weight:700;white-space:nowrap}.lgn p::before,.lgn p::after{content:'';flex:1;height:1px;background:#b9c7d4}
+#lobby .lgn button{flex:1;height:46px;border:0;border-radius:14px;font-weight:800;font-size:14px;padding:0 4px;white-space:nowrap;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px}#lobby .lgn .k{background:#FEE500;color:#191919}#lobby .lgn .a{background:#000;color:#fff}.lgn svg{width:16px;height:16px;flex:none}
+.acc{display:flex;flex-direction:column;gap:6px;flex:none}#lobby .acc #bLogout{height:44px}.lw .acc .lgn p{display:none}
+body:not(.racing) #toast{top:42%!important;background:rgba(17,34,47,.9);text-shadow:none!important;border-radius:12px;padding:6px 14px;font-size:16px!important}
+#setBox>div{max-height:100%;overflow:auto}@media(max-height:430px){#setBox{padding:8px}#setBox button{padding:9px 18px}#setBox .ver{padding:5px 0}}
+@media(orientation:portrait) and (max-height:640px){.scr{gap:7px;padding-top:10px;padding-bottom:10px}#sStart #art{height:auto;flex:0 1 150px;min-height:80px}#sStart .lgb{margin-top:0;width:210px}#sRoom{gap:5px}#faces{padding-top:12px}#pvBox{flex-basis:90px;min-height:70px}.cbx{padding:5px;gap:5px}.ccd{padding:6px 10px;gap:4px}#lobby #chars button{height:38px;font-size:23px}.rft{padding-top:6px;gap:6px}#mapBar,#lobby #mapBar button{height:42px}#lobby #bBot,#lobby #bAll{height:46px}.bst{padding:4px 0}.oft{min-height:44px}.n3 div{padding:6px 4px}}
 </style>
-<header class="top"><h1>스노우 <span>레이스</span></h1><div id="net">연결 중…</div></header>
 <main class="wrap">
   <div id="game">
     <canvas id="cv"></canvas>
@@ -393,36 +389,46 @@ html.land .lob #bAll{grid-column:2 / -1}html.land .lob .btns:has(#bJoin:not([hid
     <button id="skBtn" hidden aria-label="스킬 쓰기"><span class="ring"></span><span class="ic"></span><span class="nm"></span><span class="ct"></span></button>
     <div id="skPas" hidden></div>
     <div id="ctlL" class="ctl" hidden aria-hidden="true">◀</div><div id="ctlR" class="ctl" hidden aria-hidden="true">▶</div>
-    <button id="a2hs" type="button" hidden>📲 공유 → <b>홈 화면에 추가</b>하면 주소창 없이 전체화면 <s>✕</s></button>
-    <button id="rotHint" type="button">📱 가로로 돌리면 더 넓게 보여요 <s>✕</s></button>
     <div id="load">설산을 만드는 중…</div>
 
-    <div class="panel lob" id="lobby">
-      <div class="lrow">
-        <label class="fld"><span>닉네임</span><input id="nm" maxlength="10" autocomplete="off" placeholder="비우면 캐릭터 이름"></label>
-        <label class="fld"><span>방 코드 · 같은 코드 = 같은 방</span><input id="rc" maxlength="16" autocomplete="off" placeholder="방 코드"></label>
-      </div>
-      <div class="wbox" id="wBox"><div class="wh"><b>방에 있는 사람</b><b class="wn" id="wN">1명</b><span id="wSub"></span></div><div class="wl" id="wList"></div><div class="wq" id="wQ"></div></div>
-      <div class="pick">
-        <div class="pv" id="pvBox"><canvas id="pv"></canvas><span class="pvh">↻ 끌어서 회전</span></div>
-        <div class="pinfo">
-          <div class="pt"><b id="pName"></b><em id="pRole"></em><span class="ud" id="pUD"></span></div>
-          <p class="pl" id="pLine"></p>
-          <div class="chips" id="pChips"></div>
-          <div class="pbars" id="pBars" title="능력치 1~10은 성향이에요. 실제 성능 차이는 ±10% 이내예요."></div>
-          <div class="tipb" id="pTip" role="status" hidden></div>
-        </div>
-      </div>
-      <div class="sech" id="chHd"><b>캐릭터</b></div><div class="chars" id="chars"></div>
-      <div class="sech"><b>맵</b><button type="button" id="rmTog" aria-pressed="false"><span>🎲 랜덤 모드</span><span class="crown">👑</span><span class="sw"></span></button></div><div class="seg" id="mapSeg"><button data-m="pyeongchang">🌲 평창</button><button data-m="niseko">🌨️ 니세코</button><button data-m="zermatt">🏔️ 체르마트</button><button data-m="whistler">☁️ 휘슬러</button></div>
-      <div class="seg" id="camSeg" hidden><button data-c="chase">추격</button></div>
-      <div class="btns">
-        <button class="b b1" id="bAll">모두 함께 출발</button>
-        <button class="b b2" id="bJoin" hidden>진행 중인 레이스 참가</button>
-        <div class="two"><div class="botn"><span>봇</span><button id="bMinus" aria-label="봇 줄이기">−</button><b id="nBot">3</b><button id="bPlus" aria-label="봇 늘리기">＋</button><small id="botMax"></small></div><button class="b b3" id="bInv">친구 초대</button></div><button id="bSolo" hidden></button>
-      </div>
-      <div id="hostNote"></div>
-      <div class="whobox"><span class="wl">방 <span id="cnt"></span></span><div id="who"></div></div>
+    <div id="lobby">
+      <section class="scr" id="sStart" hidden>
+        <div class="hdr"><span class="sp"></span><button class="ib mute" id="stMute" type="button">🔊</button><button class="ib" id="langBtn" type="button">EN</button></div>
+        <img class="lgb po" src="logo.png" alt="Snow Race">
+        <div id="art"><div class="p" style="background-image:url(start/A.jpg)"></div><div class="p" data-u="start/B.jpg"></div><div class="p" data-u="start/D.jpg"></div><div class="p" data-u="start/E.jpg"></div><img class="lo" src="logo.png" alt="Snow Race"><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+        <div class="fl po"></div><div class="ad" id="adStart" hidden><i>광고</i></div><div class="fl po"></div>
+        <form class="frm" id="stForm"><input class="nmi" id="nm" maxlength="10" autocomplete="off" enterkeyhint="go" placeholder="이름" aria-label="이름"><button class="go" id="bGo">시작!</button><div class="lgn" hidden></div></form>
+      </section>
+      <section class="scr" id="sRooms" hidden>
+        <div class="hdr po"><img src="logo.png" alt="Snow Race"><span class="sp"></span><button class="ib setB" type="button" aria-label="설정">⚙️</button></div>
+        <img class="lgs lo" src="logo.png" alt="Snow Race">
+        <button id="pCard" type="button"></button>
+        <div class="rbt"><button class="wb" id="bMake" type="button">+ 방 만들기</button><button class="wb po" id="bFind" type="button">🔍 이름</button><button class="wb po" id="bPrac" type="button" aria-label="봇 연습">🤖</button></div>
+        <div class="rb2 lo"><button class="wb" id="bFind2" type="button">🔍 이름</button><button class="wb" id="bPrac2" type="button">🤖 연습</button><button class="ib setB" type="button" aria-label="설정">⚙️</button></div>
+        <div class="rgt"><div class="rlh"><b><span>열린 방</span> <span id="rCnt"></span></b><span id="rNet">↻ 자동 새로고침</span></div><div id="rooms"></div>
+        <div id="rmFoot"><button id="a2hs" type="button" hidden>📲 공유 → <b>홈 화면에 추가</b>하면 주소창 없이 전체화면 <s>✕</s></button><button id="rotHint" type="button">📱 가로로 돌리면 더 넓게 보여요 <s>✕</s></button></div></div>
+        <div class="ad" id="adRooms" hidden><i>광고</i></div>
+        <div class="ftn po">🔒 비공개 방은 이름을 아는 사람만</div>
+      </section>
+      <section class="scr" id="sRoom" hidden>
+        <div class="hdr"><button class="ib" id="bOut" type="button" aria-label="방 목록으로">◀</button><b class="el bh" id="rName" data-raw></b><span id="rPub"></span><span id="net"></span><span class="sp"></span><button class="ib" id="bInv" type="button" aria-label="친구 초대">🔗</button><button class="ib setB" type="button" aria-label="설정">⚙️</button></div>
+        <div id="faces"></div>
+        <div id="wQ"></div>
+        <div id="pvBox"><canvas id="pv"></canvas><div id="live" hidden><div class="h"><i></i><b><span id="lvS">경주 중</span> <span id="lvC" style="opacity:1;font-size:14px"></span></b><span class="el">끝나면 같이 출발</span></div><div id="lvT"></div></div></div>
+        <div class="cbx"><div class="ccd"><div><b class="bh" id="pName"></b><span class="el" id="pLine"></span></div><div id="pBars"></div></div><div id="chars"></div></div>
+        <div class="rft"><div id="mapBar"><button type="button" id="mPrev" aria-label="이전 맵">◀</button><div><b id="mName"></b><span id="mDots"></span></div><button type="button" id="mNext" aria-label="다음 맵">▶</button></div><button class="wb" id="bBot" type="button" aria-label="봇 수">🤖 <b id="nBot">3</b></button><button class="go" id="bAll" type="button">출발!</button></div>
+      </section>
+      <section class="scr" id="sStats" hidden>
+        <div class="hdr"><button class="ib bk" type="button" aria-label="뒤로">◀</button><b class="bh">내 기록</b></div>
+        <button class="who" id="stWho" type="button"></button><div class="n3" id="stN"></div>
+        <div class="rst"><div class="crd"><b>맵별 최고 기록</b><div id="stB"></div></div><div class="crd oft" id="stC"></div></div>
+        <div class="fl"></div><div class="acc"><div class="lgn" hidden></div><button class="wb" id="bLogout" type="button" hidden>로그아웃</button><button class="del" id="bDel" type="button">기록 삭제</button></div>
+      </section>
+      <section class="scr" id="sFace" hidden>
+        <div class="hdr"><button class="ib bk" type="button" aria-label="뒤로">◀</button><b class="bh">내 얼굴</b></div>
+        <div id="fBig"></div><div class="fr"><div id="fTabs" role="tablist"></div><div id="fBody"></div></div><div class="fl"></div><button class="go" id="bFace" type="button">저장</button>
+      </section>
+      <div id="sheet" hidden></div>
     </div>
 
     <div class="panel" id="result" hidden>
@@ -451,7 +457,7 @@ html.land .lob #bAll{grid-column:2 / -1}html.land .lob .btns:has(#bJoin:not([hid
       <li><b>역전</b> — 앞 선수 바로 뒤에 붙으면 슬립스트림 +5%. 뒤처지면 스킬이 빨리 차고, 1위와 10초 넘게 벌어지면 한 판에 한 번 🔥 역전 부스트가 붙어요.</li>
       <li><b>코스</b> — 평창·니세코·체르마트·휘슬러 4개 맵. 맵마다 숲, 바위, 빙판, 필로우, 크레바스, 구름층 같은 자연 장애물이 달라요.</li>
       <li><b>가장자리</b> — 코스 양옆은 골짜기 벽처럼 올라가서 저절로 가운데로 밀려 내려와요.</li>
-      <li><b>인원</b> — 한 레이스에 최대 9명 (사람+봇). 링크를 처음 열면 새 방이 생겨요. 친구 초대 버튼으로 보낸 링크(<b>#방코드</b>)로 들어오면 같은 방이에요.</li>
+      <li><b>인원</b> — 한 레이스에 최대 9명 (사람+봇). 방을 만들어 친구에게 🔗 링크를 보내거나, 열린 방에 들어가요.</li>
       <li><b>조작</b> — 화면 왼쪽/오른쪽을 누르고 있기. 키보드는 ← →.</li>
       <li><b>점프대와 트릭</b> — 코스 곳곳에 자연 점프대가 있어요. 공중에서 한쪽을 누르고 있으면 회전해요. 360°, 720°처럼 딱 맞춰 착지하면 속도가 붙고, 어정쩡하게 내리면 넘어져요. 북극곰은 트릭 부스트가 +20%예요.</li>
     </ul>
@@ -464,10 +470,13 @@ html.land .lob #bAll{grid-column:2 / -1}html.land .lob .btns:has(#bJoin:not([hid
 
 <script>
 // auto-update: GitHub Pages lets phones cache the page for 10 min; if a newer build is online, reload once
-const BUILD='b69';
+const BUILD='b72';
+// running inside the iOS app (Capacitor)? app-only behaviour hangs off this flag
+const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const APP_VER='1.1.0',PROTO=1,SUPPORT_EMAIL='isaachgray@gmail.com',WEB_URL='https://isaac1029-cpu.github.io/snow-race/',PRIVACY_URL=WEB_URL+'privacy.html';
 // opened from a KakaoTalk chat: hand the link to the phone's default browser (Safari/Chrome)
-if(/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
-(async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
+if(!IS_APP&&/KAKAOTALK/i.test(navigator.userAgent)&&!sessionStorage.getItem('kx')){try{sessionStorage.setItem('kx','1')}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
+if(!IS_APP)(async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
 if(m&&m[1]!==BUILD&&!sessionStorage.getItem('upd_'+m[1])){sessionStorage.setItem('upd_'+m[1],1);{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}}catch(e){}})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -482,20 +491,20 @@ const T=THREE,PI=Math.PI;
 
 // ================= LANGUAGE (ko / en; default = phone setting) =================
 const LANG=(()=>{try{const s=localStorage.getItem('sb_lang');if(s==='ko'||s==='en')return s}catch(e){}return /^ko\b/i.test(navigator.language||'')?'ko':'en'})();
-const I18N={"S": {" → 봇": " → bot", " 봇": " bot", "설산을 만드는 중…": "Building the mountain…", "three.js를 불러오지 못했어요": "Could not load three.js", "연결 재시도 중…": "Reconnecting…", "연결 중…": "Connecting…", "오프라인 · 봇 연습만 가능": "Offline · bot practice only", "오프라인 · ": "Offline · ", "닉네임": "Nickname", "방 코드": "Room code", "↻ 끌어서 회전": "↻ Drag to rotate", "능력치 1~10은 성향이에요. 실제 성능 차이는 ±10% 이내예요.": "Stats 1–10 show tendencies. Real differences are within ±10%.", "모두 함께 출발": "Start together", "진행 중인 레이스 꽉 참": "Race in progress is full", "진행 중인 레이스 참가": "Join race in progress", "봇 줄이기": "Fewer bots", "봇 늘리기": "More bots", "친구 초대": "Invite friends", "스킬 쓰기": "Use skill", "◀ 왼쪽 누르기": "◀ Hold left", "오른쪽 누르기 ▶": "Hold right ▶", "카메라: 높게": "Camera: high", "1등! 우승이에요": "1st place! You won", "완주!": "Finished!", "로비로": "Back to lobby", "넘어진 횟수": "Falls", "개인 최고": "Personal best", "기록 ": "Time ", "👑 내가 방장이에요 · 맵·봇·출발을 정해요": "👑 You are the host · you pick map, bots and start", "👑 방장이 출발을 누르면 시작해요": "👑 Starts when the host presses start", "👑 방장": "👑 Host", "님이 맵·봇·출발을 정해요": " picks the map, bots and start", "님이 먼저 골랐어요": " picked this first", "정원 9명이 다 찼어요. 관전할게요": "Race is full (9). You are spectating", "링크를 복사했어요. 카톡에 붙여넣으세요": "Link copied. Paste it into your chat", "이 링크를 복사하세요": "Copy this link", " · 방 #": " · Room #", "질주 중": "Racing", "선택 중": "Choosing", "관전": "Watching", "완주": "Finished", "규칙": "Rules", "캐릭터와 탈것": "Characters and rides", "약 2.4km를 내려가요. 결승선에 먼저 닿으면 1등이에요.": "About 2.4 km downhill. First across the finish line wins.", "다른 사람이나 코스 안 나무에 부딪히면 데굴데굴 엎어졌다가 그 자리에서 다시 일어나요. 일어난 직후 잠깐은 무적이에요.": "Hit another rider or a tree and you tumble, then get back up on the spot. You are invincible for a moment right after.", "평창·니세코·체르마트·휘슬러 4개 맵. 맵마다 숲, 바위, 빙판, 필로우, 크레바스, 구름층 같은 자연 장애물이 달라요.": "Four maps: Pyeongchang, Niseko, Zermatt and Whistler. Each has its own natural obstacles: forests, rocks, ice, pillows, crevasses and clouds.", "코스 양옆은 골짜기 벽처럼 올라가서 저절로 가운데로 밀려 내려와요.": "The sides rise like valley walls, so you slide back toward the middle.", "한 레이스에 최대 9명 (사람+봇). 링크를 처음 열면 새 방이 생겨요. 친구 초대 버튼으로 보낸 링크(": "Up to 9 per race (people + bots). Opening the link fresh makes a new room. Friends who open the invite link (", ")로 들어오면 같은 방이에요.": ") join your room.", "#방코드": "#roomcode", "화면 왼쪽/오른쪽을 누르고 있기. 키보드는 ← →.": "Hold the left or right side of the screen. Keyboard: ← →.", "코스 곳곳에 자연 점프대가 있어요. 공중에서 한쪽을 누르고 있으면 회전해요. 360°, 720°처럼 딱 맞춰 착지하면 속도가 붙고, 어정쩡하게 내리면 넘어져요. 북극곰은 트릭 부스트가 +20%예요.": "Natural jumps are scattered along the course. Hold one side in the air to spin. Land a clean 360° or 720° for a speed boost; land crooked and you fall. The polar bear gets +20% trick boost.", "레이스": "Race", "충돌": "Crashes", "코스": "Course", "가장자리": "Edges", "인원": "Players", "조작": "Controls", "점프대와 트릭": "Jumps and tricks", "🌲 평창": "🌲 Pyeongchang", "🌨️ 니세코": "🌨️ Niseko", "🏔️ 체르마트": "🏔️ Zermatt", "☁️ 휘슬러": "☁️ Whistler", "금강소나무 숲과 얼어붙은 계곡 · 겹겹이 푸른 능선": "Red pine forest and a frozen creek · layered blue ridges", "함박눈 속 자작나무 글레이드와 필로우 · 요테이산": "Birch glades and pillows in heavy snow · Mt. Yotei", "빙하 위 크레바스와 세락 · 마터호른": "Crevasses and seracs on the glacier · the Matterhorn", "구름층을 뚫고 거대 원시림으로 · 블랙 터스크": "Through the clouds into giant old-growth forest · Black Tusk", "🧊 빙판 · 속도↑ 회전↓": "🧊 Ice · speed↑ turning↓", "⚠️ 크레바스! 점프하거나 얼음다리로": "⚠️ Crevasse! Jump it or use an ice bridge", "🚀 부스터!": "🚀 Boost!", "💨 슬립스트림 +5%": "💨 Slipstream +5%", "🐾 덮쳤다!": "🐾 Pounced!", "🪓 와장창!": "🪓 Smash!", "출발 준비": "Get ready", "출발!": "Go!", "스트레이트 에어": "Straight air", "🐕 패들 + 슬립스트림 · 앞 선수 뒤에 붙어 보세요": "🐕 Paddle + slipstream · tuck in behind a rider", "🐕 앞발 패들 가속 중": "🐕 Paw-paddling", "🎱 핀볼 · 부딪혀도 튕겨 나가요": "🎱 Pinball · you bounce off hits", "🌌 트릭 성공하면 착지 부스트 +20%": "🌌 Land a trick for +20% boost", "🌌 오로라 트릭 · 점프대에서 돌려 보세요": "🌌 Aurora trick · spin off a jump", "🪓 벌목 돌진 · 작은 장애물은 그냥 부숴요": "🪓 Timber charge · smash small obstacles", "⛄ 눈덩이": "⛄ Snowball", "% · 속도 +": "% · speed +", "맨몸 배썰매": "Belly slide", "직선 스피드러너": "Straight-line speedster", "배 다이브: 2초 동안 납작 엎드려 속도 +10%, 그동안 회전 불가 (쿨 6초). 얼음 위에서는 항상 +5%": "Belly dive: lie flat for 2 s for +10% speed, no turning meanwhile (6 s cooldown). Always +5% on ice", "급커브, 점프대, 깊은 눈": "Sharp turns, jumps, deep snow", "배 다이브": "Belly dive", "2초 동안 납작 엎드려 최고속도·가속 +12%. 그동안 방향 전환 불가. 얼음 위에서는 항상 +5%": "Lie flat for 2 s: top speed and acceleration +12%. No turning meanwhile. Always +5% on ice", "와이드 스노보드": "Wide snowboard", "올라운더 · 트릭": "All-rounder · tricks", "오로라 트릭: 공중에서 트릭 성공 시 착지 부스트 +50%, 민트 오로라 트레일": "Aurora trick: +50% landing boost after a clean trick, mint aurora trail", "특출난 1위가 없음, 넘어지면 회복 느림": "No standout stat, slow to recover after falls", "오로라 트릭": "Aurora trick", "공중 트릭 성공 시 착지 부스트 +50%, 민트빛 오로라 가루": "+50% landing boost after a clean trick, mint aurora sparkles", "원목 썰매 (서서 타기)": "Wooden sled (standing)", "점프 · 험지": "Jumps · rough terrain", "썰매 도약: 썰매째 점프대 없이 어디서나 높이 점프 (쿨 6초). 네 발로 버티고 서 있어 울퉁불퉁한 곳에서 넘어지지 않음": "Sled hop: jump high anywhere without a ramp (6 s cooldown). Four legs keep it steady on bumps", "숲 (뿔 때문에 충돌 판정이 큼)": "Forests (antlers make a big hitbox)", "썰매 도약": "Sled hop", "그 자리에서 낮게 껑충 뛰어 앞의 장애물을 넘어감": "A low hop on the spot to clear the obstacle ahead", "얼음빛 튜브": "Ice-blue tube", "혼돈 · 핀볼": "Chaos · pinball", "핀볼: 부딪히면 튕겨 나가는 방향으로 +8% 가속": "Pinball: bounce off hits with +8% speed", "정밀 조작, 평지": "Precise steering, flats", "다른 선수와 부딪히면 넘어지지 않고 튕겨 나가며 속도 +8%": "Bounces off other riders without falling, +8% speed", "선물 자루 썰매": "Gift-sack sled", "방해꾼": "Troublemaker", "선물 투하: 상자를 뒤로 떨어뜨려 장애물 생성 (5개, 쿨 4초). 하나 쓸 때마다 최고속도 +1% (최대 +5%)": "Gift drop: drop boxes behind you as obstacles (5, 4 s cooldown). Each one adds +1% top speed (max +5%)", "점프대 (썰매가 무거움)": "Jumps (heavy sled)", "선물 투하": "Gift drop", "뒤에 선물 상자를 떨어뜨려 장애물을 만듦 (5개). 하나 쓸 때마다 최고속도 +1%": "Drops gift boxes behind you as obstacles (5). Each one adds +1% top speed", "통나무 썰매": "Log sled", "탱커 · 불도저": "Tank · bulldozer", "벌목 돌진: 작은 나무는 감속 없이 부수고 지나감 (패시브). 큰 나무만 충돌": "Timber charge: smashes small trees without slowing (passive). Only big trees stop it", "출발, 커브 탈출 가속": "Starts, accelerating out of turns", "벌목 돌진": "Timber charge", "작은 나무·그루터기·통나무·선물 상자를 와장창 부수고 지나감. 큰 나무와 바위만 충돌": "Smashes through small trees, stumps, logs and gift boxes. Only big trees and rocks stop it", "스노보드 (앞 보고 앉아서)": "Snowboard (sitting, facing forward)", "가속 · 팀플레이": "Acceleration · teamwork", "앞발 패들: 평지·오르막에서 앞발로 눈을 긁어 감속 없이 가속 (패시브). 슬립스트림: 바로 뒤에 붙은 플레이어 +5%": "Paw paddle: pushes with front paws to keep accelerating on flats (passive). Slipstream: +5% for whoever is right behind", "최고속도, 급커브 (앉아서 타서 몸을 못 기울임)": "Top speed, sharp turns (sitting, cannot lean)", "패들 + 슬립스트림": "Paddle + slipstream", "완만한 곳에서도 가속이 줄지 않음. 앞 선수 바로 뒤에 붙으면 +5%": "Keeps accelerating on gentle slopes. +5% tucked right behind a rider", "굴러가는 눈덩이": "Rolling snowball", "성장형": "Grows as it goes", "눈덩이 성장: 굴러갈수록 눈덩이가 커져 최고속도와 무게가 최대 +8%까지 올라감 (깊은 눈에서는 2배 빨리). 부딪히면 처음 크기로 돌아감": "Snowball growth: the ball grows as it rolls, up to +8% top speed and weight (twice as fast in deep snow). Resets on a crash", "출발 (작을 때 느림), 숲 (커질수록 충돌 판정도 커짐)": "Starts (slow while small), forests (hitbox grows too)", "눈덩이 성장": "Snowball growth", "안 넘어지고 달릴수록 아래 눈덩이가 눈에 띄게 커지며 최고속도·무게 최대 +8%. 넘어지면 처음 크기로": "The ball grows the longer you stay up: top speed and weight up to +8%. Resets on a fall", "카빙 스키 (네 발 사냥 자세)": "Carving skis (four-paw hunting stance)", "숲의 암살자": "Forest assassin", "덮치기 대시: 0.4초 동안 앞으로 튀어나가며 충돌 무시 (쿨 5초). 몸이 가장 작음": "Pounce dash: lunge forward for 0.4 s ignoring hits (5 s cooldown). Smallest body", "무게 (부딪히면 멀리 날아감), 깊은 눈": "Weight (flies far when hit), deep snow", "덮치기": "Pounce", "앞쪽 10m 안의 선수에게 짧게 날아들어 넘어뜨림. 아무도 없으면 짧은 도약만": "Leaps at a rider within 10 m ahead and knocks them down. Just a short hop if nobody is there", "펭귄": "Penguin", "북극곰": "Polar bear", "하프물범": "Harp seal", "그리즐리": "Grizzly", "허스키": "Husky", "눈사람": "Snowman", "눈표범": "Snow leopard", "순록": "Reindeer", "산타": "Santa", "최고속도": "Top speed", "가속": "Accel", "회전": "Turning", "무게": "Weight", "점프": "Jump", "회복": "Recovery", "약점": "Weak spots", " (나)": " (me)", "남음": "left", "명 접속": " online", "버튼 · 쿨": "Button · cooldown", "자동": "Auto", "· 자동": "· auto", "얼음과 긴 직선에서 쓰세요. 쓰는 동안은 방향을 못 바꿔요": "Use it on ice and long straights. You cannot steer while it lasts", "점프대에서 360°나 720°에 딱 맞춰 착지하세요": "Land a clean 360° or 720° off a jump", "앞에 장애물이 보이면 눌러서 뛰어넘으세요": "Tap it to hop over obstacles ahead", "다른 선수에게 일부러 부딪혀도 괜찮아요": "Bumping into other riders is fine for you", "바로 뒤에 선수가 있을 때 떨어뜨리세요": "Drop one when a rider is right behind you", "작은 나무는 피하지 말고 그냥 밀고 가세요": "Do not dodge small trees, just plough through", "앞 선수 바로 뒤에 붙어 따라가세요": "Tuck in right behind the rider ahead", "안 넘어질수록 눈덩이가 커져서 빨라져요": "The longer you stay up, the bigger and faster the ball gets", "앞 10m 안에 선수가 있을 때 누르세요": "Tap it when a rider is within 10 m ahead", "버튼 없이 자동으로 발동돼요": "Works automatically, no button", "◀ ▶ 화면 왼쪽·오른쪽을 누르고 있으면 방향 전환 · 공중에서 누르면 회전": "◀ ▶ Hold the left or right side to steer · hold in the air to spin", "📱 가로로 돌리면 화면이 더 넓어요": "📱 Turn your phone sideways for a wider view", "📱 가로로 돌리면 더 넓게 보여요": "📱 Turn sideways for a wider view", "음악 켜기": "Music on", "음악 끄기": "Music off", "방장만 누를 수 있어요 · 모두의 캐릭터를 랜덤으로 바꿔요": "Host only · shuffles everyone's character", "📲 공유 → ": "📲 Share → ", "홈 화면에 추가": "Add to Home Screen", "하면 주소창 없이 전체화면": " for full screen", "앞발 패들: 완만한 곳에서도 가속이 안 줄어요 (자동) · 슬립스트림: 앞 선수 바로 뒤에 붙으면 내 최고속도 +5%": "Paw paddle: keeps accelerating on gentle slopes (auto) · Slipstream: tuck right behind a rider for +5% top speed", "완만한 곳에서도 가속이 안 줄어요. 앞 선수 바로 뒤에 붙으면 내 최고속도 +5%": "Keeps accelerating on gentle slopes. Tuck right behind a rider for +5% top speed", "평지에서 따라잡고, 앞 선수 뒤에 붙었다가 추월하세요": "Catch up on the flats, tuck in behind, then overtake", "앞 10m · 좌우 3.5m 안의 선수에게 날아들어 넘어뜨려요. 범위 안에 들어오면 버튼이 빨갛게 켜지고 상대에 🎯 표시가 떠요": "Leaps at a rider within 10 m ahead and 3.5 m to the side and knocks them down. When someone is in range the button lights up red and they get a 🎯 marker", "버튼이 빨갛게 켜지고 🎯가 뜨면 바로 누르세요": "Tap as soon as the button turns red and a 🎯 appears", "썰매줄 견인: 앞 15m 안의 선수에게 썰매줄을 걸어 2초간 끌려가다 튕겨 나가며 추월 (쿨 8초)": "Tow rope: hook a rider within 15 m ahead, get towed for 2 s, then slingshot past (8 s cooldown)", "썰매줄 견인": "Tow rope", "앞 15m · 좌우 4m 안의 선수에게 썰매줄을 걸어요. 2초간 그 선수보다 15% 빠르게 끌려가다 줄이 풀리는 순간 튕겨 나가요. 범위 안이면 버튼이 켜져요": "Hooks a rider within 15 m ahead and 4 m to the side. You get towed 15% faster than them for 2 s, then slingshot off when the rope lets go. The button lights up when someone is in range", "버튼이 켜지고 🪢가 뜨면 눌러서 앞 선수를 끌고 가다 추월하세요": "When the button lights up and 🪢 appears, tap to hitch a ride and slingshot past", "🪢 슬링샷!": "🪢 Slingshot!", "방 코드 · 같은 코드 = 같은 방": "Room code · same code = same room", "비우면 캐릭터 이름": "Blank = character name", "방장만 누를 수 있어요 · 로비에 있는 모두의 캐릭터를 섞어요": "Host only · shuffles everyone's character", "🎲 랜덤": "🎲 Random", "스노우 레이스 같이 타자! ": "Ride Snow Race with me! ", "스노우 레이스 - 친구들과 스노보드 레이스": "Snow Race - snowboard racing with friends", "스노우 레이스": "Snow Race", "직진 본능": "Straight-line instinct", "트릭 마스터": "Trick master", "비행사": "Pilot", "폭주족": "Wild rider", "불도저": "Bulldozer", "무임승차왕": "Free-ride king", "싸움꾼": "Brawler", "사냥꾼": "Hunter", "1.5초 동안 납작 엎드려 속도 +8%. 방향을 틀면 바로 풀려요": "Lie flat for 1.5 s: +8% speed. Steering cancels the dive", "빙판 질주": "Ice runner", "얼음 위에서는 항상 +3%": "Always +3% on ice", "프리스타일 점프": "Freestyle jump", "제자리에서 뛰어올라 공중제비! 장애물을 넘고, 착지하면 1.5초 동안 +10%": "Jump and flip in place! Clears obstacles, then +10% for 1.5 s after landing", "공중에서 돌려 트릭에 성공하면 착지 부스트 +20%": "Land a spin trick for +20% landing boost", "하늘 썰매": "Sky sleigh", "높이뛰기": "High jumper", "점프 10 · 점프대에서 가장 높이 날아요": "Jump 10 · flies highest off kickers", "튜브 스핀": "Tube spin", "1.5초 동안 빙글빙글! 부딪힌 선수는 넘어지고, 나무에 박아도 튕겨 나가요. 끝나면 2.5초 동안 +10%": "Spin for 1.5 s! Riders you hit fall, trees just bounce you off. +10% for 2.5 s when it ends", "선수와 부딪히면 넘어지지 않고 튕겨 나가며 +8%": "Bounces off riders instead of falling, +8% speed", "뒤에 선물 상자를 떨어뜨려요. 밟은 선수는 넘어져요": "Drop a gift box behind you. Riders who hit it fall", "가벼워진 자루": "Lighter sack", "상자를 떨어뜨릴 때마다 최고속도 +2% (최대 +6%)": "Each box dropped: +2% top speed (max +6%)", "작은 나무·그루터기·통나무·선물 상자는 평소에도 부수고 지나가요": "Always smashes through saplings, stumps, logs and gift boxes", "출발 대시": "Quick start", "가속 10 · 출발과 커브 탈출이 가장 빨라요": "Accel 10 · fastest off the start and out of turns", "눈덩이 던지기": "Snowball throw", "앞으로 눈덩이를 던져요. 맞은 선수는 크게 느려져요. 던질 때마다 내 눈덩이가 조금 작아져요": "Throw a snowball ahead. A hit rider slows down a lot. Each throw shrinks your own snowball a bit", "안 넘어지고 달릴수록 커지며 최고속도·무게 최대 +8%. 넘어지면 처음 크기로": "Grows while you stay up: top speed and weight up to +8%. Resets when you fall", "앞 10m · 좌우 3.5m 안의 선수에게 날아들어 넘어뜨리고 1초 동안 +10%. 범위 안에 들어오면 버튼이 빨갛게 켜지고 상대에 🎯 표시가 떠요": "Leap at a rider within 10 m ahead (3.5 m sideways), knock them down and get +10% for 1 s. The button turns red and 🎯 appears when someone is in range", "날렵함": "Agile", "회전 10 · 급커브에서도 속도를 거의 잃지 않아요": "Turn 10 · barely loses speed in sharp turns", "긴 직선에서 쓰세요. 방향을 틀면 다이브가 풀려요": "Use it on long straights. Steering cancels the dive", "장애물 바로 앞에서 누르면 넘어가면서 빨라져요": "Tap right before an obstacle to jump it and speed up", "숲이나 바위 지대 앞에서 눌러 날아서 넘어가세요": "Tap before a forest or rocks and fly over them", "선수 무리나 숲에 들어갈 때 누르세요": "Tap when entering a pack of riders or a forest", "큰 나무 숲 앞에서 누르면 싹 밀고 지나가요": "Tap before big trees to plow straight through", "버튼이 빨갛게 켜지면 앞 선수를 맞힐 수 있어요": "When the button turns red, you can hit the rider ahead", "❄️ 눈덩이에 맞았어요!": "❄️ Hit by a snowball!", "❄️ 명중!": "❄️ Direct hit!", "🤸 프리스타일 착지! 부스트": "🤸 Freestyle landing! Boost", " 프리스타일!": " freestyle!", "2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능": "Fly high for 2.5 s over trees, rocks and riders. You can steer while flying", "1.5초 동안 +10% 돌진! 큰 나무까지 부수고, 부딪힌 선수는 넘어져요 (바위는 조심)": "Charge at +10% for 1.5 s! Smashes even big trees and knocks riders over (watch out for rocks)", "🐧 다이브 풀림": "🐧 Dive cancelled", "납작 엎드려 1.5초 동안 가속! 방향을 틀면 풀려요": "Lie flat and speed up for 1.5 s! Steering cancels it", "긴 직선에서 누르세요": "Use it on long straights", "높이 뛰어 공중제비! 장애물을 넘고 착지하면 가속": "Jump high and flip! Clear obstacles and boost on landing", "장애물 바로 앞에서 누르세요": "Tap right before an obstacle", "2.5초 동안 하늘을 날아 모든 장애물을 넘어요": "Fly for 2.5 s over every obstacle", "숲이나 바위 앞에서 누르세요": "Tap before forests or rocks", "빙글빙글 돌며 부딪힌 선수를 넘어뜨려요": "Spin and knock down anyone you hit", "선수들 사이에서 누르세요": "Tap when riders are around you", "뒤에 선물 상자를 떨어뜨려 뒤 선수를 넘어뜨려요": "Drop a gift box to trip riders behind you", "바로 뒤에 선수가 있을 때 누르세요": "Tap when someone is right behind you", "1.5초 돌진! 큰 나무도 부수고 선수도 넘어뜨려요": "Charge for 1.5 s! Smash big trees and riders", "큰 나무 숲 앞에서 누르세요": "Tap before big trees", "앞 선수에게 줄을 걸어 끌려가다가 튕겨서 추월!": "Rope the rider ahead, get towed, then slingshot past!", "버튼이 빨갛게 켜지면 누르세요": "Tap when the button turns red", "눈덩이를 던져 앞 선수를 느리게 만들어요": "Throw a snowball to slow the rider ahead", "버튼이 빨갛게 켜지면 명중이에요": "When the button turns red, you’ll hit", "가까운 앞 선수에게 날아들어 넘어뜨려요": "Leap at a nearby rider ahead and knock them down", "◀ ▶ 꾹 누르면 방향 전환": "◀ ▶ Hold to steer", "점프 중에 누르면 회전 트릭 ✨": "Hold in the air to spin a trick ✨", "오른쪽 아래 버튼": "bottom-right button", "버튼 · 쿨 ": "Button · cooldown ", "상자를 떨어뜨릴 때마다 최고속도 +2% (최대 +6%) · 점프대 스핀 성공 시 착지 부스트 +50%와 2초 가속": "Each box dropped: +2% top speed (max +6%) · landing a spin off a kicker gives +50% landing boost and 2 s of speed", "눈덩이 발사": "Snowball launch", "모은 눈덩이를 굴려 보내요! 닿는 선수는 모두 넘어져요": "Roll your whole snowball ahead! Anyone it touches falls", "120%부터 쓸 수 있어요. 클수록 강해요": "Usable from 120%. Bigger is stronger", "모아둔 눈덩이를 통째로 앞으로 굴려요. 굴러가며 커지고 빨라지고, 닿는 선수는 모두 넘어져요. 쓰면 내 눈덩이는 100%로 돌아가요 (120%부터 사용)": "Roll your whole snowball ahead. It grows and speeds up as it rolls, and knocks down every rider it touches. Your own ball resets to 100% (usable from 120%)", "안 넘어지고 달리면 45초에 걸쳐 200%까지 커져요. 클수록 최고속도 최대 +10%, 무게 +15%. 넘어지면 처음 크기로": "Grows up to 200% over 45 s while you stay up: top speed up to +10%, weight +15%. Resets when you fall", "선수와 부딪혀도 넘어지지 않고 반대쪽으로 튕겨요. 뒤에서 받히면 앞으로 +8%, 내가 들이받으면 −4% (가속은 2초에 한 번)": "Never falls in collisions — bounces away instead. Hit from behind: +8% forward; ramming someone: −4% (boost once per 2 s)", "2.5초 동안 +7% 돌진! 큰 나무까지 부수고, 부딪힌 선수는 넘어져요 (바위는 조심)": "Charge at +7% for 2.5 s! Smashes even big trees and knocks riders over (watch out for rocks)", "2.5초 돌진! 큰 나무도 부수고 선수도 넘어뜨려요": "Charge for 2.5 s! Smash big trees and riders", "⛄ 와르르! 깔아뭉갰다": "⛄ Crushed them!", "🎱 핀볼 부스트!": "🎱 Pinball boost!", "2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능, 착지하면 2초 동안 +10%": "Fly high for 2.5 s over trees, rocks and riders. Steer while flying; +10% for 2 s after landing", "점프 10 · 점프대에서 가장 높이 날고, 착지하면 1초 동안 +6%": "Jump 10 · Flies highest off kickers, +6% for 1 s after landing", "앞 14m · 좌우 4.5m 안의 선수에게 날아들어 넘어뜨리고 1.5초 동안 +12%. 범위 안에 들어오면 버튼이 빨갛게 켜지고 상대에 🎯 표시가 떠요": "Leap onto a rider within 14 m ahead (4.5 m sideways), knock them down and gain +12% for 1.5 s. The button turns red and a 🎯 marks the target when in range", "사냥 본능": "Hunting instinct", "회전 10 · 앞 선수 뒤 15m 안에 붙으면 최고속도 +3%": "Turn 10 · +3% top speed while within 15 m behind a rider", "안 넘어지고 달리면 45초에 걸쳐 200%까지 커져요. 클수록 최고속도 최대 +10%, 무게 +15%. 넘어지면 키운 만큼의 절반을 잃어요": "Grows up to 200% over 45 s while you stay up: top speed up to +10%, weight +15%. A fall costs half of the growth", "직선에서 엎드려 쭉 가속해요": "Belly-dive for speed on straights", "장애물을 넘고 트릭으로 가속": "Hop obstacles, boost with tricks", "하늘을 날아 숲을 건너뛰어요": "Fly right over the forest", "부딪혀도 안 넘어지고 튕겨요": "Bounces off instead of falling", "뒤에 선물을 떨궈 넘어뜨려요": "Drop gifts to trip riders behind", "나무를 부수며 돌진해요": "Charge through trees", "앞 선수에 줄 걸고 추월": "Rope the rider ahead, then pass", "몸을 키워 눈덩이로 맞혀요": "Grow big, then bowl them over", "앞 선수를 덮쳐 넘어뜨려요": "Pounce on the rider ahead", "앞 선수 뒤 15m 안에 붙으면 바로 슬립스트림 +8%": "Within 15 m behind a rider: instant slipstream +8%", "부딪혀도 휘청이지 않고 튕겨 나가요. 뒤에서 받히면 +12%": "Never wobbles, just bounces off. +12% when hit from behind", "🧊 빙판!": "🧊 Ice!", "⚠️ 크레바스!": "⚠️ Crevasse!", "🔗 링크 복사됨": "🔗 Link copied", "👀 만원 · 관전": "👀 Full · watching", "⛄ 깔아뭉갬!": "⛄ Flattened!", "🤸 착지 부스트": "🤸 Landing boost", "하이 에어": "High air", "🔥 역전 부스트!": "🔥 Comeback boost!", "🚩 깃발 부스트!": "🚩 Flag boost!", "맵마다 2.4~3.6km를 내려가요. 결승선에 먼저 닿으면 1등이에요.": "2.4–3.6 km downhill depending on the map. First across the finish line wins.", "나무·바위·크레바스에 부딪히거나 스킬에 맞으면 엎어졌다가 그 자리에서 다시 일어나요. 선수끼리 부딪히면 넘어지지 않고 휘청해요.": "Hit a tree, rock or crevasse, or get hit by a skill, and you tumble, then get up on the spot. Riders bumping each other only wobble.", "앞 선수 바로 뒤에 붙으면 슬립스트림 +5%. 뒤처지면 스킬이 빨리 차고, 1위와 10초 넘게 벌어지면 한 판에 한 번 🔥 역전 부스트가 붙어요.": "Tuck in behind a rider for +5% slipstream. Trailing riders recharge skills faster, and 10 s+ behind the leader you get one 🔥 comeback boost per race."}, "E": {"방에 있는 사람": "In this room", "한판더!": "Again!", "빨리!": "Hurry!", "ㅋㅋ": "lol", "엎드려서 직선 가속": "Belly-dive down straights", "장애물 넘고 트릭 부스트": "Hop obstacles, trick boost", "날아서 숲·바위 통과": "Fly over trees and rocks", "부딪혀도 안 넘어지고 튕김": "Bounces off, never falls", "뒤에 선물 떨궈 방해": "Drop gifts behind", "나무 부수며 돌진": "Smash through trees", "키운 눈덩이 굴려 공격": "Roll a big snowball", "앞 선수 덮쳐 넘어뜨리기": "Pounce on the rider ahead", "⚠️ 앞을 보고 착지!": "⚠️ Land straight!", "나가기": "Leave", "한 번 더 누르면 나가기": "Tap again to leave", "모두 로비로": "Everyone to lobby", "🏁 끝까지 달리면 로비로": "🏁 Finish, then lobby", "봇": "Bots", "맵": "Map", "방": "Room", "추격": "Chase", "출발": "Start", "점프": "Jump", "초": "s", "결승 FINISH": "FINISH", "위": "", "평창": "Pyeongchang", "니세코": "Niseko", "체르마트": "Zermatt", "휘슬러": "Whistler", "로비": "Lobby", "라이더": "Rider", "속도": "Speed", "개": "", "버튼": "Button", "랜덤": "Random", "셔플": "Shuffle", "스노우": "Snow", "캐릭터": "Characters", "모두 섞기": "Shuffle all", "👑 방장": "👑 Host", "🎲 랜덤 모드": "🎲 Random mode", "왼쪽 화면 꾹": "Hold left side", "오른쪽 화면 꾹": "Hold right side", "왼쪽으로 꺾기": "to turn left", "오른쪽으로 꺾기": "to turn right", "점프 중에 누르면 회전 트릭 ✨": "Hold in the air to spin a trick ✨", "직선": "Straights", "급커브": "Sharp turns", "트릭": "Tricks", "숲": "Forests", "몸싸움": "Bumping", "평지": "Flats", "방해": "Sabotage", "점프대": "Kickers", "몸집": "Size", "회복": "Recovery", "최고속도": "Top speed", "회전": "Turning", "무게": "Weight", "역전": "Comeback"}, "R": [["^최대 (\\d+)$", "Max $1"], ["^(\\d+)명$", "$1"], ["^· 봇 (\\d+) · (.*?)( 꽉 참)?$", "· bots $1 · $2$3"], ["^🤖 봇 (\\d+)$", "🤖 Bot $1"], ["^(.*) \\(나\\)$", "$1 (me)"], ["↘ 오른쪽 아래 버튼을 누르면 발동 · 쿨 (\\d+)초", "↘ Tap the bottom-right button · $1 s cooldown"], ["^(\\d+)등으로 완주!$", "Finished #$1!"], ["^(\\d+)위$", "#$1"], ["^(\\d+)위 (.*)$", "#$1 $2"], ["^(\\d+)명$", "$1"], ["(\\d+)번", "$1"], ["(\\d+(?:\\.\\d+)?)m 남음", "$1 m left"], ["^(.*)님이 먼저 골랐어요$", "$1 picked this first"], ["^(.*)님이 맵·봇·출발을 정해요$", "$1 picks the map, bots and start"], ["버튼 · 쿨 (\\d+)초", "Button · $1 s cooldown"], ["· (\\d+)개", "· $1 uses"], ["(\\d+\\.\\d+)초", "$1 s"], ["^🔒 (.*?)(?:이\\(가\\)|이|가) 선택함$", "🔒 $1 took it"]]};
+const I18N={"S": {" → 봇": " → bot", " 봇": " bot", "설산을 만드는 중…": "Building the mountain…", "three.js를 불러오지 못했어요": "Could not load three.js", "연결 재시도 중…": "Reconnecting…", "연결 중…": "Connecting…", "오프라인 · 봇 연습만 가능": "Offline · bot practice only", "오프라인 · ": "Offline · ", "닉네임": "Nickname", "방 코드": "Room code", "↻ 끌어서 회전": "↻ Drag to rotate", "능력치 1~10은 성향이에요. 실제 성능 차이는 ±10% 이내예요.": "Stats 1–10 show tendencies. Real differences are within ±10%.", "모두 함께 출발": "Start together", "진행 중인 레이스 꽉 참": "Race in progress is full", "진행 중인 레이스 참가": "Join race in progress", "봇 줄이기": "Fewer bots", "봇 늘리기": "More bots", "친구 초대": "Invite friends", "스킬 쓰기": "Use skill", "◀ 왼쪽 누르기": "◀ Hold left", "오른쪽 누르기 ▶": "Hold right ▶", "카메라: 높게": "Camera: high", "1등! 우승이에요": "1st place! You won", "완주!": "Finished!", "로비로": "Back to lobby", "넘어진 횟수": "Falls", "개인 최고": "Personal best", "기록 ": "Time ", "👑 내가 방장이에요 · 맵·봇·출발을 정해요": "👑 You are the host · you pick map, bots and start", "👑 방장이 출발을 누르면 시작해요": "👑 Starts when the host presses start", "👑 방장": "👑 Host", "님이 맵·봇·출발을 정해요": " picks the map, bots and start", "님이 먼저 골랐어요": " picked this first", "정원 9명이 다 찼어요. 관전할게요": "Race is full (9). You are spectating", "링크를 복사했어요. 카톡에 붙여넣으세요": "Link copied. Paste it into your chat", "이 링크를 복사하세요": "Copy this link", " · 방 #": " · Room #", "질주 중": "Racing", "선택 중": "Choosing", "관전": "Watching", "완주": "Finished", "규칙": "Rules", "캐릭터와 탈것": "Characters and rides", "약 2.4km를 내려가요. 결승선에 먼저 닿으면 1등이에요.": "About 2.4 km downhill. First across the finish line wins.", "다른 사람이나 코스 안 나무에 부딪히면 데굴데굴 엎어졌다가 그 자리에서 다시 일어나요. 일어난 직후 잠깐은 무적이에요.": "Hit another rider or a tree and you tumble, then get back up on the spot. You are invincible for a moment right after.", "평창·니세코·체르마트·휘슬러 4개 맵. 맵마다 숲, 바위, 빙판, 필로우, 크레바스, 구름층 같은 자연 장애물이 달라요.": "Four maps: Pyeongchang, Niseko, Zermatt and Whistler. Each has its own natural obstacles: forests, rocks, ice, pillows, crevasses and clouds.", "코스 양옆은 골짜기 벽처럼 올라가서 저절로 가운데로 밀려 내려와요.": "The sides rise like valley walls, so you slide back toward the middle.", "한 레이스에 최대 9명 (사람+봇). 링크를 처음 열면 새 방이 생겨요. 친구 초대 버튼으로 보낸 링크(": "Up to 9 per race (people + bots). Opening the link fresh makes a new room. Friends who open the invite link (", ")로 들어오면 같은 방이에요.": ") join your room.", "#방코드": "#roomcode", "화면 왼쪽/오른쪽을 누르고 있기. 키보드는 ← →.": "Hold the left or right side of the screen. Keyboard: ← →.", "코스 곳곳에 자연 점프대가 있어요. 공중에서 한쪽을 누르고 있으면 회전해요. 360°, 720°처럼 딱 맞춰 착지하면 속도가 붙고, 어정쩡하게 내리면 넘어져요. 북극곰은 트릭 부스트가 +20%예요.": "Natural jumps are scattered along the course. Hold one side in the air to spin. Land a clean 360° or 720° for a speed boost; land crooked and you fall. The polar bear gets +20% trick boost.", "레이스": "Race", "충돌": "Crashes", "코스": "Course", "가장자리": "Edges", "인원": "Players", "조작": "Controls", "점프대와 트릭": "Jumps and tricks", "🌲 평창": "🌲 Pyeongchang", "🌨️ 니세코": "🌨️ Niseko", "🏔️ 체르마트": "🏔️ Zermatt", "☁️ 휘슬러": "☁️ Whistler", "금강소나무 숲과 얼어붙은 계곡 · 겹겹이 푸른 능선": "Red pine forest and a frozen creek · layered blue ridges", "함박눈 속 자작나무 글레이드와 필로우 · 요테이산": "Birch glades and pillows in heavy snow · Mt. Yotei", "빙하 위 크레바스와 세락 · 마터호른": "Crevasses and seracs on the glacier · the Matterhorn", "구름층을 뚫고 거대 원시림으로 · 블랙 터스크": "Through the clouds into giant old-growth forest · Black Tusk", "🧊 빙판 · 속도↑ 회전↓": "🧊 Ice · speed↑ turning↓", "⚠️ 크레바스! 점프하거나 얼음다리로": "⚠️ Crevasse! Jump it or use an ice bridge", "🚀 부스터!": "🚀 Boost!", "💨 슬립스트림 +5%": "💨 Slipstream +5%", "🐾 덮쳤다!": "🐾 Pounced!", "🪓 와장창!": "🪓 Smash!", "출발 준비": "Get ready", "출발!": "Go!", "스트레이트 에어": "Straight air", "🐕 패들 + 슬립스트림 · 앞 선수 뒤에 붙어 보세요": "🐕 Paddle + slipstream · tuck in behind a rider", "🐕 앞발 패들 가속 중": "🐕 Paw-paddling", "🎱 핀볼 · 부딪혀도 튕겨 나가요": "🎱 Pinball · you bounce off hits", "🌌 트릭 성공하면 착지 부스트 +20%": "🌌 Land a trick for +20% boost", "🌌 오로라 트릭 · 점프대에서 돌려 보세요": "🌌 Aurora trick · spin off a jump", "🪓 벌목 돌진 · 작은 장애물은 그냥 부숴요": "🪓 Timber charge · smash small obstacles", "⛄ 눈덩이": "⛄ Snowball", "% · 속도 +": "% · speed +", "맨몸 배썰매": "Belly slide", "직선 스피드러너": "Straight-line speedster", "배 다이브: 2초 동안 납작 엎드려 속도 +10%, 그동안 회전 불가 (쿨 6초). 얼음 위에서는 항상 +5%": "Belly dive: lie flat for 2 s for +10% speed, no turning meanwhile (6 s cooldown). Always +5% on ice", "급커브, 점프대, 깊은 눈": "Sharp turns, jumps, deep snow", "배 다이브": "Belly dive", "2초 동안 납작 엎드려 최고속도·가속 +12%. 그동안 방향 전환 불가. 얼음 위에서는 항상 +5%": "Lie flat for 2 s: top speed and acceleration +12%. No turning meanwhile. Always +5% on ice", "와이드 스노보드": "Wide snowboard", "올라운더 · 트릭": "All-rounder · tricks", "오로라 트릭: 공중에서 트릭 성공 시 착지 부스트 +50%, 민트 오로라 트레일": "Aurora trick: +50% landing boost after a clean trick, mint aurora trail", "특출난 1위가 없음, 넘어지면 회복 느림": "No standout stat, slow to recover after falls", "오로라 트릭": "Aurora trick", "공중 트릭 성공 시 착지 부스트 +50%, 민트빛 오로라 가루": "+50% landing boost after a clean trick, mint aurora sparkles", "원목 썰매 (서서 타기)": "Wooden sled (standing)", "점프 · 험지": "Jumps · rough terrain", "썰매 도약: 썰매째 점프대 없이 어디서나 높이 점프 (쿨 6초). 네 발로 버티고 서 있어 울퉁불퉁한 곳에서 넘어지지 않음": "Sled hop: jump high anywhere without a ramp (6 s cooldown). Four legs keep it steady on bumps", "숲 (뿔 때문에 충돌 판정이 큼)": "Forests (antlers make a big hitbox)", "썰매 도약": "Sled hop", "그 자리에서 낮게 껑충 뛰어 앞의 장애물을 넘어감": "A low hop on the spot to clear the obstacle ahead", "얼음빛 튜브": "Ice-blue tube", "혼돈 · 핀볼": "Chaos · pinball", "핀볼: 부딪히면 튕겨 나가는 방향으로 +8% 가속": "Pinball: bounce off hits with +8% speed", "정밀 조작, 평지": "Precise steering, flats", "다른 선수와 부딪히면 넘어지지 않고 튕겨 나가며 속도 +8%": "Bounces off other riders without falling, +8% speed", "선물 자루 썰매": "Gift-sack sled", "방해꾼": "Troublemaker", "선물 투하: 상자를 뒤로 떨어뜨려 장애물 생성 (5개, 쿨 4초). 하나 쓸 때마다 최고속도 +1% (최대 +5%)": "Gift drop: drop boxes behind you as obstacles (5, 4 s cooldown). Each one adds +1% top speed (max +5%)", "점프대 (썰매가 무거움)": "Jumps (heavy sled)", "선물 투하": "Gift drop", "뒤에 선물 상자를 떨어뜨려 장애물을 만듦 (5개). 하나 쓸 때마다 최고속도 +1%": "Drops gift boxes behind you as obstacles (5). Each one adds +1% top speed", "통나무 썰매": "Log sled", "탱커 · 불도저": "Tank · bulldozer", "벌목 돌진: 작은 나무는 감속 없이 부수고 지나감 (패시브). 큰 나무만 충돌": "Timber charge: smashes small trees without slowing (passive). Only big trees stop it", "출발, 커브 탈출 가속": "Starts, accelerating out of turns", "벌목 돌진": "Timber charge", "작은 나무·그루터기·통나무·선물 상자를 와장창 부수고 지나감. 큰 나무와 바위만 충돌": "Smashes through small trees, stumps, logs and gift boxes. Only big trees and rocks stop it", "스노보드 (앞 보고 앉아서)": "Snowboard (sitting, facing forward)", "가속 · 팀플레이": "Acceleration · teamwork", "앞발 패들: 평지·오르막에서 앞발로 눈을 긁어 감속 없이 가속 (패시브). 슬립스트림: 바로 뒤에 붙은 플레이어 +5%": "Paw paddle: pushes with front paws to keep accelerating on flats (passive). Slipstream: +5% for whoever is right behind", "최고속도, 급커브 (앉아서 타서 몸을 못 기울임)": "Top speed, sharp turns (sitting, cannot lean)", "패들 + 슬립스트림": "Paddle + slipstream", "완만한 곳에서도 가속이 줄지 않음. 앞 선수 바로 뒤에 붙으면 +5%": "Keeps accelerating on gentle slopes. +5% tucked right behind a rider", "굴러가는 눈덩이": "Rolling snowball", "성장형": "Grows as it goes", "눈덩이 성장: 굴러갈수록 눈덩이가 커져 최고속도와 무게가 최대 +8%까지 올라감 (깊은 눈에서는 2배 빨리). 부딪히면 처음 크기로 돌아감": "Snowball growth: the ball grows as it rolls, up to +8% top speed and weight (twice as fast in deep snow). Resets on a crash", "출발 (작을 때 느림), 숲 (커질수록 충돌 판정도 커짐)": "Starts (slow while small), forests (hitbox grows too)", "눈덩이 성장": "Snowball growth", "안 넘어지고 달릴수록 아래 눈덩이가 눈에 띄게 커지며 최고속도·무게 최대 +8%. 넘어지면 처음 크기로": "The ball grows the longer you stay up: top speed and weight up to +8%. Resets on a fall", "카빙 스키 (네 발 사냥 자세)": "Carving skis (four-paw hunting stance)", "숲의 암살자": "Forest assassin", "덮치기 대시: 0.4초 동안 앞으로 튀어나가며 충돌 무시 (쿨 5초). 몸이 가장 작음": "Pounce dash: lunge forward for 0.4 s ignoring hits (5 s cooldown). Smallest body", "무게 (부딪히면 멀리 날아감), 깊은 눈": "Weight (flies far when hit), deep snow", "덮치기": "Pounce", "앞쪽 10m 안의 선수에게 짧게 날아들어 넘어뜨림. 아무도 없으면 짧은 도약만": "Leaps at a rider within 10 m ahead and knocks them down. Just a short hop if nobody is there", "펭귄": "Penguin", "북극곰": "Polar bear", "하프물범": "Harp seal", "그리즐리": "Grizzly", "허스키": "Husky", "눈사람": "Snowman", "눈표범": "Snow leopard", "순록": "Reindeer", "산타": "Santa", "최고속도": "Top speed", "가속": "Accel", "회전": "Turning", "무게": "Weight", "점프": "Jump", "회복": "Recovery", "약점": "Weak spots", " (나)": " (me)", "남음": "left", "명 접속": " online", "버튼 · 쿨": "Button · cooldown", "자동": "Auto", "· 자동": "· auto", "얼음과 긴 직선에서 쓰세요. 쓰는 동안은 방향을 못 바꿔요": "Use it on ice and long straights. You cannot steer while it lasts", "점프대에서 360°나 720°에 딱 맞춰 착지하세요": "Land a clean 360° or 720° off a jump", "앞에 장애물이 보이면 눌러서 뛰어넘으세요": "Tap it to hop over obstacles ahead", "다른 선수에게 일부러 부딪혀도 괜찮아요": "Bumping into other riders is fine for you", "바로 뒤에 선수가 있을 때 떨어뜨리세요": "Drop one when a rider is right behind you", "작은 나무는 피하지 말고 그냥 밀고 가세요": "Do not dodge small trees, just plough through", "앞 선수 바로 뒤에 붙어 따라가세요": "Tuck in right behind the rider ahead", "안 넘어질수록 눈덩이가 커져서 빨라져요": "The longer you stay up, the bigger and faster the ball gets", "앞 10m 안에 선수가 있을 때 누르세요": "Tap it when a rider is within 10 m ahead", "버튼 없이 자동으로 발동돼요": "Works automatically, no button", "◀ ▶ 화면 왼쪽·오른쪽을 누르고 있으면 방향 전환 · 공중에서 누르면 회전": "◀ ▶ Hold the left or right side to steer · hold in the air to spin", "📱 가로로 돌리면 화면이 더 넓어요": "📱 Turn your phone sideways for a wider view", "📱 가로로 돌리면 더 넓게 보여요": "📱 Turn sideways for a wider view", "음악 켜기": "Music on", "음악 끄기": "Music off", "방장만 누를 수 있어요 · 모두의 캐릭터를 랜덤으로 바꿔요": "Host only · shuffles everyone's character", "📲 공유 → ": "📲 Share → ", "홈 화면에 추가": "Add to Home Screen", "하면 주소창 없이 전체화면": " for full screen", "앞발 패들: 완만한 곳에서도 가속이 안 줄어요 (자동) · 슬립스트림: 앞 선수 바로 뒤에 붙으면 내 최고속도 +5%": "Paw paddle: keeps accelerating on gentle slopes (auto) · Slipstream: tuck right behind a rider for +5% top speed", "완만한 곳에서도 가속이 안 줄어요. 앞 선수 바로 뒤에 붙으면 내 최고속도 +5%": "Keeps accelerating on gentle slopes. Tuck right behind a rider for +5% top speed", "평지에서 따라잡고, 앞 선수 뒤에 붙었다가 추월하세요": "Catch up on the flats, tuck in behind, then overtake", "앞 10m · 좌우 3.5m 안의 선수에게 날아들어 넘어뜨려요. 범위 안에 들어오면 버튼이 빨갛게 켜지고 상대에 🎯 표시가 떠요": "Leaps at a rider within 10 m ahead and 3.5 m to the side and knocks them down. When someone is in range the button lights up red and they get a 🎯 marker", "버튼이 빨갛게 켜지고 🎯가 뜨면 바로 누르세요": "Tap as soon as the button turns red and a 🎯 appears", "썰매줄 견인: 앞 15m 안의 선수에게 썰매줄을 걸어 2초간 끌려가다 튕겨 나가며 추월 (쿨 8초)": "Tow rope: hook a rider within 15 m ahead, get towed for 2 s, then slingshot past (8 s cooldown)", "썰매줄 견인": "Tow rope", "앞 15m · 좌우 4m 안의 선수에게 썰매줄을 걸어요. 2초간 그 선수보다 15% 빠르게 끌려가다 줄이 풀리는 순간 튕겨 나가요. 범위 안이면 버튼이 켜져요": "Hooks a rider within 15 m ahead and 4 m to the side. You get towed 15% faster than them for 2 s, then slingshot off when the rope lets go. The button lights up when someone is in range", "버튼이 켜지고 🪢가 뜨면 눌러서 앞 선수를 끌고 가다 추월하세요": "When the button lights up and 🪢 appears, tap to hitch a ride and slingshot past", "🪢 슬링샷!": "🪢 Slingshot!", "방 코드 · 같은 코드 = 같은 방": "Room code · same code = same room", "비우면 캐릭터 이름": "Blank = character name", "방장만 누를 수 있어요 · 로비에 있는 모두의 캐릭터를 섞어요": "Host only · shuffles everyone's character", "🎲 랜덤": "🎲 Random", "스노우 레이스 같이 타자! ": "Ride Snow Race with me! ", "스노우 레이스 - 친구들과 스노보드 레이스": "Snow Race - snowboard racing with friends", "스노우 레이스": "Snow Race", "직진 본능": "Straight-line instinct", "트릭 마스터": "Trick master", "비행사": "Pilot", "폭주족": "Wild rider", "불도저": "Bulldozer", "무임승차왕": "Free-ride king", "싸움꾼": "Brawler", "사냥꾼": "Hunter", "1.5초 동안 납작 엎드려 속도 +8%. 방향을 틀면 바로 풀려요": "Lie flat for 1.5 s: +8% speed. Steering cancels the dive", "빙판 질주": "Ice runner", "얼음 위에서는 항상 +3%": "Always +3% on ice", "프리스타일 점프": "Freestyle jump", "제자리에서 뛰어올라 공중제비! 장애물을 넘고, 착지하면 1.5초 동안 +10%": "Jump and flip in place! Clears obstacles, then +10% for 1.5 s after landing", "공중에서 돌려 트릭에 성공하면 착지 부스트 +20%": "Land a spin trick for +20% landing boost", "하늘 썰매": "Sky sleigh", "높이뛰기": "High jumper", "점프 10 · 점프대에서 가장 높이 날아요": "Jump 10 · flies highest off kickers", "튜브 스핀": "Tube spin", "1.5초 동안 빙글빙글! 부딪힌 선수는 넘어지고, 나무에 박아도 튕겨 나가요. 끝나면 2.5초 동안 +10%": "Spin for 1.5 s! Riders you hit fall, trees just bounce you off. +10% for 2.5 s when it ends", "선수와 부딪히면 넘어지지 않고 튕겨 나가며 +8%": "Bounces off riders instead of falling, +8% speed", "뒤에 선물 상자를 떨어뜨려요. 밟은 선수는 넘어져요": "Drop a gift box behind you. Riders who hit it fall", "가벼워진 자루": "Lighter sack", "상자를 떨어뜨릴 때마다 최고속도 +2% (최대 +6%)": "Each box dropped: +2% top speed (max +6%)", "작은 나무·그루터기·통나무·선물 상자는 평소에도 부수고 지나가요": "Always smashes through saplings, stumps, logs and gift boxes", "출발 대시": "Quick start", "가속 10 · 출발과 커브 탈출이 가장 빨라요": "Accel 10 · fastest off the start and out of turns", "눈덩이 던지기": "Snowball throw", "앞으로 눈덩이를 던져요. 맞은 선수는 크게 느려져요. 던질 때마다 내 눈덩이가 조금 작아져요": "Throw a snowball ahead. A hit rider slows down a lot. Each throw shrinks your own snowball a bit", "안 넘어지고 달릴수록 커지며 최고속도·무게 최대 +8%. 넘어지면 처음 크기로": "Grows while you stay up: top speed and weight up to +8%. Resets when you fall", "앞 10m · 좌우 3.5m 안의 선수에게 날아들어 넘어뜨리고 1초 동안 +10%. 범위 안에 들어오면 버튼이 빨갛게 켜지고 상대에 🎯 표시가 떠요": "Leap at a rider within 10 m ahead (3.5 m sideways), knock them down and get +10% for 1 s. The button turns red and 🎯 appears when someone is in range", "날렵함": "Agile", "회전 10 · 급커브에서도 속도를 거의 잃지 않아요": "Turn 10 · barely loses speed in sharp turns", "긴 직선에서 쓰세요. 방향을 틀면 다이브가 풀려요": "Use it on long straights. Steering cancels the dive", "장애물 바로 앞에서 누르면 넘어가면서 빨라져요": "Tap right before an obstacle to jump it and speed up", "숲이나 바위 지대 앞에서 눌러 날아서 넘어가세요": "Tap before a forest or rocks and fly over them", "선수 무리나 숲에 들어갈 때 누르세요": "Tap when entering a pack of riders or a forest", "큰 나무 숲 앞에서 누르면 싹 밀고 지나가요": "Tap before big trees to plow straight through", "버튼이 빨갛게 켜지면 앞 선수를 맞힐 수 있어요": "When the button turns red, you can hit the rider ahead", "❄️ 눈덩이에 맞았어요!": "❄️ Hit by a snowball!", "❄️ 명중!": "❄️ Direct hit!", "🤸 프리스타일 착지! 부스트": "🤸 Freestyle landing! Boost", " 프리스타일!": " freestyle!", "2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능": "Fly high for 2.5 s over trees, rocks and riders. You can steer while flying", "1.5초 동안 +10% 돌진! 큰 나무까지 부수고, 부딪힌 선수는 넘어져요 (바위는 조심)": "Charge at +10% for 1.5 s! Smashes even big trees and knocks riders over (watch out for rocks)", "🐧 다이브 풀림": "🐧 Dive cancelled", "납작 엎드려 1.5초 동안 가속! 방향을 틀면 풀려요": "Lie flat and speed up for 1.5 s! Steering cancels it", "긴 직선에서 누르세요": "Use it on long straights", "높이 뛰어 공중제비! 장애물을 넘고 착지하면 가속": "Jump high and flip! Clear obstacles and boost on landing", "장애물 바로 앞에서 누르세요": "Tap right before an obstacle", "2.5초 동안 하늘을 날아 모든 장애물을 넘어요": "Fly for 2.5 s over every obstacle", "숲이나 바위 앞에서 누르세요": "Tap before forests or rocks", "빙글빙글 돌며 부딪힌 선수를 넘어뜨려요": "Spin and knock down anyone you hit", "선수들 사이에서 누르세요": "Tap when riders are around you", "뒤에 선물 상자를 떨어뜨려 뒤 선수를 넘어뜨려요": "Drop a gift box to trip riders behind you", "바로 뒤에 선수가 있을 때 누르세요": "Tap when someone is right behind you", "1.5초 돌진! 큰 나무도 부수고 선수도 넘어뜨려요": "Charge for 1.5 s! Smash big trees and riders", "큰 나무 숲 앞에서 누르세요": "Tap before big trees", "앞 선수에게 줄을 걸어 끌려가다가 튕겨서 추월!": "Rope the rider ahead, get towed, then slingshot past!", "버튼이 빨갛게 켜지면 누르세요": "Tap when the button turns red", "눈덩이를 던져 앞 선수를 느리게 만들어요": "Throw a snowball to slow the rider ahead", "버튼이 빨갛게 켜지면 명중이에요": "When the button turns red, you’ll hit", "가까운 앞 선수에게 날아들어 넘어뜨려요": "Leap at a nearby rider ahead and knock them down", "◀ ▶ 꾹 누르면 방향 전환": "◀ ▶ Hold to steer", "점프 중에 누르면 회전 트릭 ✨": "Hold in the air to spin a trick ✨", "오른쪽 아래 버튼": "bottom-right button", "버튼 · 쿨 ": "Button · cooldown ", "상자를 떨어뜨릴 때마다 최고속도 +2% (최대 +6%) · 점프대 스핀 성공 시 착지 부스트 +50%와 2초 가속": "Each box dropped: +2% top speed (max +6%) · landing a spin off a kicker gives +50% landing boost and 2 s of speed", "눈덩이 발사": "Snowball launch", "모은 눈덩이를 굴려 보내요! 닿는 선수는 모두 넘어져요": "Roll your whole snowball ahead! Anyone it touches falls", "120%부터 쓸 수 있어요. 클수록 강해요": "Usable from 120%. Bigger is stronger", "모아둔 눈덩이를 통째로 앞으로 굴려요. 굴러가며 커지고 빨라지고, 닿는 선수는 모두 넘어져요. 쓰면 내 눈덩이는 100%로 돌아가요 (120%부터 사용)": "Roll your whole snowball ahead. It grows and speeds up as it rolls, and knocks down every rider it touches. Your own ball resets to 100% (usable from 120%)", "안 넘어지고 달리면 45초에 걸쳐 200%까지 커져요. 클수록 최고속도 최대 +10%, 무게 +15%. 넘어지면 처음 크기로": "Grows up to 200% over 45 s while you stay up: top speed up to +10%, weight +15%. Resets when you fall", "선수와 부딪혀도 넘어지지 않고 반대쪽으로 튕겨요. 뒤에서 받히면 앞으로 +8%, 내가 들이받으면 −4% (가속은 2초에 한 번)": "Never falls in collisions — bounces away instead. Hit from behind: +8% forward; ramming someone: −4% (boost once per 2 s)", "2.5초 동안 +7% 돌진! 큰 나무까지 부수고, 부딪힌 선수는 넘어져요 (바위는 조심)": "Charge at +7% for 2.5 s! Smashes even big trees and knocks riders over (watch out for rocks)", "2.5초 돌진! 큰 나무도 부수고 선수도 넘어뜨려요": "Charge for 2.5 s! Smash big trees and riders", "⛄ 와르르! 깔아뭉갰다": "⛄ Crushed them!", "🎱 핀볼 부스트!": "🎱 Pinball boost!", "2.5초 동안 높이 날아 나무·바위·선수를 모두 넘어가요. 나는 동안 좌우 조종 가능, 착지하면 2초 동안 +10%": "Fly high for 2.5 s over trees, rocks and riders. Steer while flying; +10% for 2 s after landing", "점프 10 · 점프대에서 가장 높이 날고, 착지하면 1초 동안 +6%": "Jump 10 · Flies highest off kickers, +6% for 1 s after landing", "앞 14m · 좌우 4.5m 안의 선수에게 날아들어 넘어뜨리고 1.5초 동안 +12%. 범위 안에 들어오면 버튼이 빨갛게 켜지고 상대에 🎯 표시가 떠요": "Leap onto a rider within 14 m ahead (4.5 m sideways), knock them down and gain +12% for 1.5 s. The button turns red and a 🎯 marks the target when in range", "사냥 본능": "Hunting instinct", "회전 10 · 앞 선수 뒤 15m 안에 붙으면 최고속도 +3%": "Turn 10 · +3% top speed while within 15 m behind a rider", "안 넘어지고 달리면 45초에 걸쳐 200%까지 커져요. 클수록 최고속도 최대 +10%, 무게 +15%. 넘어지면 키운 만큼의 절반을 잃어요": "Grows up to 200% over 45 s while you stay up: top speed up to +10%, weight +15%. A fall costs half of the growth", "직선에서 엎드려 쭉 가속해요": "Belly-dive for speed on straights", "장애물을 넘고 트릭으로 가속": "Hop obstacles, boost with tricks", "하늘을 날아 숲을 건너뛰어요": "Fly right over the forest", "부딪혀도 안 넘어지고 튕겨요": "Bounces off instead of falling", "뒤에 선물을 떨궈 넘어뜨려요": "Drop gifts to trip riders behind", "나무를 부수며 돌진해요": "Charge through trees", "앞 선수에 줄 걸고 추월": "Rope the rider ahead, then pass", "몸을 키워 눈덩이로 맞혀요": "Grow big, then bowl them over", "앞 선수를 덮쳐 넘어뜨려요": "Pounce on the rider ahead", "앞 선수 뒤 15m 안에 붙으면 바로 슬립스트림 +8%": "Within 15 m behind a rider: instant slipstream +8%", "부딪혀도 휘청이지 않고 튕겨 나가요. 뒤에서 받히면 +12%": "Never wobbles, just bounces off. +12% when hit from behind", "🧊 빙판!": "🧊 Ice!", "⚠️ 크레바스!": "⚠️ Crevasse!", "🔗 링크 복사됨": "🔗 Link copied", "👀 만원 · 관전": "👀 Full · watching", "⛄ 깔아뭉갬!": "⛄ Flattened!", "🤸 착지 부스트": "🤸 Landing boost", "하이 에어": "High air", "🔥 역전 부스트!": "🔥 Comeback boost!", "🚩 깃발 부스트!": "🚩 Flag boost!", "맵마다 2.4~3.6km를 내려가요. 결승선에 먼저 닿으면 1등이에요.": "2.4–3.6 km downhill depending on the map. First across the finish line wins.", "나무·바위·크레바스에 부딪히거나 스킬에 맞으면 엎어졌다가 그 자리에서 다시 일어나요. 선수끼리 부딪히면 넘어지지 않고 휘청해요.": "Hit a tree, rock or crevasse, or get hit by a skill, and you tumble, then get up on the spot. Riders bumping each other only wobble.", "앞 선수 바로 뒤에 붙으면 슬립스트림 +5%. 뒤처지면 스킬이 빨리 차고, 1위와 10초 넘게 벌어지면 한 판에 한 번 🔥 역전 부스트가 붙어요.": "Tuck in behind a rider for +5% slipstream. Trailing riders recharge skills faster, and 10 s+ behind the leader you get one 🔥 comeback boost per race."}, "E": {"방에 있는 사람": "In this room", "한판더!": "Again!", "빨리!": "Hurry!", "ㅋㅋ": "lol", "엎드려서 직선 가속": "Belly-dive down straights", "장애물 넘고 트릭 부스트": "Hop obstacles, trick boost", "날아서 숲·바위 통과": "Fly over trees and rocks", "부딪혀도 안 넘어지고 튕김": "Bounces off, never falls", "뒤에 선물 떨궈 방해": "Drop gifts behind", "나무 부수며 돌진": "Smash through trees", "키운 눈덩이 굴려 공격": "Roll a big snowball", "앞 선수 덮쳐 넘어뜨리기": "Pounce on the rider ahead", "⚠️ 앞을 보고 착지!": "⚠️ Land straight!", "나가기": "Leave", "한 번 더 누르면 나가기": "Tap again to leave", "모두 로비로": "Everyone to lobby", "🏁 끝까지 달리면 로비로": "🏁 Finish, then lobby", "봇": "Bots", "맵": "Map", "방": "Room", "추격": "Chase", "출발": "Start", "점프": "Jump", "초": "s", "결승 FINISH": "FINISH", "위": "", "평창": "Pyeongchang", "니세코": "Niseko", "체르마트": "Zermatt", "휘슬러": "Whistler", "로비": "Lobby", "라이더": "Rider", "속도": "Speed", "개": "", "버튼": "Button", "랜덤": "Random", "셔플": "Shuffle", "스노우": "Snow", "캐릭터": "Characters", "모두 섞기": "Shuffle all", "👑 방장": "👑 Host", "🎲 랜덤 모드": "🎲 Random mode", "왼쪽 화면 꾹": "Hold left side", "오른쪽 화면 꾹": "Hold right side", "왼쪽으로 꺾기": "to turn left", "오른쪽으로 꺾기": "to turn right", "점프 중에 누르면 회전 트릭 ✨": "Hold in the air to spin a trick ✨", "직선": "Straights", "급커브": "Sharp turns", "트릭": "Tricks", "숲": "Forests", "몸싸움": "Bumping", "평지": "Flats", "방해": "Sabotage", "점프대": "Kickers", "몸집": "Size", "회복": "Recovery", "최고속도": "Top speed", "회전": "Turning", "무게": "Weight", "역전": "Comeback", "새 버전이 나왔어요. 업데이트해 주세요": "A new version is out. Please update.", "새로고침": "Reload", "확인": "OK", "설정": "Settings", "개인정보처리방침": "Privacy policy", "문의하기": "Contact", "🙈 숨기기": "🙈 Hide", "🙉 다시 보기": "🙉 Show again", "🚩 신고": "🚩 Report", "🙈 이름을 숨겼어요": "🙈 Name hidden", "🙉 이름을 다시 보여요": "🙉 Name shown", "친구 초대": "Invite friends", "· 방": "· Room", "이름": "Name", "시작!": "Start!", "🔍 이름": "🔍 Name", "+ 방 만들기": "+ New room", "방 만들기": "New room", "🤖 연습": "🤖 Practice", "봇 연습": "Practice", "열린 방": "Open rooms", "↻ 자동 새로고침": "↻ Live", "연결 중…": "Connecting…", "다시 연결 중…": "Reconnecting…", "오프라인": "Offline", "광고": "AD", "🔒 비공개 방은 이름을 아는 사람만": "🔒 Private rooms need the exact name", "방 목록으로": "Back to rooms", "경주 중": "Racing", "끝나면 같이 출발": "You're in next", "이전 맵": "Previous map", "다음 맵": "Next map", "봇 수": "Bots", "출발!": "Go!", "👑 방장이 출발": "👑 Host starts", "⏳ 다음 판에 출발": "⏳ Next race", "뒤로": "Back", "내 기록": "My records", "내 기록 ›": "Records ›", "맵별 최고 기록": "Best times", "자주 탄": "Most used", "판": "Races", "🥇 1등": "🥇 Wins", "🏆 3등 안": "🏆 Top 3", "얼굴 바꾸기 ›": "Change face ›", "기록 삭제": "Delete my records", "계정 삭제": "Delete account", "로그아웃": "Log out", "한 번 더 누르면 모두 지워져요": "Tap again to erase everything", "🗑️ 모두 지웠어요": "🗑️ All erased", "📡 연결을 확인해 주세요": "📡 Check your connection", "내 얼굴": "My face", "저장": "Save", "가 글자": "A Letter", "😀 이모티콘": "😀 Emoji", "🧑 아바타": "🧑 Avatar", "📷 사진": "📷 Photo", "이름 첫 글자로 보여요": "Shows the first letter of your name", "카카오 프로필 사진으로 보여요": "Shows your Kakao profile photo", "머리": "Hair", "머리색": "Colour", "피부": "Skin", "배경": "Back", "없음": "None", "아직 열린 방이 없어요": "No open rooms yet", "방을 찾는 중…": "Looking for rooms…", "들어가기": "Join", "만들기": "Create", "꽉 참": "Full", "🙈 숨겼어요": "🙈 Hidden", "🙉 다시 보여요": "🙉 Shown again", "🌐 공개": "🌐 Public", "🔒 비공개": "🔒 Private", "한글·영어·숫자만 쓸 수 있어요": "Letters and numbers only", "2자 이상 적어 주세요": "At least 2 characters", "다른 이름으로 해 주세요": "Please pick another name", "🚫 다른 이름으로 해 주세요": "🚫 Pick another name", "✏️ 이름을 적어 주세요": "✏️ Enter a name", "꽉 찬 방이에요": "This room is full", "😢 꽉 찬 방이에요": "😢 Room is full", "이미 있는 방이에요 → 들어가기": "Room exists → Join", "🔒 4자 이상이면 더 안전해요": "🔒 4+ characters is safer", "✅ 쓸 수 있어요": "✅ Available", "🔍 이름으로 들어가기": "🔍 Join by name", "방 이름": "Room name", "✅ 찾았어요": "✅ Found it", "방 이름을 똑같이 적어 주세요": "Type the exact room name", "그런 방이 없어요": "No such room", "이름 바꾸기": "Change name", "소리": "Sound", "언어": "Language", "프로필 사진 보이기": "Show profile photos", "켜짐": "On", "꺼짐": "Off", "☁️ 로그인하면 기록·프로필 사진 유지": "☁️ Log in to keep your records", "카카오": "Kakao", "💬 카카오로 로그인됨": "💬 Kakao account", "Google로 로그인됨": "Google account", "Apple로 로그인됨": "Apple account", "☁️ 로그인했어요": "☁️ Logged in", "📡 로그인하지 못했어요": "📡 Login failed", "🎲 랜덤": "🎲 Random", "방을 만들어 친구에게 🔗 링크를 보내거나, 열린 방에 들어가요.": "Make a room and send the 🔗 link, or join an open one.", "⏳": "⏳", "광고 동의": "Ad choices"}, "R": [["^앱 ([\\d.]+)( / .*)$", "App $1$2"], ["^([\\d.]+)초$", "$1s"], ["^(\\d+)판$", "$1 races"], ["^머리 (\\d)$", "Hair $1"], ["^머리색 (\\d)$", "Hair colour $1"], ["^피부 (\\d)$", "Skin $1"], ["^배경 (\\d)$", "Background $1"], ["^최대 (\\d+)$", "Max $1"], ["^(\\d+)명$", "$1"], ["^· 봇 (\\d+) · (.*?)( 꽉 참)?$", "· bots $1 · $2$3"], ["^🤖 봇 (\\d+)$", "🤖 Bot $1"], ["^(.*) \\(나\\)$", "$1 (me)"], ["↘ 오른쪽 아래 버튼을 누르면 발동 · 쿨 (\\d+)초", "↘ Tap the bottom-right button · $1 s cooldown"], ["^(\\d+)등으로 완주!$", "Finished #$1!"], ["^(\\d+)위$", "#$1"], ["^(\\d+)위 (.*)$", "#$1 $2"], ["^(\\d+)명$", "$1"], ["(\\d+)번", "$1"], ["(\\d+(?:\\.\\d+)?)m 남음", "$1 m left"], ["^(.*)님이 먼저 골랐어요$", "$1 picked this first"], ["^(.*)님이 맵·봇·출발을 정해요$", "$1 picks the map, bots and start"], ["버튼 · 쿨 (\\d+)초", "Button · $1 s cooldown"], ["· (\\d+)개", "· $1 uses"], ["(\\d+\\.\\d+)초", "$1 s"], ["^🔒 (.*?)(?:이\\(가\\)|이|가) 선택함$", "🔒 $1 took it"]]};
 const HAN=/[ㄱ-힝]/;
 const SUBK=Object.keys(I18N.S).sort((a,b)=>b.length-a.length),RXS=I18N.R.map(([p,r])=>[new RegExp(p,'g'),r]);
 function tr(s){if(LANG==='ko'||!s||!HAN.test(s))return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);let t=m[2];
   if(I18N.E[t]!=null)return m[1]+I18N.E[t]+m[3];for(const[re,r]of RXS)t=t.replace(re,r);
   if(HAN.test(t))for(const k of SUBK)if(t.includes(k)){t=t.split(k).join(I18N.S[k]);if(!HAN.test(t))break}
   if(HAN.test(t)&&I18N.E[t.trim()]!=null)t=I18N.E[t.trim()];return m[1]+t+m[3]}
-function trNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}return}
-  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;for(const a of['placeholder','aria-label','title'])if(n.hasAttribute&&n.hasAttribute(a)&&HAN.test(n.getAttribute(a)))n.setAttribute(a,tr(n.getAttribute(a)));
+function trNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest('[data-raw]'))){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}return}
+  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.hasAttribute('data-raw'))return;for(const a of['placeholder','aria-label','title'])if(n.hasAttribute&&n.hasAttribute(a)&&HAN.test(n.getAttribute(a)))n.setAttribute(a,tr(n.getAttribute(a)));
   for(const c of n.childNodes)trNode(c)}
 if(LANG==='en'){document.documentElement.lang='en';document.title=tr(document.title);document.documentElement.style.setProperty('--rmshort',"'  🎲 revealed at the start'");document.documentElement.style.setProperty('--rmtxt',"'🎲 Random mode · Your character and map are revealed at the start'");trNode(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else for(const n of m.addedNodes)trNode(n)}}).observe(document.body,{subtree:true,childList:true,characterData:true})}
-{const b=document.createElement('button');b.id='langBtn';b.type='button';b.textContent=LANG==='ko'?'EN':'한국어';b.setAttribute('aria-label',LANG==='ko'?'Switch to English':'한국어로 바꾸기');
-  b.onclick=()=>{try{localStorage.setItem('sb_lang',LANG==='ko'?'en':'ko')}catch(e){}location.reload()};document.querySelector('.top').append(b)}
+function swLang(){try{localStorage.setItem('sb_lang',LANG==='ko'?'en':'ko')}catch(e){}location.reload()}
+{const b=$('langBtn');b.textContent=LANG==='ko'?'EN':'KO';b.setAttribute('aria-label',LANG==='ko'?'Switch to English':'한국어로 바꾸기');b.onclick=swLang}
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
@@ -1225,20 +1234,39 @@ function poseAvatar(a,x,d,lean,crashT,spin,blink,time,yAbs,trick){const gy=H(x,d
   a.body.visible=!blink||Math.sin(time*30)>0}
 
 // ================= STATE =================
+const CE=['🐧','🐻‍❄️','🦌','🦭','🎅','🐻','🐕','⛄','🐆'];
+const MAPORD=['pyeongchang','niseko','zermatt','whistler','random'],MAPIC={pyeongchang:'🌲',niseko:'🌨️',zermatt:'🏔️',whistler:'☁️'},MAPCOL={pyeongchang:['#2f7d4f','#4f9a6c'],niseko:['#4a70a8','#6c8fbf'],zermatt:['#7a5a3a','#9c7a58'],whistler:['#2f7a88','#4f9aa8'],random:['#a87400','#c9942a']};
+const mk=(t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;if(t==='button')e.type='button';return e};
+const raw=e=>{e.dataset.raw='';return e};// data-raw = written by a person, never translate
+let screen='',prac=false,wantRoom=null,raceT0=0,roomPub=0;
 const myId=Math.random().toString(36).slice(2,10);
 const me={n:store.get('sb3_n',''),ch:store.get('sb3_c',0),cam:'chase',pk:Date.now()};
 const P1={x:0,vx:0,d:0,v:0,crash:0,spin:1,inv:0,hits:0};
 let RM=false;let nBots=clamp(store.get('sb3_nb',3)|0,0,8);let state='lobby',rid='',cdT=0,t0=0,fin=0,steer=0,myAv=null,slot=0,bots=[],ready=false;
-const clean=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,16);
-const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
-const setHash=c=>{try{history.replaceState(null,'',location.pathname+location.search+'#'+c)}catch(_){}};
-let code=clean(location.hash.slice(1))||newCode();setHash(code);
-$('nm').value=me.n;$('rc').value=code;
+// room names: Korean, letters, digits (old 1.0 codes may hold '-'); the same name in any case is the same room
+const cleanName=s=>{s=String(s||'');try{s=s.normalize('NFC')}catch(e){}return s.replace(/[^0-9A-Za-zㄱ-ㅎㅏ-ㅣ가-힣-]/g,'').slice(0,16)},roomKey=s=>String(s||'').toLowerCase(),dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+const setHash=c=>{try{const q=new URLSearchParams(location.search);q.delete('r');const t=q.toString();history.replaceState(null,'',location.pathname+(t?'?'+t:'')+(c?'#'+encodeURIComponent(c):''))}catch(_){}};
+let code='',chan=null;
 
+// nickname filter word lists — English from LDNOOBW (CC BY 4.0, github.com/LDNOOBW), Korean: LDNOOBW ko + common variants
+const BAD_KO='ㅂㅅ ㅄ ㅅㄲ ㅅㅂ ㅆㅂ ㅈㄹ 강간 개년 개새 개새끼 개색 개세끼 개쌔 개자식 개좆 걸레 계집년 근친 급식충 김치녀 깜둥 꺼져 느금 니기미 니미 니애미 닥쳐 돌아이 뒤져 뒤질 뒤질래 등신 딸딸이 때씹 또라이 뙤놈 로리타 맘충 몰카 미친 미친년 미친놈 미친새끼 발정 변태 병쉰 병신 보빨 보지 불알 븅딱 븅신 빙신 빠구리 사까시 새끼 색끼 섀끼 섹스 시발 시벌 시빨 쌍년 쌍놈 쌔끼 썅 쓰발 씨1발 씨바 씨발 씨발놈 씨벌 씨빨 씨팔 씹 씹물 씹빨 씹새끼 씹알 씹창 씹팔 아가리 암캐 애미 애비 야동 엄창 엠창 염병 엿먹 옘병 자위 자지 잡년 정신병 존나 존내 졸라 좃 좃같 종간나 좆 좆같 좆만 좆밥 죽일년 쥐좆 지랄 질싸 짱개 짱깨 쪽바리 창녀 틀딱 포르노 한남충 화냥년 후레아들 후장 흑형 희쭈그리'.split(' '),BAD_L='acrotomophilia anilingus apeshit arsehole asshole assmunch autoerotic babeland babybatter babyjuice ballgag ballgravy ballkicking balllicking ballsack ballsucking bangbros bangbus bareback barelylegal barenaked bastard bastardo bastinado bdsm beaner beaners beastiality beavercleaver beaverlips bestiality biatch bigblack bigbreasts bigknockers bigtits bimbos birdlock bitch bitches blackcock blondeaction blowjob blowyourload bluewaffle blumpkin bollocks bondage boner boob boobs bootycall brownshowers brunetteaction btch bukkake bulldyke bulletvibe bullshit bunghole busty buttcheeks butthole cameltoe camgirl camslut camwhore carpetmuncher cialis circlejerk clit clitoris cloverclamps clusterfuck cocks coons coprolagnia coprophilia cornhole creampie cumming cumshot cumshots cunnilingus cunt darkie daterape deepthroat dendrophilia dildo dingleberries dingleberry dipshit dirtypillows dirtysanchez doggiestyle doggystyle dogstyle dolcett domination dominatrix dommes donkeypunch doubledong dpaction dryhump dumbass eatmyass ecchi ejaculation erotic erotism eunuch faggot fck fecal felch fellatio feltch femdom figging fingerbang fingering fisting footfetish footjob frotting fuck fuckbuttons fuckin fucking fucktards fudgepacker fuk futanari gangbang gaysex genitals giantcock girlon girlontop girlscup girlsgonewild goatcx goatse goddamn gokkun goldenshower goodpoop googirl goregasm grope groupsex gspot handjob hardcore hentai hitler homoerotic honkey hooker horny hotcarl hotchick howtokill howtomurder hugefat humping incest intercourse jackass jackoff jailbait jellydonut jerkoff jigaboo jiggaboo jiggerboo jizz juggs kinbaku kinkster kinky knobbing lemonparty livesex lolita lovemaking makemecome malesquirting masturbate masturbating masturbation menageatrois milf motherfucker moundofvenus mrhands muffdiver muffdiving nambla nawashi negro neonazi nigga nigger nignog nimphomania nipple nipples nsfw nsfwimages nudity nutten nympho nymphomania octopussy omorashi onecuptwogirls oneguyonejar orgasm paedophile panties panty pedobear pedophile pegging penis phonesex phuck pieceofshit pikey pissing pisspig pleasurechest polesmoker ponyplay poontang poopchute porn porno pornography pubes punany pussy queaf queef raghead ragingboner raping rapist rectum retard reversecowgirl rimjob rimming rosypalm rustytrombone sadism santorum schlong scissoring semen sexcam sexual sexuality sexually shavedbeaver shavedpussy shemale shibari shit shitblimp shitty shota shrimping sht skeet slanteye snatch sodomize sodomy spastic splooge sploogemoose spooge spreadlegs spunk strapon strappado stripclub styledoggy sucks suicidegirls sultrywomen swastika taintedlove tastemy teabagging threesome throating thumbzilla tiedup tightwhite titties titty tongueina topless tosser towelhead tranny tribadism tubgirl tushy twat twink twinkie twogirlsonecup undressing upskirt urethraplay urophilia vagina venusmound viagra vibrator violetwand vorarephilia voyeur voyeurweb voyuer vulva wank wetback wetdream whitepower whore worldsex wrappingmen yellowshowers yiffy zoophilia'.split(' '),BAD_S=new Set('anal anus ass bbw butt cock coon cum dick dvda fag fukk guro kike kys mong nazi nude orgy paki poof poon pthc quim rape scat sex sexo sexy slut smut spic stfu suck tit tits wtf xxx yaoi'.split(' '));
+// nickname filter: bad words -> character name; HIDE = people I chose to hide (this room)
+const HIDE=new Set();
+function normN(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFKC')}catch(e){}const lt={'0':'o','1':'i','!':'i','|':'i','3':'e','4':'a','@':'a','5':'s','$':'s','7':'t','8':'b','+':'t'};let o='';for(const c of s)o+=lt[c]||c;return o}
+function isBad(s){const n=normN(s),lat=n.replace(/[^a-z]/g,''),han=String(s||'').replace(/[^ㄱ-ㅎㅏ-ㅣ가-힣]/g,'');
+  if(han&&BAD_KO.some(w=>han.includes(w)))return true;if(!lat)return false;if(BAD_S.has(lat)||n.split(/[^a-z]+/).some(t=>BAD_S.has(t)))return true;
+  const l2=lat.replace(/peacock|hancock|cockatoo|cockpit|dickens|scunthorpe|shitake|shiitake/g,'');return BAD_L.some(w=>l2.includes(w))}
+function shownName(id,raw,ch){return HIDE.has(id)||isBad(raw)?CHARS[ch|0].n:raw}
+function myName(){return me.n&&!isBad(me.n)?me.n:CHARS[me.ch].n}
+// version guard: everyone in a room must speak the same PROTO
+let outdated=false;
+function showUpdate(){if(outdated)return;outdated=true;try{chan&&sb&&sb.removeChannel(chan)}catch(e){}chan=room=null;sb=null;lobShut();for(const o of peers.values())dropAvatar(o.av);peers.clear();
+  const n=$('net');if(n)n.textContent='오프라인 · 봇 연습만 가능';const b=document.createElement('div');b.id='updBox';const d=document.createElement('div'),p=document.createElement('div'),k=document.createElement('button');
+  p.textContent='새 버전이 나왔어요. 업데이트해 주세요';k.type='button';k.textContent=IS_APP?'확인':'새로고침';k.onclick=()=>{if(IS_APP)b.remove();else location.reload()};d.append(p,k);b.append(d);document.body.append(b);try{renderWho()}catch(e){}}
 // ================= NETWORK (Supabase Realtime) =================
 const CF_WS='wss://snow-race.isaachgray.workers.dev';
 // Cloudflare Durable Object relay with the same small API the game used before (channel/on/subscribe/send/track/presenceState)
-function cfClient(base){return{channel(name){return cfChannel(base+'/room/'+encodeURIComponent(String(name).replace(/^slope3d-/,'')))},removeChannel(ch){ch&&ch._close&&ch._close()}}}
+function cfClient(base){return{channel(name,o){return cfChannel(base+'/room/'+encodeURIComponent(name)+'?'+new URLSearchParams({v:PROTO,i:myId,n:name,pub:o.pub?1:0}))},removeChannel(ch){ch&&ch._close&&ch._close()}}}
 function cfChannel(url){const hb={},hp=[];let ws=null,list=[],subCb=null,lastP=null,closed=false,retry=0,pingT=0;
   const ch={on(type,f,cb){if(type==='broadcast')hb[f.event]=cb;else if(type==='presence')hp.push(cb);return ch},
     subscribe(cb){subCb=cb;open();return ch},
@@ -1248,39 +1276,38 @@ function cfChannel(url){const hb={},hp=[];let ws=null,list=[],subCb=null,lastP=n
     _close(){closed=true;clearInterval(pingT);try{ws&&ws.close()}catch(e){}}};
   function open(){if(closed)return;try{ws=new WebSocket(url)}catch(e){again();return}
     ws.onopen=()=>{retry=0;ws.send(lastP?JSON.stringify({t:'track',p:lastP}):'{"t":"hello"}');subCb&&subCb('SUBSCRIBED');clearInterval(pingT);pingT=setInterval(()=>{try{ws.readyState===1&&ws.send('ping')}catch(e){}},25000)};
-    ws.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.t==='b'){const h=hb[m.e];if(h)h({payload:m.p})}else if(m.t==='pres'){list=Array.isArray(m.s)?m.s:[];hp.forEach(f=>f())}};
-    ws.onclose=()=>{clearInterval(pingT);if(closed)return;subCb&&subCb('CHANNEL_ERROR');again()};ws.onerror=()=>{}}
+    ws.onmessage=e=>{if(closed||e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.t==='b'){const h=hb[m.e];if(h)h({payload:m.p})}else if(m.t==='pres'){list=Array.isArray(m.s)?m.s:[];hp.forEach(f=>f())}else if(m.t==='meta')ch.onmeta&&ch.onmeta(m)};
+    ws.onclose=e=>{clearInterval(pingT);if(closed)return;if(e.code===4009){closed=true;ch.onfull&&ch.onfull();return}subCb&&subCb('CHANNEL_ERROR');again()};ws.onerror=()=>{}}
   function again(){if(closed)return;retry++;setTimeout(open,Math.min(8000,400*2**Math.min(retry,4)))}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!closed&&ws&&ws.readyState>1){retry=0;open()}});
   return ch}
 let sb=null,room=null;const peers=new Map();
 function num(v,lo,hi){v=Number(v);return isFinite(v)?clamp(v,lo,hi):0}
-function myState(){return{fx:state==='race'?fxOf(P1):0,rm:RM?1:0,tw:P1.tow>0?P1.towK:(P1.snapT>0?'~'+P1.snapK:0),i:myId,jt:joinT,gw:+(P1.grow||0).toFixed(2),n:me.n||CHARS[me.ch].n,ch:me.ch,pk:me.pk,s:state,r:rid,m:MAP_ID,nb:nBots,b:(state!=='lobby'&&bots.length&&!bots[0].remote)?bots.map(b=>[b.ch,+b.d.toFixed(1),+b.x.toFixed(2),+b.v.toFixed(1),+(b.vx/9).toFixed(2),+b.crash.toFixed(2),+(b.air>0?b.ay-H(b.x,b.d):b.ramp||0).toFixed(2),+(b.trick||0).toFixed(2),b.spin,b.f||0,+(b.grow||0).toFixed(2),fxOf(b),b.crash>0?(b.why||'t'):0]):0,d:+P1.d.toFixed(1),x:+P1.x.toFixed(2),v:+P1.v.toFixed(1),l:+(P1.vx/9).toFixed(2),f:fin,c:+P1.crash.toFixed(2),a:+(P1.air>0?P1.ay-H(P1.x,P1.d):P1.ramp||0).toFixed(2),tk:+(P1.trick||0).toFixed(2),sp:P1.spin,h:P1.hits,cw:P1.crash>0?(P1.why||'t'):0}}
+function myState(){return{pv:PROTO,fx:state==='race'?fxOf(P1):0,rm:RM?1:0,tw:P1.tow>0?P1.towK:(P1.snapT>0?'~'+P1.snapK:0),i:myId,jt:joinT,gw:+(P1.grow||0).toFixed(2),n:myName(),ch:me.ch,pk:me.pk,s:state,r:rid,m:MAP_ID,nb:nBots,b:(state!=='lobby'&&bots.length&&!bots[0].remote)?bots.map(b=>[b.ch,+b.d.toFixed(1),+b.x.toFixed(2),+b.v.toFixed(1),+(b.vx/9).toFixed(2),+b.crash.toFixed(2),+(b.air>0?b.ay-H(b.x,b.d):b.ramp||0).toFixed(2),+(b.trick||0).toFixed(2),b.spin,b.f||0,+(b.grow||0).toFixed(2),fxOf(b),b.crash>0?(b.why||'t'):0]):0,d:+P1.d.toFixed(1),x:+P1.x.toFixed(2),v:+P1.v.toFixed(1),l:+(P1.vx/9).toFixed(2),f:fin,c:+P1.crash.toFixed(2),a:+(P1.air>0?P1.ay-H(P1.x,P1.d):P1.ramp||0).toFixed(2),tk:+(P1.trick||0).toFixed(2),sp:P1.spin,h:P1.hits,cw:P1.crash>0?(P1.why||'t'):0,...(state==='lobby'?{fc:me.fc}:{})}}
 // free plan budget: every send costs 1 + (players-1) receives; keep project under ~80 events/s
 function sendGap(){const n=peers.size+1;return n<=1?2000:n<=5?110:140}
 let lastSend=0,sendQ=0,lastTrack=0,trackT=0;
 function bcast(){if(!room)return;lastSend=performance.now();try{room.send({type:'broadcast',event:'st',payload:myState()})}catch(e){}}
 function track(){if(!room)return;const now=performance.now(),gap=1200;clearTimeout(trackT);
   if(now-lastTrack<gap){trackT=setTimeout(track,gap-(now-lastTrack)+20);return}
-  lastTrack=now;const s=myState();try{room.track({i:s.i,jt:s.jt,n:s.n,ch:s.ch,pk:s.pk,s:s.s,r:s.r,f:s.f})}catch(e){}}
+  lastTrack=now;const s=myState();try{room.track({pv:PROTO,i:s.i,jt:s.jt,n:s.n,ch:s.ch,pk:s.pk,s:s.s,r:s.r,f:s.f,fc:me.fc,m:RM?'':MAP_ID})}catch(e){}}
 // called on any meaningful change: crash, finish, state change, name/char change
 function presence(){if(!room)return;const now=performance.now();if(now-lastSend>=80)bcast();else if(!sendQ)sendQ=setTimeout(()=>{sendQ=0;bcast()},80);track()}
 function upd(s,now){if(!s||typeof s!=='object'||!('s' in s))return;const id=String(s.i||'').slice(0,20);if(!id||id===myId)return;
-  if(state==='lobby'&&s.m&&id===hostId()&&(s.m!==MAP_ID||s.nb!==nBots||!!s.rm!==RM)){cfgSeen=true;applyCfg({m:s.m,nb:s.nb,rm:!!s.rm})}
+  {const pv=num(s.pv,0,999)|0;if(pv!==PROTO){if(pv>PROTO)setTimeout(showUpdate,0);return false}}
+  if(state==='lobby'&&s.m&&'nb' in s&&id===hostId()&&(s.m!==MAP_ID||s.nb!==nBots||!!s.rm!==RM)){cfgSeen=true;applyCfg({m:s.m,nb:s.nb,rm:!!s.rm})}
   if(Array.isArray(s.b)&&String(s.r||'')===rid&&rid){bOwner=id;remoteBots(s.b,now)}
   let o=peers.get(id);const isNew=!o;if(!o){o={x:num(s.x,-500,500),d:num(s.d,-100,FIN+400),crashT:0,c:0,av:null,v:0,l:0,tx:0,td:0,at:now};peers.set(id,o)}
-  o.id=id;{const fx=typeof s.fx==='string'?s.fx.slice(0,1):0;if(fx!==o.fx){o.fx=fx;o.fxT0=now}}if(s.jt)o.jt=num(s.jt,0,1e14);o.grow=num(s.gw,0,1);o.n=String(s.n||'라이더').slice(0,10);o.ch=num(s.ch,0,CHARS.length-1)|0;o.s=String(s.s||'');o.r=String(s.r||'').slice(0,40);o.f=num(s.f,0,1e7);if('pk' in s)o.pk=num(s.pk,0,1e14);if('b' in s)o.bc=Array.isArray(s.b)?s.b.map(a=>Array.isArray(a)?num(a[0],0,CHARS.length-1)|0:-1):null;
+  o.id=id;{const fx=typeof s.fx==='string'?s.fx.slice(0,1):0;if(fx!==o.fx){o.fx=fx;o.fxT0=now}}if(s.jt)o.jt=num(s.jt,0,1e14);o.grow=num(s.gw,0,1);o.ch=num(s.ch,0,CHARS.length-1)|0;o.rn=String(s.n||'라이더').slice(0,10);o.n=shownName(id,o.rn,o.ch);o.s=String(s.s||'');o.r=String(s.r||'').slice(0,40);o.f=num(s.f,0,1e7);if('pk' in s)o.pk=num(s.pk,0,1e14);if('fc' in s||isNew)o.fc=okFace(s.fc);if('b' in s)o.bd=Array.isArray(s.b)?s.b.slice(0,MAXP).filter(Array.isArray).map(a=>[num(a[0],0,CHARS.length-1)|0,num(a[1],-100,FIN+400),a[9]?1:0]):null;if('b' in s)o.bc=Array.isArray(s.b)?s.b.map(a=>Array.isArray(a)?num(a[0],0,CHARS.length-1)|0:-1):null;
   if('d' in s){const c=num(s.c,0,CRASH);if(c>0&&o.c===0)o.crashT=c;o.tw=typeof s.tw==='string'?s.tw.slice(0,48):null;o.cw=typeof s.cw==='string'&&WHY[s.cw.slice(0,1)]?s.cw.slice(0,1):'t';Object.assign(o,{tx:num(s.x,-500,500),td:num(s.d,-100,FIN+400),v:num(s.v,0,40),l:num(s.l,-1.5,1.5),c,sp:s.sp<0?-1:1,a:num(s.a,0,200),tk:num(s.tk,-60,60),h:num(s.h,0,999),at:now});if(isNew){o.x=o.tx;o.d=o.td}}
   return isNew}
 let cfgSeen=false;let joinT=Date.now();
 function hostId(){let b={id:myId,jt:joinT};for(const p of peers.values()){const jt=p.jt||Infinity;if(jt<b.jt||(jt===b.jt&&p.id<b.id))b={id:p.id,jt}}return b.id}
 const isHost=()=>!room||hostId()===myId;
-function renderHost(){const h=isHost();{const t=$('rmTog');if(t){t.disabled=!h;t.classList.toggle('guest',!h)}}[...$('mapSeg').querySelectorAll('button')].forEach(b=>b.disabled=!h&&b.getAttribute('aria-pressed')!=='true');
-  const ba=$('bAll');ba.disabled=!h;ba.textContent=h?'모두 함께 출발':'👑 방장이 출발을 누르면 시작해요';$('lobby').classList.toggle('guest',!h);
-  const hb=$('hostNote');if(hb){const hp=peers.get(hostId());hb.textContent=h?(peers.size?'👑 내가 방장이에요 · 맵·봇·출발을 정해요':''):('👑 방장 '+(hp?hp.n:'')+'님이 맵·봇·출발을 정해요')}}
+function renderHost(){const h=isHost(),ba=$('bAll'),wait=racingNow();ba.disabled=!h||wait;const t=wait?'⏳ 다음 판에 출발':h?'출발!':'👑 방장이 출발';if(ba.dataset.t!==t){ba.dataset.t=t;ba.textContent=t}$('mPrev').disabled=$('mNext').disabled=!h;$('bBot').disabled=!h}
 
 function setRM(v){const was=RM;RM=!!v;document.body.classList.toggle('rm',RM);setTimeout(renderWho,0);if(was&&!RM)showChar(me.ch);markMap();markChars();renderHost()}
-function applyCfg(c){if(c.m&&MAPS[c.m]&&c.m!==MAP_ID)setMap(String(c.m));if(c.nb!=null){nBots=clamp(c.nb|0,0,MAXP-1);store.set('sb3_nb',nBots);renderBots()}if('rm' in c)setRM(c.rm)}
+function applyCfg(c){if(!isHost())mapWant=null;if(c.m&&MAPS[c.m]&&c.m!==MAP_ID)setMap(String(c.m));if(c.nb!=null){nBots=clamp(c.nb|0,0,MAXP-1);store.set('sb3_nb',nBots);renderWho()}if('rm' in c)setRM(c.rm)}
 function sendCfg(){if(!isHost())return;cfgSeen=true;try{room&&room.send({type:'broadcast',event:'cfg',payload:{m:MAP_ID,nb:nBots,rm:RM?1:0,from:myId}})}catch(e){}bcast()}
 function remoteBots(arr,now){arr.slice(0,MAXP).forEach((a,i)=>{if(!Array.isArray(a))return;let b=bots[i];const ci=num(a[0],0,CHARS.length-1)|0;
   if(!b||!b.remote||b.ch!==ci){if(b)dropAvatar(b.av);b={id:'rb'+i,remote:1,n:CHARS[ci].n+' 봇',ch:ci,x:num(a[2],-500,500),d:num(a[1],-100,FIN+400),vx:0,v:0,crash:0,inv:0,spin:1,f:0,av:makeAvatar(ci)};bots[i]=b}
@@ -1291,11 +1318,13 @@ function onSync(){if(!room)return;let st={};try{st=room.presenceState()}catch(e)
   for(const k in st)for(const m of st[k]||[]){const id=String(m.i||'').slice(0,20);if(!id||id===myId)continue;seen.add(id);if(upd(m,now))added=true}
   for(const[id,o]of peers)if(!seen.has(id)){dropAvatar(o.av);peers.delete(id)}
   if(added)bcast();netText();renderWho()}
-function netText(){markChars();fixChar0();const n=$('net');n.textContent='';const b=document.createElement('b');b.textContent='#'+code;n.append(room?'방 ':'오프라인 · ',b,room?` · ${peers.size+1}명 접속`:'')}
-async function joinRoom(){if(!sb)return;try{room&&sb.removeChannel(room)}catch(e){}room=null;for(const o of peers.values())dropAvatar(o.av);peers.clear();netText();
-  const ch=sb.channel('slope3d-'+code,{config:{broadcast:{self:false},presence:{key:myId}}});
+function netText(){markChars();fixChar0();$('rName').textContent=prac?tr('봇 연습'):code;$('rPub').hidden=prac;$('rPub').textContent=roomPub?'🌐':'🔒';$('bInv').hidden=prac;$('wQ').style.visibility=prac?'hidden':'';$('net').textContent=prac||room?'':sb?'연결 중…':'오프라인'}
+function joinRoom(){HIDE.clear();netText();if(!sb||outdated)return;
+  const ch=chan=sb.channel(code,{pub:roomPub});
+  ch.onmeta=m=>{const n=cleanName(m.n);if(n)code=n;roomPub=m.pub?1:0;const el=num(m.el,-1,36000);raceT0=el<0?0:performance.now()-el*1000;netText()};
+  ch.onfull=()=>{if(chan!==ch)return;leaveRoom();go('rooms');toast('😢 꽉 찬 방이에요')};
   ch.on('broadcast',{event:'st'},m=>{const nw=upd(m&&m.payload,performance.now());if(nw)netText();if(nw||state==='lobby')lobbyDirty()})
-    .on('broadcast',{event:'go'},m=>{const d=m&&m.payload;const r=d&&String(d.rid||'').slice(0,40);if(r&&(state==='lobby'||state==='done')&&(!d.host||d.host===hostId())){if(d.m)setMap(String(d.m));startRace(r,false,false,d)}})
+    .on('broadcast',{event:'go'},m=>{const d=m&&m.payload;const r=d&&String(d.rid||'').slice(0,40);if(r&&(state==='lobby'||state==='done')&&(!d.host||d.host===hostId())){if(d.m)setMap(String(d.m));startRace(r,d)}})
     .on('broadcast',{event:'hit'},m=>{const h=m&&m.payload;if(!h||h.r!==rid||!rid)return;const hw=typeof h.w==='string'?h.w.slice(0,2):'',hn=typeof h.n==='string'?h.n.slice(0,14):'';if(h.t===myId){if(h.k==='s')slowHit(P1,hn);else crash(P1,Math.random()<.5?-1:1,hw,hn)}else if(h.b!=null){const b=bots[h.b|0];if(b&&!b.remote){if(h.k==='s')slowHit(b,hn);else crash(b,1,hw,hn)}}})
     .on('broadcast',{event:'ball'},m=>{const g=m&&m.payload;if(g&&g.rid===rid&&rid){const r0=num(g.r,.5,2);BALLS.push({x:num(g.x,-500,500),d:num(g.d,-100,3000),v:num(g.v,0,80),vmax:num(g.vm,0,90),r0,r:r0,dist:0,t:0,own:null,loc:false,hit:{}});if(BALLS.length>10)BALLS.shift()}})
     .on('broadcast',{event:'gift'},m=>{const g=m&&m.payload;if(g&&g.r===rid&&rid)addGift(num(g.x,-500,500),num(g.d,-100,3000),null,typeof g.o==='string'?g.o.slice(0,20):'')})
@@ -1305,8 +1334,8 @@ async function joinRoom(){if(!sb)return;try{room&&sb.removeChannel(room)}catch(e
     .on('broadcast',{event:'say'},m=>{const g=m&&m.payload;if(g&&typeof g.id==='string'&&g.id!==myId){const k=g.k|0;if(k>=0&&k<4)showSay(g.id,k)}})
     .on('broadcast',{event:'cfg'},m=>{const c=m&&m.payload;if(c&&state==='lobby'&&(!c.from||c.from===hostId())){cfgSeen=true;applyCfg(c)}})
     .on('presence',{event:'sync'},onSync)
-    .subscribe(s=>{if(s==='SUBSCRIBED'){room=ch;lastTrack=0;track();bcast();netText()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('net').textContent='연결 재시도 중…'}})}
-(()=>{try{sb=window.WebSocket&&cfClient(CF_WS)}catch(e){}if(!sb){$('net').textContent='오프라인 · 봇 연습만 가능';return}joinRoom()})();
+    .subscribe(s=>{if(chan!==ch)return;if(s==='SUBSCRIBED'){room=ch;lastTrack=0;track();bcast();netText()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('net').textContent='다시 연결 중…'}})}
+try{sb=window.WebSocket&&cfClient(CF_WS)}catch(e){}
 let tok=2,tokT=performance.now(),sentL=0,sentC=0,sentA=0;
 setInterval(()=>{if(!(state==='race'||state==='count'||state==='done'))return;const now=performance.now(),g=sendGap();tok=Math.min(3,tok+(now-tokT)/g);tokT=now;
   const l=P1.vx/9,ev=Math.abs(l-sentL)>.35||(P1.crash>0)!==(sentC>0)||(P1.air>0)!==(sentA>0);
@@ -1315,8 +1344,7 @@ setInterval(()=>{if(state==='lobby'&&performance.now()-lastSend>=8000)bcast()},1
 
 // ================= LOBBY UI =================
 const chars=$('chars');
-CHARS.forEach((c,i)=>{const b=document.createElement('button'),sw=document.createElement('i'),t=document.createElement('span');sw.style.background=c.col;t.textContent=c.n;b.append(sw,t);b.setAttribute('aria-pressed',i===me.ch);b.onclick=()=>pickChar(i);chars.append(b)});
-$('rmTog').onclick=()=>{if(!ready||!isHost())return;setRM(!RM);sendCfg()};
+CHARS.forEach((c,i)=>{const b=document.createElement('button'),t=document.createElement('span');b.type='button';t.textContent=CE[i];b.setAttribute('aria-label',c.n);b.append(t);b.setAttribute('aria-pressed',i===me.ch);b.onclick=()=>pickChar(i);chars.append(b)});
 function takenBy(i){for(const p of peers.values())if(p.ch===i&&(p.s==='lobby'||(p.r&&p.r===rid)||p.s==='race'||p.s==='count'))return p;return null}
 function fixChar(){if(!ready)return;if(Date.now()<shufUntil)return markChars();const p=takenBy(me.ch);if(p&&((p.pk||0)<me.pk||((p.pk||0)===me.pk&&p.id<myId))){const free=[...CHARS.keys()].find(k=>!takenBy(k));if(free!=null&&free!==me.ch){pickChar(free,true);toast('🔒 '+p.n+josa(p.n)+' 선택함')}}markChars()}
 let shufUntil=0;
@@ -1325,21 +1353,15 @@ function shuffleAll(){if(!isHost()||state!=='lobby'||RM)return;const ids=[myId,.
   try{room&&room.send({type:'broadcast',event:'shuf',payload:{a:best,from:myId}})}catch(e){}applyShuf(best)}
 function applyShuf(a){shufUntil=Date.now()+8000;for(const[id,ch]of Object.entries(a)){const p=peers.get(id);if(p)p.ch=ch}if(a[myId]!=null&&a[myId]!==me.ch){pickChar(a[myId],true);toast('🔀 '+CHARS[a[myId]].n+'!',true)}else markChars();renderWho()}
 function peekChar(i){window.__peek=i;showChar(i);[...$('chars').children].slice(0,CHARS.length).forEach((x,j)=>x.classList.toggle('peek',j===i))}
-function markChars(){const chars=$('chars');if(!chars)return;[...chars.children].slice(0,CHARS.length).forEach((x,j)=>{const p=!RM&&j!==me.ch&&takenBy(j);x.disabled=!!p;x.title=p?p.n+' 선택 중':'';if(!RM)x.classList.remove('peek')})}
+function markChars(){const chars=$('chars');if(!chars)return;[...chars.children].slice(0,CHARS.length).forEach((x,j)=>{const p=!RM&&j!==me.ch&&takenBy(j);x.disabled=!!p;const k=p?p.id+'|'+p.n+'|'+p.fc+'|'+HIDE.has(p.id):'';if(x.dataset.k!==k){x.dataset.k=k;const o=x.querySelector('.fc');if(o)o.remove();if(p)x.append(pFace(p,20))}if(!RM)x.classList.remove('peek')})}
 function pickChar(i,force){if(!force&&RM){peekChar(i);return}if(!force&&takenBy(i))return;if(i!==me.ch)me.pk=Date.now();me.ch=i;P1.ch=i;store.set('sb3_c',i);[...chars.children].slice(0,CHARS.length).forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if(myAv){dropAvatar(myAv);myAv=makeAvatar(i)}showChar(i);presence();renderWho()}
-function showChar(i){const c=CHARS[i];$('pName').textContent=c.n;$('pRole').textContent=c.role;
-  {const u=$('pUD');u.textContent='';for(const[e,w]of[['👍 ',c.up],['👎 ',c.dn]]){const a=document.createElement('span'),b=document.createElement('span');b.textContent=w;a.append(e,b);u.append(a)}}$('pLine').textContent=c.line;
-  const pb=$('pBars');pb.textContent='';c.s.forEach((v,k)=>{const d=document.createElement('div'),a=document.createElement('span'),n=document.createElement('b'),b=document.createElement('s'),u=document.createElement('u');a.textContent=LANG==='en'?['Spd','Acc','Trn','Wt','Jmp','Rec'][k]:STATS[k].replace('최고속도','속도');n.textContent=v;u.style.width=v*10+'%';u.style.background=v>=9?'#e2412b':'#4b6172';b.append(u);d.append(a,n,b);pb.append(d)});
-  {const ch=$('pChips'),tip=$('pTip');ch.textContent='';tip.hidden=true;const en=LANG==='en';
-   const mk=(ic,nm,tag,cls,desc)=>{const b=document.createElement('button');b.type='button';b.className='chip '+cls;const n=document.createElement('span'),t=document.createElement('span');n.textContent=nm;t.textContent=tag;b.append(ic+' ',n,' ',t);b.setAttribute('aria-expanded','false');
-     b.onclick=e=>{e.stopPropagation();const was=b.getAttribute('aria-expanded')==='true';[...ch.children].forEach(x=>x.setAttribute('aria-expanded','false'));clearTimeout(window.__tipT);if(was){tip.hidden=true;return}
-       b.setAttribute('aria-expanded','true');tip.textContent=desc;tip.hidden=false;tip.style.top=(ch.offsetTop+ch.offsetHeight+6)+'px';window.__tipT=setTimeout(()=>{tip.hidden=true;b.setAttribute('aria-expanded','false')},2500)};ch.append(b)};
-   const k=c.sk;mk(k.ic,k.nm,k.cd+(en?'s':'초'),'a',k.desc);if(c.pas)mk(c.pas.ic,c.pas.nm,'자동','p',c.pas.desc)}
+function showChar(i){const c=CHARS[i];$('pName').textContent=c.n;$('pLine').textContent=c.line;
+  const B=$('pBars');B.textContent='';for(const k of[0,1,2,4,5]){const d=mk('div'),a=mk('span','',LANG==='en'?['Spd','Acc','Trn','','Jmp','Rec'][k]:STATS[k].replace('최고속도','속도')),n=Math.round(c.s[k]/2);d.append(a);for(let j=0;j<5;j++)d.append(mk('i',j<n?'on':''));B.append(d)}
   pv.set(i)}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest||e.target.closest('.chip'))return;const t=$('pTip');if(t&&!t.hidden){t.hidden=true;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-expanded','false'))}});
+
 // 360 preview in the lobby
-const pv=(()=>{const box=$('pvBox'),c=$('pv'),r=new T.WebGLRenderer({canvas:c,antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
-  const sc=new T.Scene();sc.background=new T.Color('#e3ecf4');sc.add(new T.HemisphereLight('#ffffff','#b9c8d8',.8));const l=new T.DirectionalLight('#ffffff',.75);l.position.set(-3,6,4);sc.add(l);
+const pv=(()=>{const box=$('pvBox'),c=$('pv'),r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  const sc=new T.Scene();sc.add(new T.HemisphereLight('#ffffff','#b9c8d8',.8));const l=new T.DirectionalLight('#ffffff',.75);l.position.set(-3,6,4);sc.add(l);
   const ped=new T.Mesh(new T.CylinderGeometry(1.25,1.35,.12,40),new T.MeshLambertMaterial({color:'#ffffff'}));ped.position.y=-.06;sc.add(ped);
   const ring=new T.Mesh(new T.TorusGeometry(1.3,.025,6,48),new T.MeshBasicMaterial({color:'#e2412b'}));ring.rotation.x=-PI/2;ring.position.y=.01;sc.add(ring);
   const cam=new T.PerspectiveCamera(34,1,.1,50),hold=new T.Group();sc.add(hold);let mesh=null,yaw=.6,pitch=.25,auto=0,drag=null;
@@ -1348,46 +1370,58 @@ const pv=(()=>{const box=$('pvBox'),c=$('pv'),r=new T.WebGLRenderer({canvas:c,an
   box.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=clamp(drag[3]+(e.clientY-drag[1])*.006,-.1,.9);auto=2.5});
   const end=()=>{drag=null};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
   return{set(i){if(mesh)hold.remove(mesh);mesh=modelOf(i).clone(true);hold.add(mesh);mesh.userData.spin=false},
-    draw(dt,t){if(!mesh)return;if(auto>0)auto-=dt;else yaw+=dt*.6;if(mesh.userData.spin)mesh.rotation.y=t*.6;const R0=4.2;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*R0,.85+Math.sin(pitch)*R0,Math.cos(yaw)*Math.cos(pitch)*R0);cam.lookAt(0,.75,0);r.render(sc,cam)}}})();
+    draw(dt,t){if(!mesh)return;if(auto>0)auto-=dt;else yaw+=dt*.6;if(mesh.userData.spin)mesh.rotation.y=t*.6;const R0=cam.aspect<1.3?5.4:4.7;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*R0,.85+Math.sin(pitch)*R0,Math.cos(yaw)*Math.cos(pitch)*R0);cam.lookAt(0,.95,0);r.render(sc,cam)}}})();
 const camNames={high:'높게',chase:'추격',pov:'1인칭'};
-function setCam(c){c='chase';me.cam=c;store.set('sb4_cam',c);[...$('camSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('camBtn').textContent='카메라: '+camNames[c]}
-$('camSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCam(b.dataset.c)});
+function setCam(c){c='chase';me.cam=c;store.set('sb4_cam',c);$('camBtn').textContent='카메라: '+camNames[c]}
 $('camBtn').onclick=e=>{e.stopPropagation();const o=['high','chase'];setCam(o[(o.indexOf(me.cam)+1)%2])};
 $('camBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 setCam(me.cam);
-$('nm').addEventListener('input',e=>{me.n=e.target.value.trim().slice(0,10);store.set('sb3_n',me.n);presence();renderWho()});
-$('rc').addEventListener('change',e=>{const c=clean(e.target.value)||newCode();e.target.value=c;if(c!==code){code=c;setHash(c);joinRoom()}});
-addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1));if(c&&c!==code){code=c;$('rc').value=c;joinRoom()}});
-const sLabel={lobby:'로비',count:'출발 준비',race:'질주 중',done:'완주',spec:'관전'};
 function liveRacers(){return[...peers.values()].filter(p=>(p.s==='race'||p.s==='count')&&p.r)}
-function renderWho(){if($('nBot'))renderBots();else renderPeople();const w=$('who');w.textContent='';const rows=[{n:(me.n||CHARS[me.ch].n)+' (나)',ch:me.ch,s:state},...peers.values()];
-  for(const p of rows){const d=document.createElement('div'),i=document.createElement('i'),s=document.createElement('span'),em=document.createElement('em');const rmw=RM&&state==='lobby';i.style.background=rmw?'#f0c64a':CHARS[p.ch].col;s.textContent=`${(p.id||myId)===hostId()&&room?'👑 ':''}${rmw&&p===rows[0]&&!me.n?'나':p.n}${rmw?' · 🎲':' · '+CHARS[p.ch].n}`;em.textContent=sLabel[p.s]||'';d.append(i,s,em);w.append(d)}
-  $('cnt').textContent=`${rows.length}명`;const live=liveRacers(),byRid={},byB={};for(const p of live){byRid[p.r]=(byRid[p.r]||0)+1;byB[p.r]=Math.max(byB[p.r]||0,(p.bc||[]).length)}for(const k in byRid)byRid[k]+=byB[k]||0;const top=Object.entries(byRid).sort((a,b)=>b[1]-a[1])[0];
-  const bj=$('bJoin');bj.hidden=!top||state!=='lobby';if(top){bj.textContent=top[1]>=MAXP?`진행 중인 레이스 꽉 참 (${top[1]}/${MAXP})`:`진행 중인 레이스 참가 (${top[1]}/${MAXP})`;bj.disabled=top[1]>=MAXP;bj.dataset.r=top[0]}}
-function goMap_unused(id,follow){if(!follow&&room){try{room.send({type:'broadcast',event:'map',payload:{m:id}})}catch(e){}}store.set('sb3_map',id);const q=new URLSearchParams(location.search);if(id==='snow')q.delete('map');else q.set('map',id);q.delete('v');setTimeout(()=>location.replace(location.pathname+(q.toString()?'?'+q:'')+location.hash),follow?0:250)}
-$('mapSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.m||!ready||!isHost())return;if(b.dataset.m==='random'){setRM(!RM);sendCfg();return}if(RM)setRM(false);if(b.dataset.m!==MAP_ID)setMap(b.dataset.m);else setRM(false);sendCfg()});
+function renderWho(){$('nBot').textContent=Math.min(nBots,Math.max(0,MAXP-humans()));renderHost();renderPeople()}
+let mapWant=null,mapT=0;
+const curMap=()=>mapWant||(RM?'random':MAP_ID);
+function stepMap(k){if(!isHost()||!ready)return;mapWant=MAPORD[(MAPORD.indexOf(curMap())+k+MAPORD.length)%MAPORD.length];markMap();clearTimeout(mapT);mapT=setTimeout(flushMap,350)}
+function flushMap(){clearTimeout(mapT);const m=mapWant;mapWant=null;if(!m)return;if(m==='random'){if(!RM)setRM(true)}else{if(RM)setRM(false);if(m!==MAP_ID)setMap(m)}markMap();sendCfg();presence()}
+$('mPrev').onclick=()=>stepMap(-1);$('mNext').onclick=()=>stepMap(1);
 function humans(){return 1+[...peers.values()].filter(p=>p.s==='lobby').length}
 // ---- lobby v3: people box + quick words ----
-function botOrder(){let h=2166136261;for(const ch of String(code||''))h=Math.imul(h^ch.charCodeAt(0),16777619);const a=[...CHARS.keys()];for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function botOrder(){let h=2166136261;for(const ch of roomKey(code))h=Math.imul(h^ch.charCodeAt(0),16777619);const a=[...CHARS.keys()];for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function botChars(){const used=new Set([me.ch,...[...peers.values()].filter(p=>p.s==='lobby').map(p=>p.ch)]);const nb=Math.min(nBots,Math.max(0,MAXP-humans()));return botOrder().filter(i=>!used.has(i)).slice(0,nb)}
 const QW=['👋','ㅋㅋ','한판더!','빨리!'],SAY=new Map();let sayLast=0;
-function renderPeople(){const L=$('wList');if(!L)return;const rmw=RM&&state==='lobby';
-  const hum=[{id:myId,n:(me.n||CHARS[me.ch].n)+' (나)',ch:me.ch,s:state,jt:joinT},...[...peers.values()].map(p=>({id:p.id,n:p.n,ch:p.ch,s:p.s,jt:p.jt||Infinity}))].sort((a,b)=>a.jt-b.jt||(a.id<b.id?-1:1));
-  const bc=(state==='lobby'?botChars():[]).slice(0,Math.max(0,MAXP-hum.length)),rows=[...hum.map(h=>({id:h.id,n:(room&&h.id===hostId()?'👑 ':'')+h.n,col:rmw?'#f0c64a':CHARS[h.ch].col,st:(h.s==='race'||h.s==='count'||h.s==='done')?'🏁':''})),...bc.map((c,i)=>({bot:1,n:'🤖 봇 '+(i+1),col:CHARS[c].col}))].slice(0,MAXP);
-  L.textContent='';for(const r of rows){const d=document.createElement('div'),i=document.createElement('i'),b=document.createElement('b');i.style.background=r.col;b.textContent=r.n;d.append(i,b);if(r.bot)d.className='bot';
-    if(r.st){const t=document.createElement('span');t.className='st';t.textContent=r.st;d.append(t)}const sy=r.id&&SAY.get(r.id);if(sy){const t=document.createElement('span');t.className='say';t.textContent=sy.t;d.append(t)}L.append(d)}
-  $('wN').textContent=hum.length+'명';$('wSub').textContent='· 봇 '+bc.length+' · 👥 '+Math.min(MAXP,hum.length+bc.length)+'/'+MAXP+(hum.length+bc.length>=MAXP?' 꽉 참':'')}
+const pFace=(p,size,badge)=>HIDE.has(p.id)?botFace(p.ch,size):faceEl(p.fc,p.n,size,p.me?'me':'',badge);
+function renderPeople(){const L=$('faces'),rmw=RM&&state==='lobby';
+  const hum=[{id:myId,me:1,n:myName(),fc:me.fc,ch:me.ch,s:state,jt:joinT},...[...peers.values()].map(p=>({id:p.id,n:p.n,fc:p.fc,ch:p.ch,s:p.s,jt:p.jt||Infinity}))].sort((a,b)=>a.jt-b.jt||(a.id<b.id?-1:1)).slice(0,MAXP);
+  const bc=(state==='lobby'?botChars():[]).slice(0,Math.max(0,MAXP-hum.length)),key=JSON.stringify([hum,bc,rmw,[...SAY].map(([k,v])=>k+v.t),[...HIDE],hostId(),me.pp]);if(L.dataset.key===key)return;L.dataset.key=key;L.textContent='';
+  for(const h of hum){const d=mk('div',h.s==='race'||h.s==='count'||h.s==='done'?'away':''),n=raw(mk('small','el',(room&&hum.length>1&&h.id===hostId()?'👑':'')+h.n)),sy=SAY.get(h.id);if(!h.me)d.dataset.pid=h.id;d.append(pFace(h,34,rmw?'🎲':h.ch),n);if(sy)d.append(mk('u','',sy.t));L.append(d)}
+  for(const c of bc){const d=mk('div','bot');d.append(rmw?faceEl('E🤖','',34,'bot'):botFace(c,34),mk('small','','🤖'));L.append(d)}}
 function showSay(id,k){const t=QW[k];if(!t)return;SAY.set(id,{t,at:Date.now()});renderPeople();setTimeout(()=>{const s=SAY.get(id);if(s&&Date.now()-s.at>=2900){SAY.delete(id);renderPeople()}},3000)}
 {const q=$('wQ');QW.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(Date.now()-sayLast<1000)return;sayLast=Date.now();showSay(myId,k);try{room&&room.send({type:'broadcast',event:'say',payload:{id:myId,k}})}catch(e){}};q.append(b)})}
 
-function renderBots(){const mx=Math.max(0,MAXP-humans());const v=Math.min(nBots,mx),h=isHost();$('nBot').textContent=v;$('botMax').textContent='최대 '+mx;$('bMinus').disabled=!h||v<=0;$('bPlus').disabled=!h||v>=mx;renderHost();renderPeople()}
-$('bMinus').onclick=()=>{if(!isHost())return;nBots=Math.max(0,Math.min(nBots,MAXP-humans())-1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
-$('bPlus').onclick=()=>{if(!isHost())return;nBots=Math.min(MAXP-humans(),nBots+1);store.set('sb3_nb',nBots);renderBots();sendCfg()};
-$('bInv').onclick=async()=>{const u=location.origin+location.pathname+'#'+code;const t=tr('스노우 레이스 같이 타자! ')+tr(MAP.n)+tr(' · 방 #')+code;try{if(navigator.share){await navigator.share({title:tr('스노우 레이스'),text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('🔗 링크 복사됨')}catch(e){prompt('이 링크를 복사하세요',u)}};
-['bAll','bSolo','bJoin'].forEach(id=>$(id).addEventListener('pointerdown',goFull));
-$('bAll').onclick=()=>{if(!isHost())return;const r='r'+Date.now().toString(36)+Math.floor(Math.random()*1e4);const g={rid:r,m:MAP_ID,host:myId};if(RM){const ks=Object.keys(MAPS);g.m=ks[Math.floor(Math.random()*ks.length)];g.rm=1;const ids=[myId,...[...peers.values()].filter(p=>p.s==='lobby').map(p=>p.id)].slice(0,CHARS.length),perm=[...CHARS.keys()].sort(()=>Math.random()-.5);g.asg={};ids.forEach((id,j)=>g.asg[id]=perm[j]);setMap(g.m)}try{room&&room.send({type:'broadcast',event:'go',payload:g})}catch(e){}startRace(r,false,false,g)};
-$('bSolo').onclick=()=>startRace('solo'+Date.now().toString(36),true);
-$('bJoin').onclick=()=>{const r=$('bJoin').dataset.r;if(!r)return;const used=new Set();for(const p of peers.values())if(p.r===r&&p.s!=='lobby'){used.add(p.ch);for(const c of p.bc||[])used.add(c)}if(used.has(me.ch)){const free=[...CHARS.keys()].find(k=>!used.has(k)&&!takenBy(k));if(free==null)return;pickChar(free,true);toast('🔒 '+CHARS[free].n,true)}startRace(r,false,true)};
+// ---- app plugins (no-ops on the web) ----
+const CAPP={};function cap(n){if(!IS_APP)return null;if(n in CAPP)return CAPP[n];let p=null;try{const C=window.Capacitor;p=(C.Plugins&&C.Plugins[n])||(C.registerPlugin&&C.registerPlugin(n))||null}catch(e){}return CAPP[n]=p}
+function hap(k){const h=cap('Haptics');if(!h)return;try{(k==='s'?h.notification({type:'SUCCESS'}):h.impact({style:k==='m'?'MEDIUM':'LIGHT'}))?.catch?.(()=>{})}catch(e){}}
+async function appShare(){const u=WEB_URL+'?r='+encodeURIComponent(code),t=tr('스노우 레이스 같이 타자! ')+tr(MAP.n)+tr(' · 방 ')+code;const S=cap('Share');try{if(S){await S.share({title:tr('스노우 레이스'),text:t,url:u,dialogTitle:tr('친구 초대')});return}}catch(e){return}try{await navigator.clipboard.writeText(u);toast('🔗 링크 복사됨')}catch(e){}}
+if(IS_APP){let aw=null;setInterval(()=>{const on=state==='race'||state==='count';if(on===aw)return;aw=on;const K=cap('KeepAwake');try{K&&(on?K.keepAwake():K.allowSleep())?.catch?.(()=>{})}catch(e){}},1000)}
+function openExt(u){if(IS_APP)location.href=u;else if(/^mailto:/.test(u))location.href=u;else window.open(u,'_blank','noopener')}
+function mailTo(subj){openExt('mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent(subj))}
+// ---- long-press a person or a room: hide / report ----
+function longPress(L,sel,f){let lp=0,sx=0,sy=0;const stop=()=>{clearTimeout(lp);lp=0};
+  L.addEventListener('pointerdown',e=>{const row=e.target.closest(sel);if(!row)return;sx=e.clientX;sy=e.clientY;stop();lp=setTimeout(()=>{lp=0;hap('l');f(row,sx,sy);addEventListener('click',e=>{if(!e.target.closest('#pMenu')){e.stopPropagation();e.preventDefault()}},{capture:true,once:true})},500)});
+  L.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)stop()});
+  for(const ev of['pointerup','pointercancel','pointerleave'])L.addEventListener(ev,stop);
+  L.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()})}
+longPress($('faces'),'[data-pid]',(el,x,y)=>pMenu(el.dataset.pid,x,y));
+function pMenuClose(){const m=$('pMenu');if(m)m.remove()}
+function popMenu(title,x,y,items){pMenuClose();const m=mk('div');m.id='pMenu';m.append(raw(mk('div','pmh',title)));for(const[t,f]of items){const b=mk('button','',t);b.onclick=e=>{e.stopPropagation();pMenuClose();f()};m.append(b)}
+  document.body.append(m);const r=m.getBoundingClientRect();m.style.left=clamp(x-r.width/2,8,innerWidth-r.width-8)+'px';m.style.top=clamp(y+12,8,innerHeight-r.height-8)+'px'}
+function report(what){const d=new Date(),z=n=>String(n).padStart(2,'0');mailTo('[신고] '+what+' / '+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()))}
+function pMenu(id,x,y){const p=peers.get(id);if(!p)return;popMenu(p.n,x,y,[[HIDE.has(id)?'🙉 다시 보기':'🙈 숨기기',()=>{if(HIDE.has(id))HIDE.delete(id);else HIDE.add(id);const q=peers.get(id);if(q)q.n=shownName(id,q.rn||q.n,q.ch);renderWho();markChars();toast(HIDE.has(id)?'🙈 숨겼어요':'🙉 다시 보여요')}],
+  ['🚩 신고',()=>{const q=peers.get(id)||p;report((q.rn||q.n)+(String(q.fc||'')[0]==='P'?' (사진)':'')+' / '+code)}]])}
+document.addEventListener('pointerdown',e=>{const m=$('pMenu');if(m&&!m.contains(e.target))pMenuClose()},true);
+$('bBot').onclick=()=>{if(!isHost())return;const mx=Math.max(0,MAXP-humans());nBots=Math.min(nBots,mx)>=mx?0:Math.min(nBots,mx)+1;store.set('sb3_nb',nBots);renderWho();sendCfg()};
+$('bInv').onclick=async()=>{if(IS_APP){appShare();return}const u=location.origin+location.pathname+'#'+encodeURIComponent(code);const t=tr('스노우 레이스 같이 타자! ')+tr(MAP.n)+tr(' · 방 ')+code;try{if(navigator.share){await navigator.share({title:tr('스노우 레이스'),text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('🔗 링크 복사됨')}catch(e){prompt('이 링크를 복사하세요',u)}};
+$('bAll').addEventListener('pointerdown',goFull);
+$('bAll').onclick=()=>{if(!isHost()||!ready||racingNow())return;flushMap();const r='r'+Date.now().toString(36)+Math.floor(Math.random()*1e4);const g={rid:r,m:MAP_ID,host:myId};if(RM){const ks=Object.keys(MAPS);g.m=ks[Math.floor(Math.random()*ks.length)];g.rm=1;const ids=[myId,...[...peers.values()].filter(p=>p.s==='lobby').map(p=>p.id)].slice(0,CHARS.length),perm=[...CHARS.keys()].sort(()=>Math.random()-.5);g.asg={};ids.forEach((id,j)=>g.asg[id]=perm[j]);setMap(g.m)}try{room&&room.send({type:'broadcast',event:'go',payload:g})}catch(e){}startRace(r,g)};
 $('bBack').onclick=()=>{if($('bBack').dataset.all)lobAll();else toLobby()};
 $('bLob').onclick=()=>lobAll();
 $('bExit').addEventListener('pointerdown',e=>e.stopPropagation());
@@ -1412,19 +1446,164 @@ function raceWatch(){lobUI();if(!rid||!(state==='race'||state==='count'||state==
   if(ch)presence()}
 setInterval(raceWatch,400);
 $('boards').innerHTML=CHARS.map(c=>`<div><svg viewBox="0 0 96 26"><rect x="2" y="5" width="92" height="16" rx="8" fill="${c.col}"/></svg><p style="margin:0"><b>${c.n} · ${c.ride}</b><span>${c.role} — 최고속도 ${c.s[0]}, 가속 ${c.s[1]}, 회전 ${c.s[2]}, 무게 ${c.s[3]}, 회복 ${c.s[5]}</span></p></div>`).join('');
+// ================= SCREENS (1.1): start -> rooms -> room, stats, face =================
+// ---- faces: 'L' letter, 'E😀' emoji, 'A<hair><hair colour><skin><background>' avatar, 'P<path>' Kakao photo ----
+const FCOL=['#f08a3c','#3c9df0','#c05bd6','#2f9e62','#e2565a','#5a6fd8','#c98a12','#1f97a3'],HC=['#3b2a20','#111111','#a0522d','#e0b04f','#e2412b'],SK=['#fbe3cf','#f6d2b5','#e8b48f','#c98e66','#8d5a3b'],BGC=['#bfe3ff','#ffd9a8','#d7f2d0','#f3d1ff','#ffffff'];
+const HAIR=['M8 21 Q8 7 20 7 Q32 7 32 21 Q29 13 20 13 Q11 13 8 21Z','M7 24 Q6 6 20 6 Q34 6 33 24 L30 24 Q30 13 20 13 Q10 13 10 24Z','M9 18 Q12 5 22 7 Q31 8 31 18 Q26 11 17 12 Q12 13 9 18Z',''];
+const EMO='🦊 🐰 🐱 🐶 🐼 🐨 🐯 🦁 🐸 🐵 🐷 🐮 🐔 🦄 🐙 🐬 🍎 🍓 🍉 🍑 🍕 🍔 🍩 🍜 🍙 🧋 😀 😎 🥳 🤩 😴 🤪 🥶 👻 🤖 👽 🔥 ⭐ 🌈 ⚡'.split(' ');
+const PHOST='https://k.kakaocdn.net/';
+function okFace(f){f=String(f||'');if(f[0]==='E'&&EMO.includes(f.slice(1)))return f;if(/^A[0-3][0-4]{3}$/.test(f))return f;if(/^P[\w\/.\-]{4,180}$/.test(f)&&!f.includes('..'))return f;return'L'}
+function avSvg(a){const[h,c,s,b]=[...a.slice(1)].map(Number);return`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${BGC[b]}"/><circle cx="20" cy="22" r="11.5" fill="${SK[s]}"/>${HAIR[h]?`<path d="${HAIR[h]}" fill="${HC[c]}"/>`:''}<circle cx="16" cy="22" r="1.6" fill="#1b1b1b"/><circle cx="24" cy="22" r="1.6" fill="#1b1b1b"/><path d="M16.5 26.5 Q20 29.5 23.5 26.5" stroke="#1b1b1b" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="25" r="1.6" fill="#ff9aa2" opacity=".6"/><circle cx="26.5" cy="25" r="1.6" fill="#ff9aa2" opacity=".6"/></svg>`}
+function faceEl(fc,name,size,cls,badge){const w=mk('span','fc '+(cls||'')),s=raw(mk('span'));w.style.setProperty('--s',size+'px');fc=okFace(fc);
+  const letter=()=>{const n=String(name||'?');let h=0;for(const c of n)h=h*31+c.codePointAt(0)>>>0;s.textContent=[...n][0].toUpperCase();s.className='t';s.style.background=FCOL[h%8]};
+  if(fc[0]==='E')s.textContent=fc.slice(1);else if(fc[0]==='A')s.innerHTML=avSvg(fc);
+  else if(fc[0]==='P'&&me.pp){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.style.cssText='width:100%;height:100%;object-fit:cover';i.onerror=()=>{i.remove();letter()};i.src=PHOST+fc.slice(1);s.append(i)}else letter();
+  w.append(s);if(badge!=null)w.append(mk('em','',CE[badge]||badge));return w}
+const botFace=(ch,size)=>{const w=mk('span','fc bot'),s=mk('span','',CE[ch]);w.style.setProperty('--s',size+'px');w.append(s);return w};
+me.pp=store.get('sb5_pp',1);me.fc=okFace(store.get('sb5_fc','L'));me.pic=store.get('sb5_pic','');me.lg=store.get('sb5_lg','');
+// ---- records: guest id is a secret kept on this phone; races finished offline wait in a queue ----
+const API=CF_WS.replace(/^ws/,'http'),newGid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return[...b].map((x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('')};
+let GID=store.get('sb5_g','');if(!/^[0-9a-f-]{36}$/.test(GID)){GID=newGid();store.set('sb5_g',GID)}
+let REC=store.get('sb5_rec',null),sending=false;
+async function post(path,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(API+path,{method:'POST',body:JSON.stringify(o),signal:c.signal});const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.err||'http'),{status:r.status});return j}finally{clearTimeout(t)}}
+const meBody=()=>({g:GID,n:myName(),ch:me.ch,fc:me.fc});
+function gotRec(j,g){if(!j||g!==GID)return;REC=j;store.set('sb5_rec',j);if('pic'in j&&j.pic!==me.pic){me.pic=j.pic||'';store.set('sb5_pic',me.pic)}if('lg'in j){me.lg=j.lg||'';store.set('sb5_lg',me.lg)}if(screen==='rooms')drawCard();if(screen==='stats')drawStats()}
+async function syncMe(){if(!me.n)return;const g=GID,old={};for(const m of Object.keys(MAPS)){const t=store.get('sb4_best_'+m,0);if(t)old[m]=t}try{gotRec(await post('/api/me',{...meBody(),old}),g)}catch(e){}flushRaces()}
+async function flushRaces(){if(sending)return;sending=true;try{for(;;){const q=store.get('sb5_q',[]);if(!q.length)break;const g=GID;try{gotRec(await post('/api/race',{...meBody(),...q[0]}),g)}catch(e){if(!(e.status>=400&&e.status<500))break}store.set('sb5_q',store.get('sb5_q',[]).filter(x=>x.rid!==q[0].rid))}}finally{sending=false}}
+function recordRace(){const r0=rid,rk=()=>racers().findIndex(r=>r.me)+1,o={rid:r0,m:MAP_ID,t:fin,ch:me.ch,hum:P1.hum||1,rank:rk()};
+  // ranks settle once everyone's finish time has arrived
+  setTimeout(()=>{if(rid===r0&&fin===o.t)o.rank=rk();o.rank=clamp(o.rank||9,1,9);store.set('sb5_q',[...store.get('sb5_q',[]),o].slice(-20));flushRaces()},1500)}
+// ---- layout + screen switching ----
+{const L=$('lobby'),fit=()=>{const g=$('game'),lw=g.clientWidth>g.clientHeight;if(!document.documentElement.classList.contains('typing'))L.classList.toggle('lw',lw)};new ResizeObserver(fit).observe($('game'));fit();
+  const v=window.visualViewport;if(v){const k=()=>{const h=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop)),on=h>90;L.style.setProperty('--kb',(on?h:0)+'px');L.classList.toggle('kb',on)};v.addEventListener('resize',k);v.addEventListener('scroll',k)}}
+const SCR={start:'sStart',rooms:'sRooms',room:'sRoom',stats:'sStats',face:'sFace'};
+function go(s){screen=s;closeSheet();for(const k in SCR)$(SCR[k]).hidden=k!==s;if(s==='rooms'){drawCard();drawRooms();lobOpen()}else lobShut();if(s==='stats')drawStats();if(s==='face')openFace();if(s==='room'){renderWho();markMap();showChar(me.ch)}if(s==='start'){$('nm').value=me.n;drawLogin()}artRun(s==='start')}
+let artI=0,artT=0;function artRun(on){clearInterval(artT);if(!on)return;const P=[...document.querySelectorAll('#art .p')],D=[...document.querySelectorAll('#art .dots i')];for(const p of P)if(p.dataset.u){p.style.backgroundImage=`url(${p.dataset.u})`;delete p.dataset.u}
+  const set=()=>{P.forEach((p,i)=>p.classList.toggle('on',i===artI));D.forEach((p,i)=>p.classList.toggle('on',i===artI))};artI=0;set();artT=setInterval(()=>{artI=(artI+1)%4;set()},4000)}
+// ---- start ----
+function setName(v){v=String(v||'').trim().slice(0,10);if(!v){toast('✏️ 이름을 적어 주세요');return false}if(isBad(v)){toast('🚫 다른 이름으로 해 주세요');return false}me.n=v;store.set('sb3_n',v);presence();return true}
+$('stForm').onsubmit=e=>{e.preventDefault();if(!setName($('nm').value)){$('nm').focus();return}$('nm').blur();enterGame()};
+function enterGame(){syncMe();const w=wantRoom;wantRoom=null;if(w)enterRoom(w,0);else go('rooms')}
+// ---- rooms list ----
+const tf=ms=>{const s=Math.floor(ms/100)/10;return s<60?s.toFixed(1)+'초':Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')},mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function drawCard(){const c=$('pCard'),d=mk('div');c.textContent='';d.append(raw(mk('b','el',myName())),mk('small','el','🏆 '+(REC?REC.top3:0)+' · 🥇 '+(REC?REC.wins:0)));c.append(faceEl(me.fc,myName(),44,'me',me.ch),d,mk('u','','내 기록 ›'))}
+$('pCard').onclick=()=>{syncMe();go('stats')};
+let lobWS=null,lobRT=0,lobTry=0,lobOn=false,ROOMS=null,roomsAt=0,askCb=null;const HIDER=new Set();
+function lobOpen(){lobOn=true;if(outdated||lobWS&&lobWS.readyState<2)return;clearTimeout(lobRT);let w;try{w=lobWS=new WebSocket(CF_WS+'/lobby')}catch(e){return}
+  w.onopen=()=>{lobTry=0;if(askCb)askCb()};
+  w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.t==='rooms'&&Array.isArray(m.s)){ROOMS=m.s.slice(0,20).map(r=>({n:cleanName(r.n),m:MAPS[r.m]?r.m:'',c:Array.isArray(r.c)?r.c.slice(0,5).map(x=>num(x,0,CHARS.length-1)|0):[],h:num(r.h,0,9)|0,el:num(r.el,-1,36000)})).filter(r=>r.n&&!isBad(r.n));roomsAt=performance.now();if(screen==='rooms')drawRooms()}else if(m.t==='a'&&lobWS.onans)lobWS.onans(m)};
+  w.onclose=()=>{if(w!==lobWS)return;lobWS=null;if(!lobOn)return;ROOMS=null;if(screen==='rooms')drawRooms();lobRT=setTimeout(lobOpen,Math.min(8000,500*2**Math.min(lobTry++,4)))}}
+function lobShut(){lobOn=false;clearTimeout(lobRT);const w=lobWS;lobWS=null;if(w)try{w.close()}catch(e){}}
+setInterval(()=>{try{lobWS&&lobWS.readyState===1&&lobWS.send('ping')}catch(e){}},25000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(lobOn&&(!lobWS||lobWS.readyState>1)){lobWS=null;lobTry=0;lobOpen()}});
+function drawRooms(){const B=$('rooms'),L=(ROOMS||[]).filter(r=>!HIDER.has(roomKey(r.n)));B.textContent='';$('rCnt').textContent=ROOMS?L.length:'';$('rNet').textContent=ROOMS?'↻ 자동 새로고침':'연결 중…';
+  if(!L.length){const d=mk('div','none');d.append(mk('span','',ROOMS?'⛷️':'⏳'),mk('div','',ROOMS?'아직 열린 방이 없어요':'방을 찾는 중…'));B.append(d);return}
+  for(const r of L){const full=r.h>=MAXP,row=mk('div','rm'+(full?' full':'')),bar=mk('i'),d=mk('div'),a=mk('div','a'),c=mk('div','c'),b=mk('button',full?'f':r.el>=0?'r':'');row.dataset.n=r.n;bar.style.background=(MAPCOL[r.m]||['#8aa0b4'])[0];
+    a.append(raw(mk('b','el',r.n)),mk('span','',r.m?MAPS[r.m].n:''));for(const x of r.c)c.append(mk('span','',CE[x]));c.append(mk('small','',(r.h>5?'+'+(r.h-5)+'  ':'')+r.h+'/'+MAXP));d.append(a,c);
+    b.disabled=full;if(full)b.textContent='꽉 참';else if(r.el>=0){b.append(mk('span','','경주 중'),' ');const t=mk('span');t.dataset.el=r.el;b.append(t)}else b.textContent='들어가기';b.onclick=()=>enterRoom(r.n,0);row.append(bar,d,b);B.append(row)}tickRooms()}
+function tickRooms(){const k=(performance.now()-roomsAt)/1000;for(const t of document.querySelectorAll('#rooms [data-el]'))t.textContent=mmss(+t.dataset.el+k)}
+setInterval(()=>{if(screen==='rooms'&&!$('lobby').hidden)tickRooms();if(screen==='room'&&state==='lobby')drawLive()},500);
+longPress($('rooms'),'.rm',(el,x,y)=>{const n=el.dataset.n;popMenu(n,x,y,[['🙈 숨기기',()=>{HIDER.add(roomKey(n));drawRooms()}],['🚩 신고',()=>report(n)]])});
+// ---- sheets ----
+function closeSheet(){const s=$('sheet');if(s.hidden)return;s.hidden=true;s.textContent='';askCb=null}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+function openSheet(title,val,max,ph){const s=$('sheet'),f=mk('form'),h=mk('h3','bh',title),i=raw(mk('input')),ms=mk('div','ms'),m1=mk('span'),m2=mk('span'),b=mk('button','go');b.type='submit';i.value=val;i.maxLength=max;i.autocomplete='off';i.placeholder=ph||'';i.setAttribute('aria-label',title);ms.append(m1,m2);f.append(h,i,ms);s.textContent='';s.append(f);s.hidden=false;return{f,i,m1,m2,b,msg(t,bad){m1.textContent=t;m1.className=bad?'bad':''}}}
+// ask the list server whether a room with this name is open (it also knows the private ones)
+function askRoom(o,done){let t=0;const run=()=>{const n=cleanName(o.i.value);if(!n||n.length<2)return;if(lobWS&&lobWS.readyState===1){lobWS.onans=m=>{if(m.n===cleanName(o.i.value))done(!!m.ex,!!m.full)};lobWS.send(JSON.stringify({t:'q',n}))}};askCb=run;return()=>{clearTimeout(t);t=setTimeout(run,220)}}
+const nameErr=v=>{const n=v.trim();if(n!==cleanName(n)||/-/.test(n))return'한글·영어·숫자만 쓸 수 있어요';if(n.length<2)return'2자 이상 적어 주세요';if(isBad(n))return'다른 이름으로 해 주세요';return''};
+$('bMake').onclick=()=>{const base=cleanName(myName()).replace(/-/g,'')||'눈',suf=HAN.test(base)||LANG==='ko'?'방':'Room',o=openSheet('방 만들기',base.slice(0,10-suf.length)+suf,10),pp=mk('div','pp'),A=mk('button','','🌐 공개'),P=mk('button','','🔒 비공개');let pub=1,ex=false,full=false;
+  const draw=()=>{const er=nameErr(o.i.value);A.setAttribute('aria-pressed',!!pub);P.setAttribute('aria-pressed',!pub);o.m2.textContent=o.i.value.trim().length+'/10';o.b.textContent=ex?'들어가기':'만들기';o.b.disabled=!!er||ex&&full;
+    if(er)o.msg(er,true);else if(ex)o.msg(full?'꽉 찬 방이에요':'이미 있는 방이에요 → 들어가기',full);else if(!pub&&o.i.value.trim().length<4)o.msg('🔒 4자 이상이면 더 안전해요');else o.msg('✅ 쓸 수 있어요')};
+  const ask=askRoom(o,(e,f)=>{ex=e;full=f;draw()});o.i.oninput=()=>{ex=full=false;draw();ask()};A.onclick=()=>{pub=1;draw()};P.onclick=()=>{pub=0;draw()};pp.append(A,P);o.f.append(pp,o.b);
+  o.f.onsubmit=e=>{e.preventDefault();if(o.b.disabled)return;enterRoom(cleanName(o.i.value),pub)};draw();ask()};
+$('bFind').onclick=$('bFind2').onclick=()=>{const o=openSheet('🔍 이름으로 들어가기','',16,'방 이름');o.b.textContent='들어가기';let ex=false,full=false;const draw=()=>{o.b.disabled=!ex||full;o.msg(full?'꽉 찬 방이에요':ex?'✅ 찾았어요':cleanName(o.i.value).length<2?'방 이름을 똑같이 적어 주세요':'그런 방이 없어요',full||!ex&&cleanName(o.i.value).length>1)};
+  const ask=askRoom(o,(e,f)=>{ex=e;full=f;draw()});o.i.oninput=()=>{ex=full=false;o.b.disabled=true;o.msg('');ask();if(cleanName(o.i.value).length<2)draw()};o.f.append(o.b);o.f.onsubmit=e=>{e.preventDefault();if(!o.b.disabled)enterRoom(cleanName(o.i.value),0)};draw();o.i.focus()};
+$('bPrac').onclick=$('bPrac2').onclick=()=>enterRoom('',0);
+function renameSheet(){const o=openSheet('이름 바꾸기',me.n,10);o.b.textContent='저장';const draw=()=>{o.m2.textContent=o.i.value.trim().length+'/10'};o.i.oninput=draw;draw();o.f.append(o.b);o.f.onsubmit=e=>{e.preventDefault();if(!setName(o.i.value))return;closeSheet();syncMe();if(screen==='rooms')drawCard();if(screen==='stats')drawStats();if(screen==='room')renderWho()}}
+// ---- enter / leave a room ----
+function enterRoom(n,pub){leaveRoom();prac=!n;code=n||'practice'+Math.floor(Math.random()*1e6);roomPub=pub?1:0;joinT=Date.now();cfgSeen=false;raceT0=0;if(n)setHash(n);go('room');if(n)joinRoom()}
+function leaveRoom(){if(mapWant)flushMap();try{chan&&sb&&sb.removeChannel(chan)}catch(e){}chan=room=null;for(const o of peers.values())dropAvatar(o.av);peers.clear();SAY.clear();code='';setHash('');if(RM)setRM(false)}
+$('bOut').onclick=()=>{leaveRoom();go('rooms')};
+// ---- race going on in this room while I wait ----
+const racingNow=()=>liveRacers().length>0;
+function drawLive(){const L=liveRacers(),box=$('live');if(box.hidden!==!L.length){box.hidden=!L.length;renderHost()}if(!L.length)return;const R=L.map(p=>[p.ch,p.d,'p'+p.id]);for(const p of L)(p.bd||[]).forEach((b,i)=>{if(!b[2])R.push([b[0],b[1],'b'+i])});
+  $('lvC').textContent=raceT0?'· '+mmss((performance.now()-raceT0)/1000):'';const T=$('lvT'),seen=new Set();for(const[ch,d,k]of R.slice(0,MAXP)){seen.add(k);let e=[...T.children].find(x=>x.dataset.k===k);if(!e){e=mk('span');e.dataset.k=k;T.append(e)}if(e.textContent!==CE[ch])e.textContent=CE[ch];e.style.left=clamp(d/FIN,0,1)*100+'%'}for(const e of[...T.children])if(!seen.has(e.dataset.k))e.remove()}
+// ---- my records ----
+const LGN={kakao:'💬 카카오로 로그인됨',google:'Google로 로그인됨',apple:'Apple로 로그인됨'};
+function drawStats(){const r=REC||{plays:0,wins:0,top3:0,best:{},chars:{}},w=$('stWho'),d=mk('div'),s=mk('small');w.textContent='';if(me.lg)s.append(mk('span','',LGN[me.lg]||''),' · ');s.append(mk('span','','얼굴 바꾸기 ›'));d.append(raw(mk('b','bh el',myName())),s);w.append(faceEl(me.fc,myName(),60,'me',me.ch),d);
+  const n=$('stN');n.textContent='';for(const[v,t]of[[r.plays,'판'],[r.wins,'🥇 1등'],[r.top3,'🏆 3등 안']]){const e=mk('div');e.append(mk('b','bh',v),mk('span','',t));n.append(e)}
+  const b=$('stB');b.textContent='';for(const m of MAPORD.slice(0,4)){const e=mk('div','bst'),i=mk('i'),t=r.best[m];i.style.background=MAPCOL[m][0];e.append(i,mk('b','',MAPS[m].n),mk('span','',t?['','🥇','🥈','🥉'][t[1]]||'':''),mk('u','',t?tf(t[0]):'—'));b.append(e)}
+  const c=$('stC');c.textContent='';c.append(mk('b','','자주 탄'));const top=Object.entries(r.chars).sort((a,b)=>b[1]-a[1]).slice(0,3);if(!top.length)c.append(mk('span','','—'));for(const[k,v]of top){const e=mk('div');e.append(CE[k]||'',mk('small','',v+'판'));c.append(e)}
+  $('bLogout').hidden=!me.lg;const x=$('bDel');x.textContent=me.lg?'계정 삭제':'기록 삭제';x.dataset.arm='';drawLogin()}
+$('stWho').onclick=()=>go('face');document.querySelectorAll('#lobby .bk').forEach(b=>b.onclick=()=>go(screen==='face'?'stats':'rooms'));
+function resetMe(){GID=newGid();store.set('sb5_g',GID);REC=null;me.n='';me.fc='L';me.pic='';me.lg='';for(const k of['sb5_rec','sb5_q','sb5_pic','sb5_lg','sb5_fc','sb3_n',...Object.keys(MAPS).map(m=>'sb4_best_'+m)])try{localStorage.removeItem(k)}catch(e){}go('start')}
+$('bLogout').onclick=async()=>{await flushRaces();resetMe()};
+$('bDel').onclick=async()=>{const b=$('bDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 모두 지워져요';return}b.disabled=true;try{await post('/api/delete',{g:GID});resetMe();toast('🗑️ 모두 지웠어요')}catch(e){b.dataset.arm='';b.textContent=me.lg?'계정 삭제':'기록 삭제';toast('📡 연결을 확인해 주세요')}b.disabled=false};
+// ---- my face ----
+let fDraft='L',fTab='L';const lastOf={E:'E🦊',A:'A0010'};
+function openFace(){fDraft=me.fc;fTab=me.fc[0];drawFace()}
+function drawFace(){const B=$('fBig'),T=$('fTabs'),D=$('fBody');B.textContent='';B.append(faceEl(fDraft,myName(),110,'me',me.ch),raw(mk('b','bh',myName())));T.textContent='';
+  for(const[k,t]of[['L','가 글자'],['E','😀 이모티콘'],['A','🧑 아바타'],['P','📷 사진']]){if(k==='P'&&!me.pic)continue;const b=mk('button','',t);b.setAttribute('role','tab');b.setAttribute('aria-selected',fTab===k);b.onclick=()=>{fTab=k;if(fDraft[0]!==k)fDraft=k==='P'?'P'+me.pic:lastOf[k]||'L';drawFace()};T.append(b)}
+  D.textContent='';const pick=v=>{fDraft=v;lastOf[v[0]]=v;drawFace()};
+  if(fTab==='L')D.append(mk('p','','이름 첫 글자로 보여요'));else if(fTab==='P')D.append(mk('p','','카카오 프로필 사진으로 보여요'));
+  else if(fTab==='E'){const g=mk('div','em');for(const e of EMO){const b=mk('button','',e);b.setAttribute('aria-pressed',fDraft==='E'+e);b.onclick=()=>pick('E'+e);g.append(b)}D.append(g)}
+  else{const a=[...fDraft.slice(1)].map(Number);[['머리',4],['머리색',5],['피부',5],['배경',5]].forEach(([t,n],i)=>{const r=mk('div','r'+(i?'':' h')),o=mk('div');for(let k=0;k<n;k++){const v=[...a];v[i]=k;const b=mk('button');b.setAttribute('aria-pressed',a[i]===k);b.setAttribute('aria-label',t+' '+(k+1));if(!i){if(k===3)b.textContent='없음';else b.innerHTML=avSvg('A'+v.join(''))}else b.style.background=[0,HC,SK,BGC][i][k];b.onclick=()=>pick('A'+v.join(''));o.append(b)}r.append(mk('b','',t),o);D.append(r)})}}
+$('bFace').onclick=()=>{me.fc=okFace(fDraft);store.set('sb5_fc',me.fc);syncMe();go('stats')};
+// ---- login: Kakao / Google through the server, Apple natively in the app ----
+let LGP=store.get('sb5_conf',[]);(async()=>{try{const j=await post('/api/conf',{});LGP=Array.isArray(j.lg)?j.lg:[];store.set('sb5_conf',LGP);if(screen==='start'||screen==='stats')drawLogin()}catch(e){}})();
+const LIC={kakao:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.300-2.800c.5 0 .9.1 1.400.1 5.500 0 10-3.500 10-7.900S17.500 3 12 3z"/></svg>',google:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.300c0-.8-.1-1.600-.2-2.300H12v4.400h6.200a5.300 5.300 0 0 1-2.300 3.500v2.900h3.700c2.200-2 3.400-5 3.400-8.500z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0 0 12 23.500z"/><path fill="#FBBC05" d="M5.600 14.200a6.900 6.900 0 0 1 0-4.400v-3H1.800a11.500 11.500 0 0 0 0 10.400z"/><path fill="#EA4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 0 0 1.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg>',apple:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.100 12.700c0-2.600 2.100-3.800 2.200-3.900-1.200-1.700-3-2-3.700-2-1.600-.2-3.100.9-3.900.9s-2-.9-3.300-.9c-1.700 0-3.300 1-4.200 2.500-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.200 2.600s1.800-.8 3.300-.8 2 .8 3.400.8 2.300-1.200 3.100-2.500c1-1.400 1.400-2.800 1.400-2.900 0 0-2.800-1-2.800-4zM14.600 5.200c.7-.9 1.200-2 1-3.200-1 0-2.300.7-3 1.500-.7.800-1.200 1.900-1.100 3.100 1.200.1 2.400-.6 3.100-1.400z"/></svg>'};
+function drawLogin(){for(const b of document.querySelectorAll('#lobby .lgn')){b.hidden=!LGP.length||!!me.lg;b.textContent='';if(b.hidden)continue;b.append(mk('p','','☁️ 로그인하면 기록·프로필 사진 유지'));for(const[p,c,t]of[['kakao','k','카카오'],['google','g','Google'],['apple','a','Apple']]){if(!LGP.includes(p))continue;const x=mk('button',c);x.innerHTML=LIC[p];x.append(mk('span','',t));x.onclick=()=>login(p);b.append(x)}}}
+let logging=false;
+async function login(p){if(logging)return;logging=true;setTimeout(()=>{logging=false},2500);try{
+  if(p==='apple'&&IS_APP){const A=cap('AppleSignIn');const r=await A.signIn({scopes:['FULL_NAME']});loggedIn(await post('/api/login/apple',{g:GID,it:r.idToken,ac:r.authorizationCode,n:r.givenName||''}));return}
+  const j=await post('/api/login/begin',{g:GID,p,app:IS_APP?1:0});store.set('sb5_au',{sec:j.sec,r:wantRoom});if(IS_APP)await cap('Browser').open({url:j.url});else location.href=j.url}catch(e){if(!/cancel/i.test(String(e&&(e.code||e.message))))toast('📡 로그인하지 못했어요')}}
+async function finishLogin(c){const a=store.get('sb5_au',null);try{localStorage.removeItem('sb5_au')}catch(e){}if(!a||!c)return false;if(a.r)wantRoom=a.r;try{loggedIn(await post('/api/login/finish',{g:GID,code:c,sec:a.sec}));return true}catch(e){toast('📡 로그인하지 못했어요');return false}}
+// j.g is this account's record id: from now on this phone uses it
+function loggedIn(j){GID=j.g;store.set('sb5_g',GID);const had=me.n||(j.rec.n&&!j.fresh?j.rec.n:'');gotRec(j.rec,GID);if(j.fresh){if(me.fc==='L'&&me.pic)me.fc='P'+me.pic}else me.fc=okFace(j.rec.fc);store.set('sb5_fc',me.fc);
+  if(!j.fresh&&j.rec.n&&!isBad(j.rec.n)){me.n=j.rec.n;store.set('sb3_n',me.n)}
+  if(had){toast('☁️ 로그인했어요');if(screen==='stats'){syncMe();drawStats()}else enterGame()}else{go('start');$('nm').value=cleanNick(j.name);toast('☁️ 로그인했어요')}}
+const cleanNick=s=>{s=[...String(s||'').trim()].slice(0,10).join('').slice(0,10);return isBad(s)?'':s};
+if(IS_APP){const A=cap('App');try{A&&A.addListener('appUrlOpen',e=>{const m=/^snowrace:\/\/login\?c=([\w-]+)/.exec(e&&e.url||'');try{cap('Browser').close()?.catch?.(()=>{})}catch(_){}if(m)finishLogin(m[1])})}catch(e){}}
+// ---- settings ----
+function openSet(){if($('setBox'))return;const box=mk('div');box.id='setBox';const d=mk('div');const row=(t,r,f,keep)=>{const b=mk('button'),c=mk('span','',r);b.append(mk('span','',t),c);b.onclick=()=>{if(!keep)box.remove();f(c)};d.append(b)};
+  row('이름 바꾸기','›',renameSheet);row('소리',window.__music.muted?'🔇':'🔊',c=>{const m=window.__music.toggle();document.querySelectorAll('.mute').forEach(x=>x.textContent=m?'🔇':'🔊');c.textContent=m?'🔇':'🔊'},true);row('언어',LANG==='ko'?'EN':'KO',swLang);
+  row('프로필 사진 보이기',me.pp?'켜짐':'꺼짐',c=>{me.pp=me.pp?0:1;store.set('sb5_pp',me.pp);c.textContent=me.pp?'켜짐':'꺼짐';if(screen==='rooms')drawCard();if(screen==='room'){renderWho();for(const x of $('chars').children)x.dataset.k='-';markChars()}},true);
+  if(adForm)row('광고 동의','›',()=>cap('AdMob').showPrivacyOptionsForm());
+  row('개인정보처리방침','›',()=>openExt(PRIVACY_URL));row('문의하기','›',()=>mailTo('[문의] 스노우 레이스'));d.append(mk('div','ver',(IS_APP?'앱 '+APP_VER+' / ':'')+BUILD));box.append(d);box.onclick=e=>{if(e.target===box)box.remove()};document.body.append(box)}
+document.querySelectorAll('#lobby .setB').forEach(b=>b.onclick=openSet);
+// ---- ads: app only, non-personalised banners on the start screen and the room list ----
+// the banner is a native view laid over the page, so it is placed on the empty .ad box and hidden whenever something covers it
+const AD_UNIT={start:'',rooms:''};// AdMob banner unit ids; empty = Google's test banner
+let adForm=false;
+if(IS_APP&&cap('AdMob'))(async()=>{const A=cap('AdMob');let key='',shown=false,busy=false,retryAt=0,ok=false;
+  const box=()=>$(screen==='start'?'adStart':'adRooms'),safe=mk('div');safe.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);width:0;visibility:hidden';document.body.append(safe);
+  const off=()=>{for(const k of['adStart','adRooms']){$(k).hidden=true;$(k).classList.remove('on')}};
+  A.addListener('bannerAdLoaded',()=>{ok=true;if(shown)box().classList.add('on')});
+  A.addListener('bannerAdFailedToLoad',()=>{key='';shown=false;retryAt=performance.now()+60000;off();try{A.removeBanner()?.catch?.(()=>{})}catch(e){}});
+  try{let c=await A.requestConsentInfo({});if(c.status==='REQUIRED'&&c.isConsentFormAvailable)c=await A.showConsentForm();adForm=c.privacyOptionsRequirementStatus==='REQUIRED';if(c.canRequestAds===false)return}catch(e){}
+  try{await A.initialize({maxAdContentRating:'General'})}catch(e){return}
+  setInterval(async()=>{if(busy)return;const can=!$('lobby').hidden&&(screen==='start'||screen==='rooms')&&ready&&!document.hidden&&$('sheet').hidden&&!$('setBox')&&!$('pMenu')&&!$('updBox')&&!document.documentElement.classList.contains('typing');busy=true;
+    try{if(!can){if(shown){shown=false;await A.hideBanner()}return}
+      if(performance.now()<retryAt)return;const land=$('lobby').classList.contains('lw'),big=!land&&$('game').clientHeight>=660,b=box();
+      $(screen==='start'?'adRooms':'adStart').hidden=true;b.hidden=false;b.style.height=(big?100:50)+'px';const k=screen+Math.round(b.getBoundingClientRect().top)+innerWidth;
+      if(k===key){if(!shown){shown=true;if(ok)b.classList.add('on');await A.resumeBanner()}return}
+      key=k;shown=true;ok=false;b.classList.remove('on');const id=AD_UNIT[screen];
+      await A.showBanner({adId:id||'ca-app-pub-3940256099942544/2934735716',isTesting:!id,adSize:big?'LARGE_BANNER':'BANNER',position:'TOP_CENTER',margin:-Math.round(b.getBoundingClientRect().top-safe.offsetHeight),npa:true})}catch(e){key='';retryAt=performance.now()+30000;off()}finally{busy=false}},300)})();
+function boot(){const h=location.hash.slice(1),lm=/^login=([\w-]*)$/.exec(h),w=lm?'':cleanName(dec(h))||cleanName(new URLSearchParams(location.search).get('r'));if(lm)setHash('');wantRoom=w||null;
+  if(lm){go(me.n?'rooms':'start');finishLogin(lm[1]);return}if(me.n&&!isBad(me.n))enterGame();else go('start')}
+addEventListener('hashchange',()=>{if(state!=='lobby')return;const c=cleanName(dec(location.hash.slice(1)));if(!c||roomKey(c)===roomKey(code))return;if(me.n)enterRoom(c,0);else wantRoom=c});
 
 // ================= RACE FLOW =================
 function slotX(i,d){return cen(d)+(-HALF+1+i*((HALF*2-2)/(MAXP-1)))}
-function startRace(r,solo,late,g){
+function startRace(r,g){closeSheet();{const b=$('setBox');if(b)b.remove()}
   if(g&&g.asg){for(const[id,c]of Object.entries(g.asg)){const ci=clamp(c|0,0,CHARS.length-1);if(id===myId){shufUntil=Date.now()+8000;pickChar(ci,true)}else{const pp=peers.get(id);if(pp)pp.ch=ci}}}
-  window.__rmReveal=!!(g&&g.rm);rid=r;fin=0;rHost=g&&g.host?String(g.host):(late?hostId():myId);bOwner='';lobPend=false;FINS.clear();rMem.clear();handed.clear();goneAt.clear();P1.ch=me.ch;KSEED=hashStr(r+'|'+MAP_ID);buildKickers();
-  const hum=[myId,...[...peers.values()].filter(p=>p.r===r||p.s==='lobby').map(p=>p.id)].sort();slot=Math.max(0,hum.indexOf(myId));
-  if(!late&&slot>=MAXP){state='spec';$('lobby').hidden=true;toast('👀 만원 · 관전');presence();return}
-  if(late)slot=Math.floor(Math.random()*MAXP);
+  window.__rmReveal=!!(g&&g.rm);rid=r;fin=0;rHost=g&&g.host?String(g.host):myId;bOwner='';lobPend=false;FINS.clear();rMem.clear();handed.clear();goneAt.clear();P1.ch=me.ch;KSEED=hashStr(r+'|'+MAP_ID);buildKickers();
+  const hum=[myId,...[...peers.values()].filter(p=>p.r===r||p.s==='lobby').map(p=>p.id)].sort();slot=Math.max(0,hum.indexOf(myId));P1.hum=Math.min(MAXP,hum.length);
+  if(slot>=MAXP){state='spec';$('lobby').hidden=true;toast('👀 만원 · 관전');presence();return}
   Object.assign(P1,{x:slotX(slot%MAXP,0),vx:0,d:0,v:0,crash:0,inv:0,hits:0});
   bots.forEach(b=>dropAvatar(b.av));bots=[];clearGifts();skInit(P1);if(myAv)skinFx(myAv,P1);
   const host=!g||g.host===myId;
-  if(host&&!late){const used=new Set([me.ch,...[...peers.values()].filter(p=>p.s==='lobby'||p.r===r).map(p=>p.ch)]);
+  if(host){const used=new Set([me.ch,...[...peers.values()].filter(p=>p.s==='lobby'||p.r===r).map(p=>p.ch)]);
     const pool=botOrder().filter(i=>!used.has(i)),nb=Math.min(nBots,MAXP-hum.length,pool.length);
     for(let i=0;i<nb;i++){const ci=pool[i];bots.push({id:'bot'+i,n:CHARS[ci].n+' 봇',ch:ci,x:slotX((hum.length+i)%MAXP,0),vx:0,d:0,v:0,crash:0,inv:0,spin:1,f:0,skill:.97+Math.random()*.07,wob:Math.random()*100,av:makeAvatar(ci)});skInit(bots[bots.length-1])}}
   state='count';cdT=5;$('lobby').hidden=true;$('result').hidden=true;showHud(true);showTeach();presence()}
@@ -1444,7 +1623,7 @@ function coachShow(step){const el=$('coach'),c=CHARS[me.ch],k=c.sk,W=innerWidth,
     Object.assign(b.style,{right:Math.max(8,W-S.right)+'px',bottom:(H-S.top+14)+'px',width:Math.min(260,W-24)+'px'});el.append(b);const t=mk('div','tail');Object.assign(t.style,{left:(S.left+S.width/2-9)+'px',top:(S.top-14)+'px'});el.append(t)}}
 {const rh=$('rotHint');try{if(localStorage.getItem('sb_rot'))document.body.classList.add('norot')}catch(e){}rh.onclick=()=>{document.body.classList.add('norot');try{localStorage.setItem('sb_rot','1')}catch(e){}}}
 {const ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches,inapp=/KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
-  const a=$('a2hs');let off=false;try{off=!!localStorage.getItem('sb_a2hs')}catch(e){}if(ios&&!standalone&&!inapp&&!off)a.hidden=false;a.onclick=()=>{a.hidden=true;try{localStorage.setItem('sb_a2hs','1')}catch(e){}};
+  const a=$('a2hs');let off=false;try{off=!!localStorage.getItem('sb_a2hs')}catch(e){}if(ios&&!standalone&&!inapp&&!off&&!IS_APP)a.hidden=false;a.onclick=()=>{a.hidden=true;try{localStorage.setItem('sb_a2hs','1')}catch(e){}};
   if(!ios)document.addEventListener('pointerdown',e=>{if(state==='lobby'&&!e.target.closest('input'))goFull()},true)}
 function hideTeach(now){coachHide();const t=$('teach');$('skBtn').classList.remove('teach');if(t.hidden)return;if(now){t.hidden=true;return}t.classList.add('fade');clearTimeout(window.__teachT);window.__teachT=setTimeout(()=>{t.hidden=true},450)}
 function toLobby(){hideTeach(true);lobPend=false;FINS.clear();rMem.clear();handed.clear();goneAt.clear();rHost='';bOwner='';clearPodium();clearGifts();P1.launch=0;P1.grow=0;if(myAv)skinFx(myAv,P1);slowT=0;state='lobby';fin=0;rid='';bots.forEach(b=>dropAvatar(b.av));bots=[];$('result').hidden=true;$('lobby').hidden=false;showHud(false);Object.assign(P1,{x:cen(0),d:-6,v:0,crash:0});presence();renderWho()}
@@ -1581,13 +1760,13 @@ function skillHud(){{const cidm=CHARS[me.ch].id,lp=state==='race'&&(cidm==='leop
 function pinball(s_,o){let nx=s_.x-o.x,nd=s_.d-o.d;const L=Math.hypot(nx,nd)||1;nx/=L;nd/=L;s_.vx=(Math.abs(nx)<.15?(Math.random()<.5?-1:1)*.15:nx)*7/Math.max(.35,Math.abs(nx))*Math.min(1,Math.abs(nx)+.35);s_.x+=nx*.6;
   if(!(s_.pbT>0)){s_.pbT=2;s_.v*=nd>=0?1+.02+.10*nd:1+.04*nd;if(s_===P1&&nd>.4)toast('🎱 핀볼 부스트!',true)}SNOWP.emit(s_.x,H(s_.x,s_.d)+.5,-s_.d,10,2,2,snowC,6)}
 function spinBounce(r,dir){r.vx=-dir*8;r.x-=dir*.5;r.v*=.85;SNOWP.emit(r.x,H(r.x,r.d)+.5,-r.d,12,3,3,snowC,6)}
-function crash(r,dir,w,n,why){if(r.crash>0||r.inv>0||r.dash>0)return;if(r===P1&&w){const m=hitMsg(w,n);if(m)setTimeout(()=>toast(m,true),0)}r.why=w?'s':(why||'t');if(r.why==='v'){r.v*=.35;SNOWP.emit(r.x,H(r.x,r.d)+.3,-r.d,40,4,4,snowC,6)}r.crash=.001;r.spin=dir||(Math.random()<.5?-1:1);r.hits=(r.hits||0)+1;if(r===P1)presence()}
+function crash(r,dir,w,n,why){if(r.crash>0||r.inv>0||r.dash>0)return;if(r===P1&&w){const m=hitMsg(w,n);if(m)setTimeout(()=>toast(m,true),0)}r.why=w?'s':(why||'t');if(r.why==='v'){r.v*=.35;SNOWP.emit(r.x,H(r.x,r.d)+.3,-r.d,40,4,4,snowC,6)}r.crash=.001;r.spin=dir||(Math.random()<.5?-1:1);r.hits=(r.hits||0)+1;if(r===P1){presence();hap('m')}}
 function rampAt(r){for(const k of KICKERS){const a=r.d-k.d;if(a>=0&&a<=k.L&&Math.abs(r.x-k.x)<k.W/2)return{k,h:k.H*Math.pow(a/k.L,1.6)}}return null}
 const TRICK_NAMES=['스트레이트 에어','360','720','1080','1440'];
 function land(r){const fj=r.fj,rdG=cid(r)==='reindeer'&&r.glf,rdK=cid(r)==='reindeer'&&r.kj;r.kj=0;r.fj=0;r.flip=0;r.glf=0;r.glide=0;const st=ST[r.ch||0],tr=Math.abs(r.trick),rem=tr%(2*PI),n=Math.round(tr/(2*PI)),tol=n>=3?.68:.9,ok=fj||rem<tol||rem>2*PI-tol;r.air=0;r.vy=0;r.ay=H(r.x,r.d);
   SNOWP.emit(r.x,r.ay+.2,-r.d,r===P1?40:14,4,2.5,snowC,6);
   if(r.pounce){r.pounce=0;r.ptg=null;r.trick=0;r.v=Math.min(r.v,40);return}
-  if(!ok){r.trick=0;r.launch=0;crash(r,1,null,null,'x');return}if(rdG)buff(r,1.10,2);else if(rdK)buff(r,1.06,1);
+  if(!ok){r.trick=0;r.launch=0;crash(r,1,null,null,'x');return}if(r===P1&&(r.airT||0)>.35)hap('l');if(rdG)buff(r,1.10,2);else if(rdK)buff(r,1.06,1);
   const airB=r.airT<.8?0:r.airT<1.2?4/3.6:r.airT<1.6?8/3.6:12/3.6,spB=[0,8,16,28,40][Math.min(n,4)]/3.6,hiAir=!r.launch&&r.airT>=1.6;if(n>=4)buff(r,1.08,3);else if(n===3)buff(r,1.05,2);
   const boost=Math.min(r.launch?10:99,(n>0||airB>0?spB+airB:.6)*(CHARS[r.ch||0].id==='polar'?1.2:(n>0&&CHARS[r.ch||0].id==='santa')?1.5:1));r.v+=boost;r.trick=0;r.launch=0;if(n>0&&CHARS[r.ch||0].id==='santa'){buff(r,1.08,2,1.03);if(r===P1)CONF.emit(r.x,r.ay+1,-r.d,40,4,4,confC,6)}if(fj){buff(r,1.10,1.5,1.08);if(r===P1){toast(n?`🤸 ${TRICK_NAMES[Math.min(n,4)]}° +${Math.round(boost*3.6)}km/h`:'🤸 착지 부스트',true);return}}if(n>0&&CHARS[r.ch||0].id==='polar')CONF.emit(r.x,r.ay+1,-r.d,50,4,4,auroraC,2);
   if(r===P1)toast(`${n>=4?'👑':n===3?'🔥':n>0?'✨':hiAir?'🚀':'✨'} ${n?TRICK_NAMES[Math.min(n,4)]+'°':hiAir?'하이 에어':TRICK_NAMES[0]} +${Math.round(boost*3.6)}km/h`,true)}
@@ -1705,13 +1884,13 @@ function setMap(id){if(!MAPS[id]||id===MAP_ID)return;MAP_ID=id;MAP=MAPS[id];FIN=
   const old=S3.background;S3.background=skyTex();if(old&&old.dispose)old.dispose();S3.fog.color.set(MAP.fog[0]);S3.fog.near=MAP.fog[1];S3.fog.far=MAP.fog[2];
   hemiL.color.set(MAP.hemi[0]);hemiL.groundColor.set(MAP.hemi[1]);hemiL.intensity=MAP.hemi[2];sun.color.set(MAP.sun[0]);sun.intensity=MAP.sun[1];
   buildWorld();if(state==='lobby')Object.assign(P1,{x:cen(0),d:-6});markMap()}
-function markMap(){[...$('mapSeg').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',!RM&&b.dataset.m===MAP_ID));const t=$('rmTog');if(t)t.setAttribute('aria-pressed',RM)}
+function markMap(){const m=curMap(),b=$('mapBar');b.style.background=`linear-gradient(90deg,${MAPCOL[m][0]},${MAPCOL[m][1]})`;$('mName').textContent=m==='random'?'🎲 랜덤':MAPIC[m]+' '+MAPS[m].n;const D=$('mDots');D.textContent='';for(const x of MAPORD)D.append(mk('i',x===m?'on':''))}
 setTimeout(()=>{buildWorld();
   myAv=makeAvatar(me.ch);Object.assign(P1,{x:cen(0),d:-6});ready=true;$('load').remove();markMap();fixChar();renderWho()},30);
 
 // ================= LOOP =================
 let last=performance.now();
-let slowT=0;const td0=()=>podium?PODD:P1.d;
+let slowT=0,lobFr=0;const td0=()=>podium?PODD:P1.d;
 // ================= BGM: procedural music per map (Web Audio, no files) =================
 let SIL=null;function unlockEl(){try{if(!SIL){const n=800,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
   SIL=document.createElement('audio');SIL.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));SIL.loop=true;SIL.setAttribute('playsinline','');SIL.volume=.01}const pr=SIL.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
@@ -1783,15 +1962,16 @@ Music.setMap(MAP_ID);window.__music=Music;
 {const go=()=>{if(!Music.muted)Music.start()};for(const ev of['touchend','click','keydown'])addEventListener(ev,go,true);
  document.addEventListener('visibilitychange',()=>Music.pause(document.hidden));
  const mk=(id,cls)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className=cls;const upd=()=>{b.textContent=Music.muted?'🔇':'🔊';b.setAttribute('aria-label',Music.muted?'음악 켜기':'음악 끄기')};upd();b.onclick=e=>{e.stopPropagation();Music.toggle();document.querySelectorAll('.mute').forEach(x=>x.textContent=Music.muted?'🔇':'🔊')};return b};
- document.querySelector('.top').insertBefore(mk('muteTop','mute'),$('langBtn'));$('game').append(mk('muteRace','mute'))}
-function frame(t){requestAnimationFrame(frame);Music.mode(state==='race'||state==='count'?'race':'lobby');if(state==='race')Music.speed(P1.v);const rdt=Math.min(.05,(t-last)/1000);last=t;if(slowT>0)slowT-=rdt;const dt=rdt*(slowT>0?.25:1);if(!$('lobby').hidden)pv.draw(dt,t/1000);if(!ready)return;const now=t/1000;
+ {const o=$('stMute');o.replaceWith(mk('stMute','ib mute'))}$('game').append(mk('muteRace','mute'))}
+function frame(t){requestAnimationFrame(frame);Music.mode(state==='race'||state==='count'?'race':'lobby');if(state==='race')Music.speed(P1.v);const rdt=Math.min(.05,(t-last)/1000);last=t;if(slowT>0)slowT-=rdt;const dt=rdt*(slowT>0?.25:1);const inLob=!$('lobby').hidden;if(inLob&&screen==='room')pv.draw(dt,t/1000);if(!ready)return;const now=t/1000;
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
+  if(inLob){if(t-lobFr<2000)return;lobFr=t}// the menus cover the 3D world: keep it warm, not busy
   calcRanks();
   // local player
   if(state==='count'){cdT-=dt;const cd=$('cd');cd.style.display=cdT>3.02?'none':'grid';cd.textContent=cdT>0?Math.ceil(cdT):'출발!';coachTick();if(cdT<=0){state='race';coachHide();t0=performance.now();presence();window.__teachT=setTimeout(()=>hideTeach(),1600)}}
   else if(cdT>-.8&&state!=='lobby'){cdT-=dt;if(cdT<=-.8)$('cd').style.display='none'}
   if(state==='race'||state==='done'){P1.finished=state==='done';step(P1,dt,state==='race'?steer:0,true);
-    if(state==='race'&&P1.d>=FIN){state='done';fin=Math.round(performance.now()-t0);const best=store.get('sb4_best_'+MAP_ID,0);if(!best||fin<best)store.set('sb4_best_'+MAP_ID,fin);presence();slowT=.75;finishBurst(P1.x,P1.d,true);setTimeout(showResult,3200);if(lobPend){const r0=rid;setTimeout(()=>{if(rid===r0&&state==='done')toLobby()},7000)}}
+    if(state==='race'&&P1.d>=FIN){state='done';fin=Math.round(performance.now()-t0);const best=store.get('sb4_best_'+MAP_ID,0);if(!best||fin<best)store.set('sb4_best_'+MAP_ID,fin);presence();recordRace();slowT=.75;finishBurst(P1.x,P1.d,true);setTimeout(()=>{try{if(racers().findIndex(r=>r.me)===0)hap('s')}catch(e){}},60);setTimeout(showResult,3200);if(lobPend){const r0=rid;setTimeout(()=>{if(rid===r0&&state==='done')toLobby()},7000)}}
     if(state==='done'&&P1.v>3&&P1.d>FIN+5)SNOWP.emit(P1.x,H(P1.x,P1.d)+.2,-P1.d,MAP.glade?7:3,MAP.glade?4.5:3,MAP.glade?3.5:2.5,snowC,6);
     if(state==='race'&&P1.crash===0&&Math.abs(P1.vx)>5&&P1.v>14)SNOWP.emit(P1.x-Math.sign(P1.vx)*.5,H(P1.x,P1.d)+.15,-P1.d,1,2.5,2,snowC,6)}
   for(const b of bots){if(b.remote){const el=Math.min(1.8,(performance.now()-b.at)/1000),mv=(b.crash===0&&!b.f)?1:0;b.d+=((b.td+b.v*el*mv)-b.d)*Math.min(1,dt*5);b.x+=((b.tx+(cen(b.d)-cen(b.td))+b.l*9*Math.min(.5,el)*mv)-b.x)*Math.min(1,dt*5);b.vx=b.l*9;b.air=0;b.ramp=b.ra;{const e=(performance.now()-(b.fxT0||0))/1000;b.skT=b.fx==='d'?1:0;b.spinT=b.fx==='s'?Math.max(.01,1.5-e):0;b.chg=b.fx==='c'?1:0;b.fj=b.fx==='f'?1:0;b.airT=e}continue}if(state==='race'||state==='done'){b.finished=b.f>0;if(state==='race')botSkill(b,t);step(b,dt,b.crash>0?0:botSteer(b,t),false);if(!b.f&&b.d>=FIN&&state!=='count'){b.f=Math.round(performance.now()-t0);finishBurst(b.x,b.d,false)}}}
@@ -1824,8 +2004,7 @@ function frame(t){requestAnimationFrame(frame);Music.mode(state==='race'||state=
     if(near!==n.hid){n.hid=near;n.st.trunk.setMatrixAt(n.i,near?ZERO:n.mt);n.st.crown.setMatrixAt(n.i,near?ZERO:n.mc);n.st.trunk.instanceMatrix.needsUpdate=n.st.crown.instanceMatrix.needsUpdate=true}}
   R.render(S3,cam)}
 requestAnimationFrame(frame);
-showChar(me.ch);P1.ch=me.ch;
-toLobby();
+P1.ch=me.ch;toLobby();showChar(me.ch);boot();
 }
 </script>
 </body>
