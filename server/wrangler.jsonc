@@ -2,6 +2,10 @@
   "name": "snow-race",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "LOBBY", "class_name": "Lobby" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Lobby"] }],
+  // no database_id: wrangler (>=4.45) creates the D1 database on first deploy; tables are created by the Worker itself
+  "d1_databases": [{ "binding": "DB", "database_name": "snow-race" }],
+  // daily clean-up of guests not seen for 90 days (18:00 UTC = 03:00 KST)
+  "triggers": { "crons": ["0 18 * * *"] }
 }
