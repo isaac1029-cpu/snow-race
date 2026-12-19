@@ -54,29 +54,19 @@ async function googleUser(env, code) {
   const c = claims(t.id_token); return { p: "google", sub: String(c.sub), name: c.given_name || c.name || "", pic: "", rt: "", cid: "" };
 }
 
-// attach this login to the phone's record, or move the phone's guest record into the account that already exists
-async function link(db, g, u, now) {
-  const acc = await db.prepare("SELECT * FROM accounts WHERE p=? AND sub=?").bind(u.p, u.sub).first();
-  if (!acc) {
-    if (await db.prepare("SELECT 1 FROM accounts WHERE g=?").bind(g).first()) g = crypto.randomUUID();
-    await db.batch([
-      db.prepare("INSERT OR IGNORE INTO players(g,n,ch,fc,created,seen) VALUES(?,'',0,'L',?,?)").bind(g, now, now),
-      db.prepare("INSERT INTO accounts(p,sub,g,rt,cid,pic,at) VALUES(?,?,?,?,?,?,?)").bind(u.p, u.sub, g, u.rt, u.cid, u.pic, now),
-    ]);
-    return { g, fresh: 1 };
+// find this login's account, or start a new empty one (guests have no records, so nothing is carried over)
+async function link(db, u, now) {
+  const acc = await db.prepare("SELECT g FROM accounts WHERE p=? AND sub=?").bind(u.p, u.sub).first();
+  if (acc) {
+    await db.prepare("UPDATE accounts SET pic=?, rt=CASE WHEN ?='' THEN rt ELSE ? END, cid=CASE WHEN ?='' THEN cid ELSE ? END WHERE p=? AND sub=?").bind(u.pic, u.rt, u.rt, u.rt, u.cid, u.p, u.sub).run();
+    return { g: acc.g, fresh: 0 };
   }
-  const S = [db.prepare("UPDATE accounts SET pic=?, rt=CASE WHEN ?='' THEN rt ELSE ? END, cid=CASE WHEN ?='' THEN cid ELSE ? END WHERE p=? AND sub=?").bind(u.pic, u.rt, u.rt, u.rt, u.cid, u.p, u.sub)];
-  const old = g !== acc.g && !(await db.prepare("SELECT 1 FROM accounts WHERE g=?").bind(g).first()) && await db.prepare("SELECT * FROM players WHERE g=?").bind(g).first();
-  const p = await db.prepare("SELECT * FROM players WHERE g=?").bind(acc.g).first();
-  if (old && p) {
-    const best = JSON.parse(p.best), chars = JSON.parse(p.chars);
-    for (const [m, t] of Object.entries(JSON.parse(old.best))) if (!best[m] || t[0] < best[m][0]) best[m] = t;
-    for (const [c, n] of Object.entries(JSON.parse(old.chars))) chars[c] = (chars[c] || 0) + n;
-    S.push(db.prepare("UPDATE players SET plays=plays+?, wins=wins+?, top3=top3+?, best=?, chars=?, seen=? WHERE g=?").bind(old.plays, old.wins, old.top3, JSON.stringify(best), JSON.stringify(chars), now, acc.g),
-      db.prepare("UPDATE OR IGNORE races SET g=? WHERE g=?").bind(acc.g, g), db.prepare("DELETE FROM races WHERE g=?").bind(g), db.prepare("DELETE FROM players WHERE g=?").bind(g));
-  }
-  await db.batch(S);
-  return { g: acc.g, fresh: 0 };
+  const g = crypto.randomUUID();
+  await db.batch([
+    db.prepare("INSERT INTO players(g,n,ch,fc,created,seen) VALUES(?,'',0,'L',?,?)").bind(g, now, now),
+    db.prepare("INSERT INTO accounts(p,sub,g,rt,cid,pic,at) VALUES(?,?,?,?,?,?,?)").bind(u.p, u.sub, g, u.rt, u.cid, u.pic, now),
+  ]);
+  return { g, fresh: 1 };
 }
 
 // returns {status?, ...} for the JSON answer; record(g) gives the player's record as the game shows it
@@ -91,16 +81,16 @@ export async function loginApi(path, b, env, g, record) {
       : ["https://appleid.apple.com/auth/authorize", { client_id: WEB_ID, scope: "name", response_mode: "form_post" }];
     return { url: q[0] + "?" + new URLSearchParams({ response_type: "code", redirect_uri: cb(p), state: st, ...q[1] }), sec };
   }
-  let u, gg = g;
+  let u;
   if (path === "/api/login/finish") {
-    const r = await db.prepare("DELETE FROM auth WHERE code=? AND sec=? AND at>=? RETURNING g, res").bind(String(b.code || "-"), String(b.sec || "-"), now - STATE_MS).first();
+    const r = await db.prepare("DELETE FROM auth WHERE code=? AND sec=? AND at>=? RETURNING res").bind(String(b.code || "-"), String(b.sec || "-"), now - STATE_MS).first();
     if (!r || !r.res) return { status: 400, err: "code" };
-    u = JSON.parse(r.res); gg = r.g;
+    u = JSON.parse(r.res);
   } else if (path === "/api/login/apple") {
     if (!on.includes("apple") || !b.ac) return { status: 400, err: "apple" };
     u = await appleUser(env, String(b.ac).slice(0, 600), APP_ID, String(b.n || "").slice(0, 40));
   } else return { status: 404, err: "path" };
-  const l = await link(db, gg, u, now);
+  const l = await link(db, u, now);
   return { g: l.g, fresh: l.fresh, name: String(u.name).slice(0, 40), rec: await record(l.g) };
 }
 

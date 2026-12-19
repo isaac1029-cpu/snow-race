@@ -1,4 +1,4 @@
-// Snow Race server: room relay + room list + guest records.
+// Snow Race server: room relay + room list + player records.
 //
 // /room/<name>  one Durable Object per room (key = name, lower-cased). Old 1.0 clients use 4-letter codes here too.
 //   client -> {t:'b', e, p}      relayed to everyone else in the room
@@ -8,11 +8,11 @@
 //   1.1 clients connect with ?n=<name as typed>&pub=0|1&i=<player id>; close code 4009 = room is full
 // /lobby        room list socket: server -> {t:'rooms', s:[{n,m,c,h,el}]}, client -> {t:'q', n} -> {t:'a', n, ex, full}
 // /api/login/*, /auth/cb/*   see login.js
-// /api/me, /api/race, /api/delete   guest records in D1 (the guest id is a secret random uuid kept on the phone)
+// /api/me, /api/race, /api/delete   records in D1, only for logged-in players (the id is a secret random uuid kept on the phone)
 import { DurableObject } from "cloudflare:workers";
 import { LOGIN_TABLES, configured, loginApi, loginCallback, unlink } from "./login.js";
 
-const MAX_MSG = 6000, MAX_SOCKETS = 40, MAX_HUMANS = 9;
+const MAX_MSG = 6000, MAX_SOCKETS = 40, MAX_HUMANS = 10;
 const EMPTY_MS = 30000;        // an empty room (and its name) is released after 30 s
 const ALIVE_MS = 95000;        // clients ping every 25 s; silent sockets are not counted as people
 const BEAT_MS = 60000;         // rooms repeat their state to the list this often while someone talks
@@ -111,7 +111,7 @@ export class Room extends DurableObject {
     const meta = this.meta; if (!meta) return;
     const ppl = this.people(null, gone).sort((a, b) => (a.jt || 0) - (b.jt || 0)), racing = ppl.some(p => p.s === "race" || p.s === "count");
     if (racing !== !!meta.race) { meta.race = racing ? Date.now() : 0; await this.save(); this.sendAll(this.metaMsg(), gone); }
-    const host = ppl[0], row = { n: meta.n, pub: meta.pub, m: host && MAPS.includes(host.m) ? host.m : "", c: ppl.slice(0, 5).map(p => int(p.ch, 0, 8)), h: ppl.length, race: meta.race };
+    const host = ppl[0], row = { n: meta.n, pub: meta.pub, m: host && MAPS.includes(host.m) ? host.m : "", c: ppl.slice(0, 5).map(p => int(p.ch, 0, 9)), h: ppl.length, race: meta.race };
     const s = JSON.stringify(row); if (s === this.last && !beat) return;
     this.last = s; this.lastAt = Date.now();
     try { await this.env.LOBBY.getByName("main").report(meta.key, row); } catch (e) { this.last = null; }
@@ -157,10 +157,10 @@ export class Lobby extends DurableObject {
   webSocketError() {}
 }
 
-// ---------------- guest records (D1) ----------------
+// ---------------- player records (D1) ----------------
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", ...CORS } });
-const GID_RE = /^[0-9a-f-]{32,36}$/, KEEP_DAYS = 90, KEEP_RACES = 20;
+const GID_RE = /^[0-9a-f-]{32,36}$/, KEEP_RACES = 20;
 let schema = null;
 function ready(db) {
   if (!schema) schema = db.batch([
@@ -185,14 +185,14 @@ async function api(path, b, env) {
     await db.batch(["players", "races", "accounts", "auth"].map(t => db.prepare("DELETE FROM " + t + " WHERE g=?").bind(g)));
     return json({ ok: 1 });
   }
-  const n = String(b.n || "").slice(0, 10), ch = int(b.ch, 0, 8), fc = /^([LEA][^\s<>&"']{0,12}|P[\w\/.\-]{4,180})$/u.test(String(b.fc || "")) ? String(b.fc) : "L";
-  // best times kept on the phone before 1.1 are taken over once, when the guest is first seen
-  const old = {}; if (b.old && typeof b.old === "object") for (const m of MAPS) { const t = Math.round(Number(b.old[m])); if (goodTime(t)) old[m] = [t, 0]; }
-  await db.prepare("INSERT INTO players(g,n,ch,fc,best,created,seen) VALUES(?,?,?,?,?,?,?) ON CONFLICT(g) DO UPDATE SET n=excluded.n, ch=excluded.ch, fc=excluded.fc, seen=excluded.seen")
-    .bind(g, n, ch, fc, JSON.stringify(old), now, now).run();
+  const n = String(b.n || "").slice(0, 10), ch = int(b.ch, 0, 9), fc = /^([LEA][^\s<>&"']{0,12}|P[\w\/.\-]{4,180})$/u.test(String(b.fc || "")) ? String(b.fc) : "L";
+  // guests have no records: counting starts once an account exists
+  const acc = await db.prepare("SELECT 1 FROM accounts WHERE g=?").bind(g).first();
+  if (!acc) return json({ lg: "", pic: "", n, ch, fc, plays: 0, wins: 0, top3: 0, best: {}, chars: {} });
+  await db.prepare("UPDATE players SET n=?, ch=?, fc=?, seen=? WHERE g=?").bind(n, ch, fc, now, g).run();
   if (path === "/api/me") return json(view(await get()));
   if (path === "/api/race") {
-    const rid = String(b.rid || "").slice(0, 40), t = Math.round(Number(b.t)), rank = int(b.rank, 1, 9), hum = int(b.hum, 1, 9);
+    const rid = String(b.rid || "").slice(0, 40), t = Math.round(Number(b.t)), rank = int(b.rank, 1, 10), hum = int(b.hum, 1, 10);
     if (!rid || !MAPS.includes(b.m) || !goodTime(t)) return json({ err: "race" }, 400);
     const ins = await db.prepare("INSERT OR IGNORE INTO races(g,rid,at,m,ch,rank,t,hum) VALUES(?,?,?,?,?,?,?,?)").bind(g, rid, now, b.m, ch, rank, t, hum).run();
     if (ins.meta.changes) {
@@ -235,10 +235,10 @@ export default {
   },
   async scheduled(ev, env) {
     await ready(env.DB);
-    const old = Date.now() - KEEP_DAYS * 86400000;
+    // guest records saved by b74 and older: guests no longer have any
     await env.DB.batch([
-      env.DB.prepare("DELETE FROM races WHERE g IN (SELECT g FROM players WHERE seen < ? AND g NOT IN (SELECT g FROM accounts))").bind(old),
-      env.DB.prepare("DELETE FROM players WHERE seen < ? AND g NOT IN (SELECT g FROM accounts)").bind(old),
+      env.DB.prepare("DELETE FROM races WHERE g NOT IN (SELECT g FROM accounts)"),
+      env.DB.prepare("DELETE FROM players WHERE g NOT IN (SELECT g FROM accounts)"),
       env.DB.prepare("DELETE FROM auth WHERE at < ?").bind(Date.now() - 3600000),
     ]);
   },
